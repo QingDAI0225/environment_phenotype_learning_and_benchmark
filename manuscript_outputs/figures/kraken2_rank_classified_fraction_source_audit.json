@@ -1,0 +1,16 @@
+{
+  "comparison_sha256": "33569334a0bed99cb78ca7cc7f2b848ae7631711019da244e44a5f68ebd35696",
+  "definition": "sum report direct/taxon reads whose Kraken rank code begins F/G/S (family), G/S (genus), or S (species), including numeric suffix codes; divide by 2,000 per sample and average 30 samples per environment",
+  "historical_script_sha256": "ac035f8a57d8f4e22365fbe8b0b11d5ddacb6faab60575b2c35dafd63f9ce2e6",
+  "n_reports": 300,
+  "n_samples_per_panel": 150,
+  "new_report_dir": "embedding_results/method_benchmark_data_20260503/analyses/core_kraken2_per_read_pinned_20260226_replay_v1/reports",
+  "new_summary_sha256": "8728c13730088996d1b49d22903a74e58702367d72c164e58990ddd5ec4244b6",
+  "new_wide_sha256": "ae29c998c25eaf8aad8430f31ca4ad6e40788f4b699494ceda3affde064d09a9",
+  "old_report_dir": "embedding_results/method_benchmark_data_20260503/recovered_taxonomy_core_20260826/reports",
+  "old_summary_sha256": "cabad4fff9b0e7ae6d0212beea5a917d011f429f53d87d5ad3d68e4823ae5e35",
+  "reads_per_sample": 2000,
+  "report_manifest_sha256": "a86563f63774bf9ebf6580e16edc08dfc9f9b739753fc3171f1fb87278adfe18",
+  "schema": 1,
+  "wrapper_sha256": "d947308187a1628f833e7a51d10dbb6cb8145ff1f45a63e2244bf15b05c2d39f"
+}

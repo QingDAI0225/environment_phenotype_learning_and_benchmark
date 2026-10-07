@@ -1,0 +1,53 @@
+{
+  "additional_n_permutations": 4000,
+  "extended_n_permutations": 5000,
+  "extension_type": "fixed Monte Carlo precision extension after review of the original 1000-permutation result",
+  "fit_rule": "same frozen eleven-C nested BioProject holdout, training scaler, logistic fit, and per-taxon evaluation; Sapphire Rapids CPU",
+  "frozen_input_sha256": {
+    "original_classifier_source": "75ea630eb160d2912aa8c524b65e6a318bdd97ae074a4c2032758410466d588f",
+    "original_final_audit": "e47264d07155049318f9b3bdcb12aa42f4ae2dd35e1dd83aa6ea23cb2bbcf657",
+    "original_fit_source": "c821ad9b783025c7f1285f1dbbb8217e1813b54e6a0085588f4ee57b4df8e44a",
+    "original_frozen_protocol": "0f214b7784628d298686c3df1f4a8c7b888bc6412a75cddf16c35dcc071929dc",
+    "original_global_null": "e36c2569e24a82f28b6a26a198e42e1f7231df0d3a2ddde5ec32d0a337e1c5d1",
+    "original_global_test": "79355ccc1f9327c1f1e84f4c5b93d705bf2f4c53941589cf3b0b9de798707305",
+    "original_joint_source": "82ef45b80c2f5da6a5a78d473e56e54865cdf9b6d4ee666bc1e02caa6c3e02bb",
+    "original_map_audit": "611a145eb256c2a69ef641d8be2fae4b96403fbcf4a599aaba38846ce6974b8e",
+    "original_plan_source": "baa59f86e1e7aa631641e899e1686dd2f1036db88946a77c9732ccee9c9027c8",
+    "original_project_maps": "cc358bc59306e49416e04cbe06fa79e6b5e6c3a2e6776bc025c4fcaff397b448"
+  },
+  "logistic_c_grid": [
+    1e-06,
+    1e-05,
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0,
+    1000.0,
+    10000.0
+  ],
+  "mapping_rule": "continue the original NumPy PCG64 stream; verify accepted maps 1-1000 one by one; preserve no-replacement seen set and all-29-taxon feasible-plan rejection; retain only new maps 1001-5000",
+  "observed_statistics": {
+    "fraction_taxa_above_chance": 0.8620689655172413,
+    "mean_ba_improvement": 0.07872924648786718,
+    "mean_normalized_improvement": 0.11376117496807152,
+    "median_normalized_improvement": 0.08888888888888886,
+    "n_taxa_above_chance": 25
+  },
+  "old_base_seed": 17292901,
+  "original_n_permutations": 1000,
+  "original_primary_p": 0.059940059940059943,
+  "original_rejected_candidates": 3496,
+  "p_value_rule": "(1 + count over all 5000 null statistics >= frozen observed statistic) / 5001, one-sided",
+  "primary_alpha_one_sided": 0.05,
+  "primary_statistic": "mean_ba_improvement",
+  "schema": 1,
+  "sensitivity_statistics": [
+    "fraction_taxa_above_chance",
+    "mean_normalized_improvement",
+    "median_normalized_improvement"
+  ],
+  "stopping_rule": "evaluate only after exactly 5000 accepted mappings; report regardless of significance; preserve original 1000-result as first-stage result"
+}

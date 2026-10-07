@@ -1,0 +1,504 @@
+{
+  "core_2000_read_macro_f1": 0.913485586417,
+  "core_oof_fold_markers": [
+    {
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/taxonomy_pinned_kraken_reproduction_v1/abmil/genus/outer_fold_01/COMPLETE.json",
+      "sha256": "d282d3544b41c43e44c2938537738c291d58f60ac8ccb1ab88e186c69e9f87eb"
+    },
+    {
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/taxonomy_pinned_kraken_reproduction_v1/abmil/genus/outer_fold_02/COMPLETE.json",
+      "sha256": "236d60034132d738f567a4b4e05a257df1ddc40c70293344df752c27e5d4b023"
+    },
+    {
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/taxonomy_pinned_kraken_reproduction_v1/abmil/genus/outer_fold_03/COMPLETE.json",
+      "sha256": "d915ee5443c4a9d3b1f14edc02e5178411a5f488f7d31d98b9a242eeacc5fdfc"
+    },
+    {
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/taxonomy_pinned_kraken_reproduction_v1/abmil/genus/outer_fold_04/COMPLETE.json",
+      "sha256": "565a6767c3df85faf9e6cc43f86ead4c61db3df4ffb52f85a2d6f66fb580dbe9"
+    },
+    {
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/taxonomy_pinned_kraken_reproduction_v1/abmil/genus/outer_fold_05/COMPLETE.json",
+      "sha256": "987164c6b552e0ad9acdaddb348f2836274b632ff5115444eab82327550641d6"
+    },
+    {
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/taxonomy_pinned_kraken_reproduction_v1/abmil/genus/outer_fold_06/COMPLETE.json",
+      "sha256": "5d12a15ff1102edaeb2365e4dc6cd7ae1f34aaabfd2d90881a9065004481da1c"
+    }
+  ],
+  "full_core_ont_external_member_markers": [
+    {
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_current_v1/taxonomy_abmil_genus/members/member_fold01_seed01/COMPLETE.json",
+      "sha256": "4348e7c04f50949e3fe3dd475e603f9811b9e82519390c537ace9f7dc15b749e"
+    },
+    {
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_current_v1/taxonomy_abmil_genus/members/member_fold01_seed02/COMPLETE.json",
+      "sha256": "63154297e7a0af084ed6ffcba3cb21b1403e39d7c5f3f6e7bb76d82bccbd33d7"
+    },
+    {
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_current_v1/taxonomy_abmil_genus/members/member_fold01_seed03/COMPLETE.json",
+      "sha256": "5ca7efaea04f979a72e83668e7e6fcd947e9a456d533ea623ad1f85a7ed5a91a"
+    },
+    {
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_current_v1/taxonomy_abmil_genus/members/member_fold02_seed01/COMPLETE.json",
+      "sha256": "6f6888f1714bd900224ae3881538e918783218c4a0fa080888a739b608433938"
+    },
+    {
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_current_v1/taxonomy_abmil_genus/members/member_fold02_seed02/COMPLETE.json",
+      "sha256": "c37b6445dea671f796bd962b269bb9f675d1b16e7ba16329f6b264737c82ebff"
+    },
+    {
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_current_v1/taxonomy_abmil_genus/members/member_fold02_seed03/COMPLETE.json",
+      "sha256": "6d62b3c13a6de94ba3fef232dbd5007e36c8369eaf51ee322a45866a3c157515"
+    },
+    {
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_current_v1/taxonomy_abmil_genus/members/member_fold03_seed01/COMPLETE.json",
+      "sha256": "b192587d7f49f7a145b2209efa014d805ccd08afbafe7331d666f3dcdde31d2c"
+    },
+    {
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_current_v1/taxonomy_abmil_genus/members/member_fold03_seed02/COMPLETE.json",
+      "sha256": "152718d81050a2996dd7e0492806c5b47309e43caea1a6e5c713956c909d14fd"
+    },
+    {
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_current_v1/taxonomy_abmil_genus/members/member_fold03_seed03/COMPLETE.json",
+      "sha256": "65a6f5f7e04db351c957d828f20d9f7bdef57145c013a78369a27ded0e8f8c05"
+    },
+    {
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_current_v1/taxonomy_abmil_genus/members/member_fold04_seed01/COMPLETE.json",
+      "sha256": "b1d26f22c527bc1e9d7a841d3816ea3913bd301b9b8a61546778234ac95f1c62"
+    },
+    {
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_current_v1/taxonomy_abmil_genus/members/member_fold04_seed02/COMPLETE.json",
+      "sha256": "478d71a285f14ebb6bc0ad998d1c22a946269b6c8c37e35d80a67940f3541133"
+    },
+    {
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_current_v1/taxonomy_abmil_genus/members/member_fold04_seed03/COMPLETE.json",
+      "sha256": "0a0bf8e08ded9c1f0d7d1587cae8169a92fe81013c65cf8fede1fb68143621e5"
+    },
+    {
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_current_v1/taxonomy_abmil_genus/members/member_fold05_seed01/COMPLETE.json",
+      "sha256": "afdf8763d92a05f16ba6a4c738fe5b1d2af2feb4a28ddea60b6b209aaf30d1d1"
+    },
+    {
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_current_v1/taxonomy_abmil_genus/members/member_fold05_seed02/COMPLETE.json",
+      "sha256": "841a9617428e6cdc7dd50c2abd2c1838dcd40feaebf85b5667c89158bc02663a"
+    },
+    {
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_current_v1/taxonomy_abmil_genus/members/member_fold05_seed03/COMPLETE.json",
+      "sha256": "71fffc639d6a0f4c1bf62a88d682a0ded4c90362f4587cd21e7b96b9c4565727"
+    },
+    {
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_current_v1/taxonomy_abmil_genus/members/member_fold06_seed01/COMPLETE.json",
+      "sha256": "e12f44da549f6520d67c212881fcac5b2156942a8a6b9c98b549c365821f5dc1"
+    },
+    {
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_current_v1/taxonomy_abmil_genus/members/member_fold06_seed02/COMPLETE.json",
+      "sha256": "12c60e76d0d9f741b360596d508befafd62656e352acf2045ae60a6abe7147e3"
+    },
+    {
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_current_v1/taxonomy_abmil_genus/members/member_fold06_seed03/COMPLETE.json",
+      "sha256": "b33f18f5e0fca208a077c547f72ee0e2d57689766d04cf91150196f705c67919"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "git_export/metagenomic_environment_benchmark_release/metadata/core_samples.tsv",
+      "sha256": "46b4e22a2f942e70291ef24bd0589acdd27f4ded9c775f761121525821d26527"
+    },
+    {
+      "path": "git_export/metagenomic_environment_benchmark_release/metadata/core_project_nested_splits.tsv",
+      "sha256": "bd3656cf5516d90d0cea20937e8dda08ab6b41fa784451b03e617ab0cc774121"
+    },
+    {
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/abmil_reconstructed_index_parity_v1/frozen_inputs/subsets_nine.tsv",
+      "sha256": "4d3400958de909a4044c270137d4524aa2d8c9d677a3bc6a8c61429d4b9022a5"
+    },
+    {
+      "path": "pacbio_validation/data/panel_20_per_environment/selected_biosamples.tsv",
+      "sha256": "e40db18df59ab6487fe8cd5c4605f5af83173885f1a75e06ff1cf8b329035639"
+    },
+    {
+      "path": "pacbio_validation/external_test/evaluation_groups.tsv",
+      "sha256": "8e1fa6583f544f9adab1fb0bbd31cd391390a84fd2371f76feea2aa17028e3e7"
+    },
+    {
+      "path": "pacbio_validation/external_test/test_time_saturation/subset_indices.npz",
+      "sha256": "cae353553fdf0bac7a90d25ee555508dbebd5caf4312a6579291a1be54f62161"
+    },
+    {
+      "path": "git_export/metagenomic_environment_benchmark_release/locks/taxonomy_abmil_conda_explicit.txt",
+      "sha256": "c96634a2a3422b62a3b442146a5de68c8851c6de6b1a4e7f5f16d655aa8d2cb8"
+    },
+    {
+      "path": "pacbio_validation/external_test/INPUTS.json",
+      "sha256": "95ce8ef461095cfc49aee08a02cef39724cef0688d81c5ea8a3da2cf3b6edf53"
+    },
+    {
+      "path": "pacbio_validation/external_test/test_time_saturation/PREPARED.json",
+      "sha256": "d22678287f5316009d70ca3764d00fbbe7e4728f9319323f0bebc8fd4f0e0171"
+    }
+  ],
+  "matched_training_note": "Corrected empty-bag class-prior fallback is used consistently for all 540 low-depth units. A formerly failing unit 51 validates the protocol first. The accepted 2000-read OOF endpoint is reused once; no 2000-read retraining. The dependent aggregator writes its own COMPLETE.json with all unit hashes.",
+  "method": "taxonomy_abmil_genus",
+  "outputs": [
+    {
+      "path": "manuscript/figures/test_time_fragment_depth_saturation_current.tsv",
+      "sha256": "2a850ead92bc399d2662638fbdad6eb0e5765336dd31a0226fed31235fdc3e9d"
+    },
+    {
+      "path": "pacbio_validation/external_test/taxonomy_abmil_genus/ensemble/predictions.tsv",
+      "sha256": "f606c6f9c3234fdf1a32b88c0656b8ea97dca458859afdbd42ec00532403790d"
+    },
+    {
+      "path": "pacbio_validation/external_test/test_time_saturation/summary.tsv",
+      "sha256": "065400985c0a9fb2136d6d694550cf8081da8915e3f70bdea266f8938199dbcd"
+    },
+    {
+      "path": "pacbio_validation/external_test/pacbio_external_performance.tsv",
+      "sha256": "9925af2dd152eb8cea73f239c80a012f03343eada0617b44aae111665aa80104"
+    },
+    {
+      "path": "manuscript/tables/pacbio_external_by_bioproject_current.tex",
+      "sha256": "b72c10674baa7e6408f4863becd56a5eb23978ae99a9935520312878a600e3f7"
+    },
+    {
+      "path": "manuscript/tables/challenging_panel_current.tsv",
+      "sha256": "745b07bbafa22ad8edc430df4f09cd5f96446d0dbfc91803f22c7d7f2538497c"
+    },
+    {
+      "path": "manuscript/tables/challenging_panel_by_bioproject_current.tsv",
+      "sha256": "e9f9b0a488943f1b725d0b21d2f9254a5a888fa730b704ca6dc466cca53277ff"
+    },
+    {
+      "path": "manuscript/tables/challenging_panel_by_bioproject_current.tex",
+      "sha256": "6d127610e6a96df17ecc79d364a69a12ea967624ba976a0d47da6a119c2cf455"
+    },
+    {
+      "path": "manuscript/figures/core_oof_confusion_matrices_current.tsv",
+      "sha256": "f9fc61228bcd500ce333550012baef7d7edadbc88d457d39ff5f4e6e5a388761"
+    },
+    {
+      "path": "manuscript/figures/core_oof_confusion_matrices_current.pdf",
+      "sha256": "9306e2a3b212091ba9485711235baf79f4f105f17fca9e75944ac7332238e13e"
+    },
+    {
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/final_test_time_saturation_v1/RUN_MANIFEST.json",
+      "sha256": "46e784b112e17e58569c627ed60a89c96c5751c7b42f57e4ef2299c8b0a583ea"
+    },
+    {
+      "path": "manuscript/figures/core_challenging_panel_shift_current.pdf",
+      "sha256": "b27dfc0759cab72e4d83ff7a36d477c7418f5898ff4edb3d38e5e05ebaa67920"
+    },
+    {
+      "path": "manuscript/figures/core_challenging_panel_shift_current.png",
+      "sha256": "fb1a3ae99898554abce39a730db55dde9ea3c75c24c1bbbec7bbe6d1d67a8017"
+    },
+    {
+      "path": "pacbio_validation/external_test/taxonomy_abmil_genus/ensemble/metrics.json",
+      "sha256": "ba897f934aeddea0c795c21809a77b7a85d68070236e302c3f935cbe49979ea7"
+    },
+    {
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_current_v1/taxonomy_abmil_genus/ensemble/metrics.json",
+      "sha256": "efb45c4ac3241e07810ccff29eec5eb754ff6d5f3b2ff3a13f4e1f075557c355"
+    }
+  ],
+  "pacbio_member_markers": [
+    {
+      "path": "pacbio_validation/external_test/taxonomy_abmil_genus/members/member_fold01_seed01/COMPLETE.json",
+      "sha256": "6401867de712a95781ae48b8906b0bed1b77300a237ebdf44d8a87634eaebe45"
+    },
+    {
+      "path": "pacbio_validation/external_test/taxonomy_abmil_genus/members/member_fold01_seed02/COMPLETE.json",
+      "sha256": "e943963873ef372e0c5c04aef00fe341d08ad664a37266160ce1161546838b61"
+    },
+    {
+      "path": "pacbio_validation/external_test/taxonomy_abmil_genus/members/member_fold01_seed03/COMPLETE.json",
+      "sha256": "f580db60a2488007e1913fb90075ff298029d2dae7f09d48d4b57b4bff969260"
+    },
+    {
+      "path": "pacbio_validation/external_test/taxonomy_abmil_genus/members/member_fold02_seed01/COMPLETE.json",
+      "sha256": "00a24990d134025718ed6eeb7f15004d56577a3047409efeebbc9b04157eda70"
+    },
+    {
+      "path": "pacbio_validation/external_test/taxonomy_abmil_genus/members/member_fold02_seed02/COMPLETE.json",
+      "sha256": "2dc5052056d650fb2ed05406e2be7378c953c1ecac6ccfe09089c88cf3288c13"
+    },
+    {
+      "path": "pacbio_validation/external_test/taxonomy_abmil_genus/members/member_fold02_seed03/COMPLETE.json",
+      "sha256": "0e9ed715f2a27b387d5062321f89f2885390a7bb32d90e1d13879a869640a1d1"
+    },
+    {
+      "path": "pacbio_validation/external_test/taxonomy_abmil_genus/members/member_fold03_seed01/COMPLETE.json",
+      "sha256": "f95b381ca85d6fae38c9f4da0cc6b81f1291a63c8be32fbb173efea47adf5b13"
+    },
+    {
+      "path": "pacbio_validation/external_test/taxonomy_abmil_genus/members/member_fold03_seed02/COMPLETE.json",
+      "sha256": "daaacc2d8c11dfdbb31ecc6f04631cf075a9d05edfcd954a27646ed988009271"
+    },
+    {
+      "path": "pacbio_validation/external_test/taxonomy_abmil_genus/members/member_fold03_seed03/COMPLETE.json",
+      "sha256": "f6e4904391c00aaf42d3fcda14742ce7d3c6eda919018ebfb19aa19d747483ed"
+    },
+    {
+      "path": "pacbio_validation/external_test/taxonomy_abmil_genus/members/member_fold04_seed01/COMPLETE.json",
+      "sha256": "2cf5c1d962f3cc63ec2bd9e84781b01f18b074312f90712e99b84e026373e8a3"
+    },
+    {
+      "path": "pacbio_validation/external_test/taxonomy_abmil_genus/members/member_fold04_seed02/COMPLETE.json",
+      "sha256": "22387556ef482a9b5e2af65a9498ddcd57b70638919cb85bc05fbfdc17897c79"
+    },
+    {
+      "path": "pacbio_validation/external_test/taxonomy_abmil_genus/members/member_fold04_seed03/COMPLETE.json",
+      "sha256": "74294f4786ea536301697f00943d02acc562e93a30c665153212d3b28534a78e"
+    },
+    {
+      "path": "pacbio_validation/external_test/taxonomy_abmil_genus/members/member_fold05_seed01/COMPLETE.json",
+      "sha256": "45a076c738076a2a1924392560c87fc18471fdb4e013c775e00694066c8080ed"
+    },
+    {
+      "path": "pacbio_validation/external_test/taxonomy_abmil_genus/members/member_fold05_seed02/COMPLETE.json",
+      "sha256": "565bc7237c624b7928cc09a63f9e7a882b5c77e6d525db6f215b68a6db066d08"
+    },
+    {
+      "path": "pacbio_validation/external_test/taxonomy_abmil_genus/members/member_fold05_seed03/COMPLETE.json",
+      "sha256": "01f430f5bd2aa35a0e12e1348f3c3e5b1c2598879c87f64e95355e03c9054927"
+    },
+    {
+      "path": "pacbio_validation/external_test/taxonomy_abmil_genus/members/member_fold06_seed01/COMPLETE.json",
+      "sha256": "ffcfc2615c6207089cb75ac7337ab3888ee6807a6f63ac4d8058d7620c29172d"
+    },
+    {
+      "path": "pacbio_validation/external_test/taxonomy_abmil_genus/members/member_fold06_seed02/COMPLETE.json",
+      "sha256": "7c42b61198a2d70e541b76132ff7037a91d9d531504811c0a590234ef2d45157"
+    },
+    {
+      "path": "pacbio_validation/external_test/taxonomy_abmil_genus/members/member_fold06_seed03/COMPLETE.json",
+      "sha256": "cb308bc30e87f4adcfe549c4a55412fb69dc987b0ecb1df058ed4f6e2ed7aefc"
+    }
+  ],
+  "pacbio_panels": [
+    {
+      "accuracy": "0.8244274809160306",
+      "balanced_accuracy_observed_classes": "0.6595454545454545",
+      "class_counts": "{\"Freshwater\": 5, \"Gut\": 40, \"Marine\": 40, \"Soil\": 24, \"Wastewater\": 22}",
+      "macro_f1_all_five_classes": "0.6870772638214498",
+      "macro_f1_observed_classes": "0.6870772638214498",
+      "method": "taxonomy_abmil_genus",
+      "n_bioprojects": "85",
+      "n_replications": "1",
+      "n_samples": "131",
+      "panel": "all"
+    },
+    {
+      "accuracy": "1.0",
+      "balanced_accuracy_observed_classes": "1.0",
+      "class_counts": "{\"Gut\": 20, \"Marine\": 20, \"Soil\": 4, \"Wastewater\": 3}",
+      "macro_f1_all_five_classes": "0.8",
+      "macro_f1_observed_classes": "1.0",
+      "method": "taxonomy_abmil_genus",
+      "n_bioprojects": "32",
+      "n_replications": "1",
+      "n_samples": "47",
+      "panel": "canonical"
+    },
+    {
+      "accuracy": "0.7261904761904762",
+      "balanced_accuracy_observed_classes": "0.6173684210526316",
+      "class_counts": "{\"Freshwater\": 5, \"Gut\": 20, \"Marine\": 20, \"Soil\": 20, \"Wastewater\": 19}",
+      "macro_f1_all_five_classes": "0.6435260696720799",
+      "macro_f1_observed_classes": "0.6435260696720799",
+      "method": "taxonomy_abmil_genus",
+      "n_bioprojects": "56",
+      "n_replications": "1",
+      "n_samples": "84",
+      "panel": "challenging"
+    }
+  ],
+  "pacbio_test_time_member_markers": [
+    {
+      "path": "pacbio_validation/external_test/test_time_saturation/taxonomy_abmil_genus/members/member_fold01_seed01/COMPLETE.json",
+      "sha256": "8c776b4f83d147c09e905fdfc9fb7c8a8e7bbd906061cd9a31f01639f42963bf"
+    },
+    {
+      "path": "pacbio_validation/external_test/test_time_saturation/taxonomy_abmil_genus/members/member_fold01_seed02/COMPLETE.json",
+      "sha256": "2db684b290cd4c10ed79f6ec27afc2147c23d07991dfeb01290b76610c936b63"
+    },
+    {
+      "path": "pacbio_validation/external_test/test_time_saturation/taxonomy_abmil_genus/members/member_fold01_seed03/COMPLETE.json",
+      "sha256": "995274ed82663327382f38d011c755730e57bf10cf5c33ae68e1b839c5fdfc6f"
+    },
+    {
+      "path": "pacbio_validation/external_test/test_time_saturation/taxonomy_abmil_genus/members/member_fold02_seed01/COMPLETE.json",
+      "sha256": "7830981990964e93d14c4a004934be829f1f30de6c083a1fbec9144953fb8e8d"
+    },
+    {
+      "path": "pacbio_validation/external_test/test_time_saturation/taxonomy_abmil_genus/members/member_fold02_seed02/COMPLETE.json",
+      "sha256": "9bb1a9c09c60f037b7427a7396e10a6fdd17fe2b4b7e0e7106f6cfb7dd09f6da"
+    },
+    {
+      "path": "pacbio_validation/external_test/test_time_saturation/taxonomy_abmil_genus/members/member_fold02_seed03/COMPLETE.json",
+      "sha256": "2c60987c95e3aff778e475ac5d02f9ca156332062295c5e95e85b7a47b6b0fc3"
+    },
+    {
+      "path": "pacbio_validation/external_test/test_time_saturation/taxonomy_abmil_genus/members/member_fold03_seed01/COMPLETE.json",
+      "sha256": "f1d8f5627b0a3778db31446e567995c404a7eba636c48b358f8adbfb1c4c3248"
+    },
+    {
+      "path": "pacbio_validation/external_test/test_time_saturation/taxonomy_abmil_genus/members/member_fold03_seed02/COMPLETE.json",
+      "sha256": "29ba69ce770747912d971ab018a63168a2862d03ecba2e4ee44b57fa113cbabe"
+    },
+    {
+      "path": "pacbio_validation/external_test/test_time_saturation/taxonomy_abmil_genus/members/member_fold03_seed03/COMPLETE.json",
+      "sha256": "3e760d132663f2af3c7f84716b1a8cac12ff5da4c1a2b6830114f010cb044524"
+    },
+    {
+      "path": "pacbio_validation/external_test/test_time_saturation/taxonomy_abmil_genus/members/member_fold04_seed01/COMPLETE.json",
+      "sha256": "4f76c377718ef275fbca1b2c9c528c105c6c61dbac243b2b9192b410f08b8452"
+    },
+    {
+      "path": "pacbio_validation/external_test/test_time_saturation/taxonomy_abmil_genus/members/member_fold04_seed02/COMPLETE.json",
+      "sha256": "789976c3328425616c65f8d35db40cc5ba24d988a92e5a9c57a7d232422ccec3"
+    },
+    {
+      "path": "pacbio_validation/external_test/test_time_saturation/taxonomy_abmil_genus/members/member_fold04_seed03/COMPLETE.json",
+      "sha256": "42a4c9c1d97bcb6444fa96324cd93662697c60d4f1c59ce8e3003944aef64661"
+    },
+    {
+      "path": "pacbio_validation/external_test/test_time_saturation/taxonomy_abmil_genus/members/member_fold05_seed01/COMPLETE.json",
+      "sha256": "f603b0a507df1c124fc2193535fe03deeb10edf8d43ac40cca2a2877452c9bbb"
+    },
+    {
+      "path": "pacbio_validation/external_test/test_time_saturation/taxonomy_abmil_genus/members/member_fold05_seed02/COMPLETE.json",
+      "sha256": "ad989d32abdb96319bb3b70aa4de6727cdd8bbca9ec1227da5a7657d4c62ac09"
+    },
+    {
+      "path": "pacbio_validation/external_test/test_time_saturation/taxonomy_abmil_genus/members/member_fold05_seed03/COMPLETE.json",
+      "sha256": "c5d777e856258b58527b8e3543ffe9f6546c3e3e8464869422e4e71564cc138a"
+    },
+    {
+      "path": "pacbio_validation/external_test/test_time_saturation/taxonomy_abmil_genus/members/member_fold06_seed01/COMPLETE.json",
+      "sha256": "a40bb112b4c102347d319a06d1bb805eade2ce3977540b5d16b5b37fa77771a4"
+    },
+    {
+      "path": "pacbio_validation/external_test/test_time_saturation/taxonomy_abmil_genus/members/member_fold06_seed02/COMPLETE.json",
+      "sha256": "44d90418afe8c7ae9fb6b8da852d1d77930573a219b5e7f88f8e2c40dab644e0"
+    },
+    {
+      "path": "pacbio_validation/external_test/test_time_saturation/taxonomy_abmil_genus/members/member_fold06_seed03/COMPLETE.json",
+      "sha256": "31234ed5af291108d13bcf2275809095252c8c7e9b9928aa48b8758f6124bf0e"
+    }
+  ],
+  "rank": "genus",
+  "reference": "full PlusPFP k2_pluspfp_20260226; Kraken2 executable 2.17.1",
+  "scripts": [
+    {
+      "path": "git_export/metagenomic_environment_benchmark_release/taxonomy/matched_depth_retrain/taxonomy_abmil.py",
+      "sha256": "5f4d5cfa36ea6b50198bf2187220bb35d159fb1d32d2c37e39fafc49498033f3"
+    },
+    {
+      "path": "git_export/metagenomic_environment_benchmark_release/taxonomy/matched_depth_retrain/fit_abmil.slurm",
+      "sha256": "60c870cc38dacd29e5f5c6b69491ee25228ba0187bb099ca511200dc7aab5b1f"
+    },
+    {
+      "path": "git_export/metagenomic_environment_benchmark_release/taxonomy/matched_depth_retrain/aggregate_abmil_rank.py",
+      "sha256": "a42df919e656d686c2d8da71c897b10df9f5b9bd9646d0406b424d2903318965"
+    },
+    {
+      "path": "git_export/metagenomic_environment_benchmark_release/taxonomy/matched_depth_retrain/aggregate_abmil_rank.slurm",
+      "sha256": "88d050debcdb17f92b2354a9fc70531c9f5fbe1fe2c3f1ba91afcffb889ea134"
+    },
+    {
+      "path": "git_export/metagenomic_environment_benchmark_release/manuscript_evaluation/test_time_saturation/run_taxonomy.py",
+      "sha256": "315a2f72b72a8cfc5c45b120e78e83dd7079c67b1ea0711ae92c20bb9ef5abe6"
+    },
+    {
+      "path": "git_export/metagenomic_environment_benchmark_release/manuscript_evaluation/test_time_saturation/taxonomy_abmil.slurm",
+      "sha256": "8338a039e7cc31df0e56cb17f6beddc0f303dc5ab1d21106f2d02a050cadb940"
+    },
+    {
+      "path": "git_export/metagenomic_environment_benchmark_release/manuscript_evaluation/test_time_saturation/aggregate.py",
+      "sha256": "a62dea7d260d4df5b069ea5a0d7cf022195fee7d08416e1adcf632410d036b14"
+    },
+    {
+      "path": "pacbio_validation/external_test/infer_taxonomy_abmil.py",
+      "sha256": "0eda1c7f5e93dc29ee728c0e1a6724a3bde842599e9173469b600d141266b68d"
+    },
+    {
+      "path": "pacbio_validation/external_test/infer_taxonomy_abmil.slurm",
+      "sha256": "68a36e346ab27654de28e0e99f4b98b497f4b65b1c296787029983dbe787fd5a"
+    },
+    {
+      "path": "pacbio_validation/external_test/summarize.py",
+      "sha256": "e7ceca5e87f4fbe53b15beb110f254eb048dadbb5d6d44fab0d5ca8612e5aafb"
+    },
+    {
+      "path": "pacbio_validation/external_test/project_table.py",
+      "sha256": "16db533ce98f758081d17ee8adc4b9234215622de97b1279f624f6bfff9a1f4b"
+    },
+    {
+      "path": "pacbio_validation/external_test/test_time_saturation/taxonomy_members.py",
+      "sha256": "59d15f7f09fb1b0baa43686b0e378bcfce69ae66d41788ea22e595cdd41bc90f"
+    },
+    {
+      "path": "pacbio_validation/external_test/test_time_saturation/taxonomy_members.slurm",
+      "sha256": "53486c950786d2ce1090dd300025e46edf2a7ce69acd977e486068edd4b6694b"
+    },
+    {
+      "path": "pacbio_validation/external_test/test_time_saturation/aggregate.py",
+      "sha256": "b1dc7ef725725f238c82459363c3c76f45c83cda6ebc88e040a50c4ce57bc263"
+    },
+    {
+      "path": "git_export/metagenomic_environment_benchmark_release/challenging_panel/summarize_panel.py",
+      "sha256": "2e17138d332c8f3b86280e5c1841107af83d7dc3aab5098b49ba293d61a51730"
+    },
+    {
+      "path": "git_export/metagenomic_environment_benchmark_release/challenging_panel/project_breakdown.py",
+      "sha256": "85bd3f79a9b810ce8296be1c31619a92cdcbe627de3bd47286664b207de224a2"
+    },
+    {
+      "path": "git_export/metagenomic_environment_benchmark_release/manuscript_evaluation/plot_core_oof_confusion.py",
+      "sha256": "41b4d9247ca73ac7b37fce461611438e3e277c9dbc489f27038f6a16f92e52f0"
+    },
+    {
+      "path": "git_export/metagenomic_environment_benchmark_release/manuscript_evaluation/build_manuscript_results.py",
+      "sha256": "b893d12384b9b44f6af8ca79c055d945a1d93790ef47cbc4b73bf0beb087a9e7"
+    },
+    {
+      "path": "git_export/metagenomic_environment_benchmark_release/manuscript_evaluation/collect_manuscript_outputs.py",
+      "sha256": "419ac4383edf7aaca21d740a0572a797d1e1d7116283223c2b7a5c1eb44bf152"
+    },
+    {
+      "path": "git_export/metagenomic_environment_benchmark_release/manuscript_evaluation/refresh_genus_matched.slurm",
+      "sha256": "e88ac70ad58637b7ad9842e96f8bd9fa435c119346afda7a5bff939a67a4525a"
+    },
+    {
+      "path": "git_export/metagenomic_environment_benchmark_release/taxonomy/taxonomy_attention_mil/run_nested_cv.py",
+      "sha256": "b75d7ca9f6d8f0d99631ea43ff155a543082a8c62e282f89100ff0d6cc05e759"
+    }
+  ],
+  "slurm_jobs": {
+    "matched_figure_and_export_afterok": 58058680,
+    "matched_training_aggregate_afterok": 58058673,
+    "matched_training_genus_low9": 58058669,
+    "matched_training_genus_validation_51": 58058662,
+    "ont_test_time": 58057357,
+    "ont_test_time_aggregate": 58058003,
+    "pacbio_full_depth_aggregate": 58057950,
+    "pacbio_full_depth_members": 58057409,
+    "pacbio_test_time_aggregate": 58057989,
+    "pacbio_test_time_members": 58057466
+  },
+  "software_environment": {
+    "aggregation_python": "conda_envs/method_benchmark_ml_20260819_recovered/bin/python",
+    "taxonomy_abmil_conda_lock": "git_export/metagenomic_environment_benchmark_release/locks/taxonomy_abmil_conda_explicit.txt",
+    "training_python": "conda_envs/method_benchmark_attention_optuna_v1/bin/python",
+    "validation_gpu": "NVIDIA 2080 (Slurm node compute_node; full array may use mixed GPU nodes)"
+  },
+  "superseded_jobs": {
+    "canceled_after_empty_bag_index_error": [
+      58057896,
+      58058135,
+      58058567
+    ]
+  }
+}

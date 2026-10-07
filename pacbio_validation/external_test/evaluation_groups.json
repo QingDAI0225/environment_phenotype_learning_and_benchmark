@@ -1,0 +1,38 @@
+{
+  "challenging_sludge_replacements": [
+    {
+      "bioproject": "PRJNA1029214",
+      "biosample": "SAMN37864934",
+      "run": "SRR26425197"
+    },
+    {
+      "bioproject": "PRJNA1029224",
+      "biosample": "SAMN37864949",
+      "run": "SRR26424594"
+    },
+    {
+      "bioproject": "PRJNA1029205",
+      "biosample": "SAMN37864935",
+      "run": "SRR26425191"
+    }
+  ],
+  "output_sha256": "8e1fa6583f544f9adab1fb0bbd31cd391390a84fd2371f76feea2aa17028e3e7",
+  "panel_counts": {
+    "canonical": 47,
+    "challenging": 84,
+    "excluded": 17
+  },
+  "replacement_seed": 42,
+  "rule": "Move the three verified PRJEB83306 influent BioSamples to canonical. Replace them in challenging with three distinct-project activated-sludge BioSamples from the original canonical group, selected by SHA256 of fixed seed 42, BioProject and BioSample. Exclude the other 17 original-canonical Wastewater BioSamples from formal panel and combined scores; retain their source records and frozen predictions. All five-class labels and per-sample predictions remain unchanged.",
+  "script_sha256": "ea7fd31bb40f250d41ddcdbbd5b42d21e3e6f78e63f69fc20c4af3c7ef21a845",
+  "source_confirmed_sha256": "b0193d00bd660e651f417bea0162e4a3ae09bdbdf1b2d26bb0f1c9576681a0df",
+  "source_selected_sha256": "e40db18df59ab6487fe8cd5c4605f5af83173885f1a75e06ff1cf8b329035639",
+  "wastewater_subtypes": {
+    "activated_sludge": 15,
+    "digester": 10,
+    "effluent": 3,
+    "influent": 3,
+    "pilot_plant_material_unspecified": 5,
+    "sludge": 3
+  }
+}

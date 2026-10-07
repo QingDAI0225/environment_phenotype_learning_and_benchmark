@@ -1,0 +1,28 @@
+method	panel	n_samples	n_bioprojects	n_replications	class_counts	accuracy	balanced_accuracy_observed_classes	macro_f1_all_five_classes	macro_f1_observed_classes
+xgb_family	all	131	85	1	"{""Freshwater"": 5, ""Gut"": 40, ""Marine"": 40, ""Soil"": 24, ""Wastewater"": 22}"	0.7938931297709924	0.6239393939393939	0.6515680768185524	0.6515680768185524
+xgb_family	canonical	47	32	1	"{""Gut"": 20, ""Marine"": 20, ""Soil"": 4, ""Wastewater"": 3}"	1.0	1.0	0.8	1.0
+xgb_family	challenging	84	56	1	"{""Freshwater"": 5, ""Gut"": 20, ""Marine"": 20, ""Soil"": 20, ""Wastewater"": 19}"	0.6785714285714286	0.5757894736842105	0.5940010570824524	0.5940010570824524
+enet_species	all	131	85	1	"{""Freshwater"": 5, ""Gut"": 40, ""Marine"": 40, ""Soil"": 24, ""Wastewater"": 22}"	0.7786259541984732	0.5893939393939395	0.6260780984719865	0.6260780984719865
+enet_species	canonical	47	32	1	"{""Gut"": 20, ""Marine"": 20, ""Soil"": 4, ""Wastewater"": 3}"	1.0	1.0	0.8	1.0
+enet_species	challenging	84	56	1	"{""Freshwater"": 5, ""Gut"": 20, ""Marine"": 20, ""Soil"": 20, ""Wastewater"": 19}"	0.6547619047619048	0.5526315789473684	0.5676100628930818	0.5676100628930818
+taxonomy_abmil_species	all	131	85	1	"{""Freshwater"": 5, ""Gut"": 40, ""Marine"": 40, ""Soil"": 24, ""Wastewater"": 22}"	0.7786259541984732	0.613939393939394	0.6433727921143266	0.6433727921143266
+taxonomy_abmil_species	canonical	47	32	1	"{""Gut"": 20, ""Marine"": 20, ""Soil"": 4, ""Wastewater"": 3}"	1.0	1.0	0.8	1.0
+taxonomy_abmil_species	challenging	84	56	1	"{""Freshwater"": 5, ""Gut"": 20, ""Marine"": 20, ""Soil"": 20, ""Wastewater"": 19}"	0.6547619047619048	0.5557894736842106	0.5907523939808482	0.5907523939808482
+taxonomy_abmil_genus	all	131	85	1	"{""Freshwater"": 5, ""Gut"": 40, ""Marine"": 40, ""Soil"": 24, ""Wastewater"": 22}"	0.8244274809160306	0.6595454545454545	0.6870772638214498	0.6870772638214498
+taxonomy_abmil_genus	canonical	47	32	1	"{""Gut"": 20, ""Marine"": 20, ""Soil"": 4, ""Wastewater"": 3}"	1.0	1.0	0.8	1.0
+taxonomy_abmil_genus	challenging	84	56	1	"{""Freshwater"": 5, ""Gut"": 20, ""Marine"": 20, ""Soil"": 20, ""Wastewater"": 19}"	0.7261904761904762	0.6173684210526316	0.6435260696720799	0.6435260696720799
+evo2_abmil_3seed	all	131	85	1	"{""Freshwater"": 5, ""Gut"": 40, ""Marine"": 40, ""Soil"": 24, ""Wastewater"": 22}"	0.8015267175572519	0.7607575757575759	0.7079922027290447	0.7079922027290447
+evo2_abmil_3seed	canonical	47	32	1	"{""Gut"": 20, ""Marine"": 20, ""Soil"": 4, ""Wastewater"": 3}"	0.9787234042553191	0.9875	0.7948717948717949	0.9935897435897436
+evo2_abmil_3seed	challenging	84	56	1	"{""Freshwater"": 5, ""Gut"": 20, ""Marine"": 20, ""Soil"": 20, ""Wastewater"": 19}"	0.7023809523809523	0.7147368421052632	0.6674394886159593	0.6674394886159593
+evo2_abmil_10seed	all	131	85	1	"{""Freshwater"": 5, ""Gut"": 40, ""Marine"": 40, ""Soil"": 24, ""Wastewater"": 22}"	0.7938931297709924	0.7557575757575757	0.7020844099913867	0.7020844099913867
+evo2_abmil_10seed	canonical	47	32	1	"{""Gut"": 20, ""Marine"": 20, ""Soil"": 4, ""Wastewater"": 3}"	0.9787234042553191	0.9875	0.7948717948717949	0.9935897435897436
+evo2_abmil_10seed	challenging	84	56	1	"{""Freshwater"": 5, ""Gut"": 20, ""Marine"": 20, ""Soil"": 20, ""Wastewater"": 19}"	0.6904761904761905	0.7047368421052631	0.6577289377289376	0.6577289377289376
+gmm_anchor	all	131	85	1	"{""Freshwater"": 5, ""Gut"": 40, ""Marine"": 40, ""Soil"": 24, ""Wastewater"": 22}"	0.8549618320610687	0.7013636363636364	0.6843527910477063	0.6843527910477063
+gmm_anchor	canonical	47	32	1	"{""Gut"": 20, ""Marine"": 20, ""Soil"": 4, ""Wastewater"": 3}"	0.9574468085106383	0.975	0.7672514619883041	0.9590643274853801
+gmm_anchor	challenging	84	56	1	"{""Freshwater"": 5, ""Gut"": 20, ""Marine"": 20, ""Soil"": 20, ""Wastewater"": 19}"	0.7976190476190477	0.6763157894736842	0.6611111111111111	0.6611111111111111
+kmeans_xgb	all	131	85	1	"{""Freshwater"": 5, ""Gut"": 40, ""Marine"": 40, ""Soil"": 24, ""Wastewater"": 22}"	0.8244274809160306	0.6621212121212121	0.6531961885530384	0.6531961885530384
+kmeans_xgb	canonical	47	32	1	"{""Gut"": 20, ""Marine"": 20, ""Soil"": 4, ""Wastewater"": 3}"	0.9574468085106383	0.975	0.7894736842105263	0.9868421052631579
+kmeans_xgb	challenging	84	56	1	"{""Freshwater"": 5, ""Gut"": 20, ""Marine"": 20, ""Soil"": 20, ""Wastewater"": 19}"	0.75	0.6368421052631579	0.6264277715565509	0.6264277715565509
+kmeans_lda	all	131	85	9	"{""Freshwater"": 5, ""Gut"": 40, ""Marine"": 40, ""Soil"": 24, ""Wastewater"": 22}"	0.6454622561492791	0.6881313131313131	0.5892064734487539	0.5892064734487539
+kmeans_lda	canonical	47	32	9	"{""Gut"": 20, ""Marine"": 20, ""Soil"": 4, ""Wastewater"": 3}"	0.7257683215130022	0.8388888888888889	0.5843597112000964	0.7304496390001205
+kmeans_lda	challenging	84	56	9	"{""Freshwater"": 5, ""Gut"": 20, ""Marine"": 20, ""Soil"": 20, ""Wastewater"": 19}"	0.6005291005291006	0.6386549707602339	0.5503732882620359	0.5503732882620359

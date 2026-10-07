@@ -1,0 +1,43 @@
+{
+  "accepted_job_ids": {
+    "evo2_abmil": 58035393,
+    "evo2_container": 58035600,
+    "evo2_embedding": 58034977,
+    "evo2_model_sha256": 58035741,
+    "final_results": 58035515,
+    "gmm": 58035624,
+    "kmeans_lda": 58035303,
+    "kmeans_xgb": 58035301,
+    "kraken2": 58034886,
+    "kraken_summary": 58035216,
+    "pack_embeddings": 58035265,
+    "pca": 58035364,
+    "taxonomy_family_xgb": 58035218,
+    "taxonomy_species_abmil": 58035434,
+    "taxonomy_species_enet": 58035221
+  },
+  "dependency_manifest_sha256": "6c5c42d62b40807028d209f47784fab5e17ecfedc9aa50a8463c1be0a6012d89",
+  "evo2": {
+    "batch_size": 32,
+    "container_sha256": "3bcbfab2249114c3e68daa83157d33ad6479618033227c86da5cd116400987f8",
+    "embedding_script_sha256": "3271f63726c2ce194c4bae62ebfc88ffddf7314577a89f01b081c853326f36f8",
+    "installation": "7B Light, no Transformer Engine",
+    "layer": "blocks.20.mlp.l3",
+    "model": "official evo2_7b",
+    "model_snapshots": [
+      "bda0089f92582d5baabf0f22d9fc85f3588f6b58"
+    ],
+    "model_weights_sha256": "c66645929dc1b9c631f5be656da8726f38946315dc9167000a615dd626fcecf4",
+    "package_version": "0.6.0",
+    "torch_version": "2.7.1+cu128",
+    "wrapper_sha256": "1f8644924ae85def3b8532a0bdde0c3e968ca9e28ddd2b02fe63ed6e5668ba8a"
+  },
+  "frozen_inputs_sha256": "95ce8ef461095cfc49aee08a02cef39724cef0688d81c5ea8a3da2cf3b6edf53",
+  "panel_manifest_sha256": "e40db18df59ab6487fe8cd5c4605f5af83173885f1a75e06ff1cf8b329035639",
+  "script_manifest_sha256": "bdbac059b37e5ae13d18ff7a94acd228845f734514e75fa9f0cc52f1c83bbef9",
+  "taxonomy": {
+    "kraken2_version": "2.17.1",
+    "reference": "k2_pluspfp_20260226 full",
+    "reference_manifest_sha256": "d2a1d5e33430fcbb4073564ca1cff7d1fb13754eaf1c8b554a417089e44aec73"
+  }
+}

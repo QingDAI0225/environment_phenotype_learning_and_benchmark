@@ -1,0 +1,12 @@
+{
+  "depth": 2000,
+  "n_core_samples": 150,
+  "pinned_summary_provenance_sha256": "f3f0fac47847583db3b768896f93d59259e7e1a77841909aeea34fdc01c51a4f",
+  "ranks": [
+    "family",
+    "genus",
+    "species"
+  ],
+  "status": "all direct-rank clade counts and unclassified/root accounting match across accepted XGB synthetic reports and pinned full PlusPFP core reports",
+  "xgb_report_complete_sha256": "2c6ab527eb35ab47c98f750be62c6afae67ba3c9f2eba13c86a74dfb2c5b40e1"
+}

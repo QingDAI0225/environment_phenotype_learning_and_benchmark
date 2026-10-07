@@ -1,0 +1,1 @@
+c66645929dc1b9c631f5be656da8726f38946315dc9167000a615dd626fcecf4  pacbio_validation/external_test/evo2_cache/hf_cache/hub/models--arcinstitute--evo2_7b/snapshots/bda0089f92582d5baabf0f22d9fc85f3588f6b58/evo2_7b.pt

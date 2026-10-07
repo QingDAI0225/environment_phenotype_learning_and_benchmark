@@ -1,0 +1,55 @@
+{
+  "cpu_constraint": "sapphirerapids",
+  "frozen_at_utc": "2026-10-05T04:27:47.059434+00:00",
+  "input_sha256": {
+    "base_prepare_audit": "bfc067507bdec6f1c90be06b8de84deafbe321bb9367d440a65dfcea3cd79c8c",
+    "depth_plan": "b814480871dca8b8792fe1f71928e0ed0c63f3d9844685dc7731029b54944ef5",
+    "eleven_c_final_audit": "59c19fb11e9f03e31cf0c89bef25ecdd2615756cdfc7a76b439a94b626bf1fe9",
+    "eleven_c_outer_fold_performance": "338f1d8b94f07e30965b77842ae380c287154d84036c5f2f3d69f2c7fef3bbe1",
+    "old_maps_complete": "611a145eb256c2a69ef641d8be2fae4b96403fbcf4a599aaba38846ce6974b8e",
+    "original_fit_source": "75ea630eb160d2912aa8c524b65e6a318bdd97ae074a4c2032758410466d588f",
+    "original_joint_plan_source": "82ef45b80c2f5da6a5a78d473e56e54865cdf9b6d4ee666bc1e02caa6c3e02bb",
+    "original_plan_source": "baa59f86e1e7aa631641e899e1686dd2f1036db88946a77c9732ccee9c9027c8",
+    "project_label_maps": "cc358bc59306e49416e04cbe06fa79e6b5e6c3a2e6776bc025c4fcaff397b448"
+  },
+  "logistic_c_grid": [
+    1e-06,
+    1e-05,
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0,
+    1000.0,
+    10000.0
+  ],
+  "maps_reuse": "exact same 1000 previously accepted project-label mappings; each mapping reruns nested feasible read plan, inner C selection, outer logistic fit and test",
+  "n_permutations": 1000,
+  "n_taxa": 29,
+  "observed_statistics": {
+    "fraction_taxa_above_chance": 0.8620689655172413,
+    "mean_ba_improvement": 0.07872924648786718,
+    "mean_normalized_improvement": 0.11376117496807152,
+    "median_normalized_improvement": 0.08888888888888886,
+    "n_taxa_above_chance": 25
+  },
+  "p_value_rule": "(1 + number of permutation statistics >= observed statistic) / 1001; one-sided; no adaptive increase in permutations",
+  "primary_alpha_one_sided": 0.05,
+  "primary_definition": "arithmetic mean over 29 taxa of [mean outer balanced accuracy minus 1/number of eligible environments in that taxon]",
+  "primary_statistic": "mean_ba_improvement",
+  "project_label_scheme": "one common permuted environment label per source BioProject across all 29 taxa; preserve overall project label counts; condition on feasible nested plan for all 29 taxa",
+  "protocol_id": "within_taxon_29_project_joint_perm_11c_v1",
+  "representation": "frozen_evo2_l2",
+  "sensitivity_definitions": {
+    "fraction_taxa_above_chance": "fraction of 29 taxa with mean outer BA > taxon-specific chance",
+    "mean_normalized_improvement": "mean over 29 taxa of (BA-chance)/(1-chance)",
+    "median_normalized_improvement": "median over 29 taxa of (BA-chance)/(1-chance)"
+  },
+  "sensitivity_statistics": [
+    "fraction_taxa_above_chance",
+    "mean_normalized_improvement",
+    "median_normalized_improvement"
+  ]
+}

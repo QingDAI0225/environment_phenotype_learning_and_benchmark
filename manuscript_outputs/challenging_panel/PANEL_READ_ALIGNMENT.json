@@ -1,0 +1,7 @@
+{
+  "alignment": "same_complete_2000_read_set_per_sample; no sampling ambiguity",
+  "all_embedding_source_read_counts_exactly_2000": true,
+  "all_fasta_read_ids_ordered_read000001_to_read002000": true,
+  "n_samples": 50,
+  "reads_per_sample": 2000
+}

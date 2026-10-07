@@ -1,0 +1,11 @@
+{
+  "canonical_low_depth_subsets_sha256": "4d3400958de909a4044c270137d4524aa2d8c9d677a3bc6a8c61429d4b9022a5",
+  "fitted_model_sha256": "faa6c79f7703c9dbf9515b74528be736ad19abbd6983c6134d3bccf93031f67b",
+  "full_depth_reference_max_probability_difference": 0.0866913683205206,
+  "full_depth_same_labels": true,
+  "implementation_sha256": "ac2cfb766fe57b3d32b0ffed437f363d537772d88f714b0a98d8f47121b88b8e",
+  "method": "xgb",
+  "outer_fold": 6,
+  "predictions_sha256": "52ffedc78ba04300a235e4a6933d81e398162c3a979361f2ed5916d23ddfc511",
+  "reference_label_mismatches": []
+}

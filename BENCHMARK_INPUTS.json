@@ -1,0 +1,162 @@
+{
+  "design": {
+    "core_biosamples": 150,
+    "depths": [
+      5,
+      10,
+      20,
+      50,
+      100,
+      300,
+      500,
+      1000,
+      1500,
+      2000
+    ],
+    "full_depth_unique_training_sets": 1,
+    "inner_folds": 5,
+    "lower_depth_test_subsets_per_training_model": 10,
+    "lower_depth_training_subsets_per_fold": 10,
+    "outer_folds": 6,
+    "read_subset_base_seed": 1729,
+    "read_subset_uses_calendar_date": false,
+    "source_bioproject_disjoint": true,
+    "test_biosamples_per_outer_fold": 25
+  },
+  "environment_locks": {
+    "evo2_abmil_conda_explicit.txt": {
+      "sha256": "c96634a2a3422b62a3b442146a5de68c8851c6de6b1a4e7f5f16d655aa8d2cb8",
+      "source": "embedding_results/method_benchmark_data_20260503/analyses/abmil_reconstructed_index_parity_v1/conda_explicit.txt"
+    },
+    "gmm_anchor_conda_explicit.txt": {
+      "sha256": "877eac07431080e67e4e9e3fbc68b3a521ebe25a31b273d80d1650fc4fdd2532",
+      "source": "embedding_results/method_benchmark_data_20260503/analyses/gmm_anchor_deterministic_v1/provenance/conda_explicit.txt"
+    },
+    "kmeans_lda_conda_explicit.txt": {
+      "sha256": "cf3c3b4f339af1eddaee2ec95f787ccbb87da67fa13ec85deaa1f5f1e0139c53",
+      "source": "embedding_results/method_benchmark_data_20260503/analyses/kmeans_lda_reproduction_v1/conda_explicit.txt"
+    },
+    "kmeans_xgb_conda_explicit.txt": {
+      "sha256": "cf3c3b4f339af1eddaee2ec95f787ccbb87da67fa13ec85deaa1f5f1e0139c53",
+      "source": "embedding_results/method_benchmark_data_20260503/analyses/kmeans_xgb_reproduction_v1/conda_explicit.txt"
+    },
+    "taxonomy_abmil_conda_explicit.txt": {
+      "sha256": "c96634a2a3422b62a3b442146a5de68c8851c6de6b1a4e7f5f16d655aa8d2cb8",
+      "source": "embedding_results/method_benchmark_data_20260503/analyses/taxonomy_pinned_kraken_reproduction_v1/abmil_env_explicit.txt"
+    },
+    "taxonomy_ml_conda_explicit.txt": {
+      "sha256": "cf3c3b4f339af1eddaee2ec95f787ccbb87da67fa13ec85deaa1f5f1e0139c53",
+      "source": "embedding_results/method_benchmark_data_20260503/analyses/taxonomy_training_matched_fullpluspfp_v1/conda_explicit.txt"
+    }
+  },
+  "inputs": {
+    "abmil_environment_lock": {
+      "bytes": 17102,
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/abmil_reconstructed_index_parity_v1/conda_explicit.txt",
+      "sha256": "c96634a2a3422b62a3b442146a5de68c8851c6de6b1a4e7f5f16d655aa8d2cb8"
+    },
+    "core_samples": {
+      "bytes": 58190,
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/abmil_main_reproduction_v1/source/metadata/core_samples.tsv",
+      "sha256": "46b4e22a2f942e70291ef24bd0589acdd27f4ded9c775f761121525821d26527"
+    },
+    "evo2_embedding_asset_manifest": {
+      "bytes": 113227651,
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/environment_attention_optuna_expanded56_v2/embedding/embedding_asset_manifest.tsv",
+      "sha256": "e71042c83fb42fe298c5b586ca00e42af4db5146d1fc5e361a4875a4126a15d7"
+    },
+    "full_depth_read_subsets": {
+      "bytes": 93300053,
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/abmil_reconstructed_index_parity_v1/frozen_inputs/subsets_2000.tsv",
+      "sha256": "41f842db968239899614fb39712fc207d5eead36f4e03f29a6f4d3332e7ae949"
+    },
+    "gmm_packed_complete": {
+      "bytes": 912,
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/gmm_anchor_deterministic_v1/assets/packed/COMPLETE.json",
+      "sha256": "b989097406425438885f5effe121cb5b79f0e56506e293cbcb5da7e0cb23538c"
+    },
+    "gmmenvironment_lock": {
+      "bytes": 7448,
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/gmm_anchor_deterministic_v1/provenance/conda_explicit.txt",
+      "sha256": "877eac07431080e67e4e9e3fbc68b3a521ebe25a31b273d80d1650fc4fdd2532"
+    },
+    "kraken_per_read_complete": {
+      "bytes": 467,
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/core_kraken2_per_read_pinned_20260226_replay_v1/COMPLETE.json",
+      "sha256": "75a379d27fbbcd1a7dfe25f6152eb368eb54cf4015ceba011feade854c6581b7"
+    },
+    "kraken_reference_complete": {
+      "bytes": 797,
+      "path": "reference/kraken2/k2_pluspfp_full_20260226/REFERENCE_COMPLETE.json",
+      "sha256": "d2a1d5e33430fcbb4073564ca1cff7d1fb13754eaf1c8b554a417089e44aec73"
+    },
+    "lda_current_environment_lock": {
+      "bytes": 12987,
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/kmeans_lda_reproduction_v1/conda_explicit.txt",
+      "sha256": "cf3c3b4f339af1eddaee2ec95f787ccbb87da67fa13ec85deaa1f5f1e0139c53"
+    },
+    "lda_packed_complete": {
+      "bytes": 912,
+      "path": "embedding_results/method_benchmark_data_20260503/feature_cache/anchor_allocation_shift0_l20_4kb_l2_seed20260819_schema2/COMPLETE.json",
+      "sha256": "b989097406425438885f5effe121cb5b79f0e56506e293cbcb5da7e0cb23538c"
+    },
+    "nine_depth_read_subsets": {
+      "bytes": 160962803,
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/abmil_reconstructed_index_parity_v1/frozen_inputs/subsets_nine.tsv",
+      "sha256": "4d3400958de909a4044c270137d4524aa2d8c9d677a3bc6a8c61429d4b9022a5"
+    },
+    "project_disjoint_splits": {
+      "bytes": 320344,
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/abmil_main_reproduction_v1/source/metadata/core_project_nested_splits.tsv",
+      "sha256": "bd3656cf5516d90d0cea20937e8dda08ab6b41fa784451b03e617ab0cc774121"
+    },
+    "run_index": {
+      "bytes": 58948,
+      "path": "embedding_results/method_benchmark_data_20260503/formal_backup_embeddings_20260705/metadata/core_run_index_subset.tsv",
+      "sha256": "1609fabeb41760a579fdf09cda2df352ad57ef179841a1ce03a4a7c46348fb54"
+    },
+    "taxonomy_ml_environment_lock": {
+      "bytes": 12987,
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/taxonomy_training_matched_fullpluspfp_v1/conda_explicit.txt",
+      "sha256": "cf3c3b4f339af1eddaee2ec95f787ccbb87da67fa13ec85deaa1f5f1e0139c53"
+    },
+    "xgb_feature_archive_inventory": {
+      "bytes": 72633,
+      "path": "embedding_results/method_benchmark_data_20260503/analyses/kmeans_xgb_reproduction_v1/SHA256SUMS.txt",
+      "sha256": "045ad88f8a2110a0a592f1347e7cdc678daee4a36227bdd5a53592eaf20d9c6d"
+    }
+  },
+  "model_seeds": {
+    "evo2_abmil": "Same original three model-seed indices and Optuna sampler seed for all training replicates; each replicate changes only its frozen training-read subset.",
+    "gmm_anchor": "At train_rep=r, GMM seed tuple is (20260819+r-1, 20260820+r-1, 20260821+r-1); r=1 matches the 2,000 baseline. The same tuple for a given r is used at every lower depth.",
+    "taxonomy_abmil": "Original three seed indices 20260827/20260828/20260829; inner and outer training seed each adds (train_rep-1)*100000, and Optuna wave sampler adds train_rep-1. r=1 matches the 2,000 baseline.",
+    "taxonomy_elastic_net": "Original seed 1729 with fold offsets; train_rep r adds (r-1)*100000 for model fits; same r-specific seeds at all nine depths. max_iter=20000.",
+    "taxonomy_xgb": "64 random candidate configurations from one default_rng(20260601), plus 2 reference trials. XGB fit seeds use 20260601 + fold offsets + (train_rep-1)*100000; same r-specific seeds at all nine depths."
+  },
+  "packaged_metadata": {
+    "core_project_nested_splits.tsv": {
+      "sha256": "bd3656cf5516d90d0cea20937e8dda08ab6b41fa784451b03e617ab0cc774121",
+      "bytes": 320344
+    },
+    "core_run_index_subset.tsv": {
+      "sha256": "3fd65fdfb1139cd129fe9c824eebe0251cb5fe73233245032f4c378772765fcf",
+      "bytes": 54297
+    },
+    "core_samples.tsv": {
+      "sha256": "8cda25f7628cd07089f6ee9653d87e79c68d54d6f91e2d190690e941afdcb418",
+      "bytes": 53539
+    },
+    "core_samples_minimal.tsv": {
+      "sha256": "64d483d44064692666933c17535e66b23e5a74a62b00dcbe0febe2e631c86cb5",
+      "bytes": 9722
+    },
+    "outer_panel_project_descriptions.tsv": {
+      "sha256": "6151f62c9bf19f4af625ca366837c3f018523075ba1f3e17216a850f7fddcb4d",
+      "bytes": 890
+    },
+    "outer_panel_samples.tsv": {
+      "sha256": "33f278de8276d079213a22d1ba1a13290a09946c6d88b9942c70ca5d44d0d516",
+      "bytes": 3144
+    }
+  }
+}

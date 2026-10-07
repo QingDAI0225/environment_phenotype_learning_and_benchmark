@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Project paths and software environments for benchmark workflows.
+
+set -euo pipefail
+
+_THIS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export METHOD_BENCHMARK_EXPORT_ROOT="${METHOD_BENCHMARK_EXPORT_ROOT:-$(cd "${_THIS_DIR}/.." && pwd)}"
+
+_DEFAULT_DNA_LM_ROOT="${METHOD_BENCHMARK_EXPORT_ROOT}"
+if [[ "$(basename "$(dirname "${METHOD_BENCHMARK_EXPORT_ROOT}")")" == "git_export" ]]; then
+  _DEFAULT_DNA_LM_ROOT="$(cd "${METHOD_BENCHMARK_EXPORT_ROOT}/../.." && pwd)"
+fi
+export DNA_LM_ROOT="${DNA_LM_ROOT:-${_DEFAULT_DNA_LM_ROOT}}"
+export METHOD_BENCHMARK_DATA_ROOT="${METHOD_BENCHMARK_DATA_ROOT:-${DNA_LM_ROOT}/data/method_benchmark}"
+export METHOD_BENCHMARK_ANALYSES_ROOT="${METHOD_BENCHMARK_ANALYSES_ROOT:-${METHOD_BENCHMARK_DATA_ROOT}/analyses}"
+export METHOD_BENCHMARK_LOG_ROOT="${METHOD_BENCHMARK_LOG_ROOT:-${METHOD_BENCHMARK_DATA_ROOT}/logs}"
+export METHOD_BENCHMARK_SCRIPT_ROOT="${METHOD_BENCHMARK_SCRIPT_ROOT:-${METHOD_BENCHMARK_EXPORT_ROOT}}"
+
+export METHOD_BENCHMARK_ML_ENV="${METHOD_BENCHMARK_ML_ENV:-${DNA_LM_ROOT}/envs/method_benchmark_ml}"
+export METHOD_BENCHMARK_TORCH_ENV="${METHOD_BENCHMARK_TORCH_ENV:-${DNA_LM_ROOT}/envs/method_benchmark_torch_cuda}"
+export METHOD_BENCHMARK_SKLEARN_ENV="${METHOD_BENCHMARK_SKLEARN_ENV:-${DNA_LM_ROOT}/envs/method_benchmark_sklearn}"
+
+export METHOD_BENCHMARK_AWS_BASE="${METHOD_BENCHMARK_AWS_BASE:-}"
+export RCLONE_CONTAINER="${RCLONE_CONTAINER:-docker://rclone/rclone}"
+export RCLONE_BIND_PATHS="${RCLONE_BIND_PATHS:-${DNA_LM_ROOT}}"
+
+case ":${PYTHONPATH:-}:" in
+  *":${METHOD_BENCHMARK_EXPORT_ROOT}/shared:"*) ;;
+  *) export PYTHONPATH="${METHOD_BENCHMARK_EXPORT_ROOT}/shared${PYTHONPATH:+:${PYTHONPATH}}" ;;
+esac
+
+mkdir -p "${METHOD_BENCHMARK_LOG_ROOT}"

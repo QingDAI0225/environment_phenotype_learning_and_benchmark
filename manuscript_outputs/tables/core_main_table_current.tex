@@ -1,0 +1,36 @@
+\begin{table*}[htbp]
+\centering
+\caption{Current 2,000-fragment project-disjoint core benchmark. Scores use 150 held-out BioSamples in six outer folds. F1, precision, accuracy, and AUROC are pooled outer-fold metrics; fold F1 is the six-fold mean $\pm$ standard error. Evo2 K-means--LDA entries average nine separately scored protocol models. Evo2 ABMIL (10 seeds) is an ensemble-size sensitivity analysis. Fusion policies were selected on inner folds and could choose taxonomy alone or Evo2 alone.}
+\label{tab:core_current}
+\fontsize{6.5}{7.5}\selectfont
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+Method & Macro F1 & Fold F1 $\pm$ SE & Macro precision & Accuracy & Macro AUROC\\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{Taxonomy}}\\[-1pt]
+Taxonomy family + XGBoost & 0.91 & $0.90 \pm 0.02$ & 0.91 & 0.91 & 0.99\\
+Taxonomy genus + XGBoost & 0.88 & $0.88 \pm 0.05$ & 0.89 & 0.89 & 0.98\\
+Taxonomy species + XGBoost & 0.88 & $0.87 \pm 0.04$ & 0.89 & 0.88 & 0.99\\
+Taxonomy family + Elastic net & 0.95 & $0.95 \pm 0.03$ & 0.95 & 0.95 & 1.00\\
+Taxonomy genus + Elastic net & 0.96 & $0.96 \pm 0.02$ & 0.96 & 0.96 & 1.00\\
+Taxonomy species + Elastic net & 0.97 & $0.97 \pm 0.01$ & 0.97 & 0.97 & 1.00\\
+Taxonomy family + ABMIL & 0.87 & $0.86 \pm 0.04$ & 0.87 & 0.87 & 0.96\\
+Taxonomy genus + ABMIL & 0.91 & $0.91 \pm 0.04$ & 0.92 & 0.91 & 0.98\\
+Taxonomy species + ABMIL & 0.82 & $0.82 \pm 0.06$ & 0.83 & 0.83 & 0.96\\
+\addlinespace[2pt]
+\multicolumn{6}{@{}l}{\textbf{Evo2}}\\[-1pt]
+Evo2 ABMIL (3 seeds) & 0.93 & $0.92 \pm 0.04$ & 0.94 & 0.93 & 0.99\\
+Evo2 GMM anchors & 0.93 & $0.92 \pm 0.04$ & 0.94 & 0.93 & 0.98\\
+Evo2 K-means + XGBoost & 0.74 & $0.72 \pm 0.04$ & 0.74 & 0.74 & 0.94\\
+Evo2 ABMIL (10 seeds) & 0.97 & $0.96 \pm 0.04$ & 0.97 & 0.97 & 1.00\\
+Evo2 K-means + LDA & 0.72 & $0.71 \pm 0.06$ & 0.74 & 0.72 & 0.86\\
+\addlinespace[2pt]
+\multicolumn{6}{@{}l}{\textbf{Fusion}}\\[-1pt]
+XGB feature fusion & 0.88 & $0.88 \pm 0.05$ & 0.89 & 0.89 & 0.98\\
+XGB probability fusion & 0.85 & $0.84 \pm 0.04$ & 0.86 & 0.85 & 0.99\\
+ABMIL feature fusion & 0.92 & $0.91 \pm 0.02$ & 0.93 & 0.92 & 0.99\\
+ABMIL probability fusion & 0.93 & $0.92 \pm 0.04$ & 0.94 & 0.93 & 0.99\\
+\bottomrule
+\end{tabular*}
+\end{table*}

@@ -1,0 +1,207 @@
+{
+  "implementation_sha256": "fbb09759169fbd4d302db35a1bd8edf0122c98ea63a5224b69f28241dccf2b49",
+  "members": [
+    {
+      "final_selected_candidate": "embedding_results/method_benchmark_data_20260503/analyses/abmil_reconstructed_index_parity_v1/units/depth_2000/outer_fold_01/selected_candidate.json",
+      "final_selected_sha256": "d67b0ca3fd59589984cb1713940c5634d72e8fbed0962f3431f9bb2b1309e0ec",
+      "member_id": "fold01_seed01",
+      "pca_cache_complete_sha256": "d3d0e240934af6262b36f7810433b5f9aab894d8de4109b6056b3829563ff963",
+      "refit_epoch": 66,
+      "seed": 1729,
+      "source_model": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_fullcore_refit_stability_v2/embedding/members/member_fold01_seed01/model.pt",
+      "source_model_sha256": "0f201c31096cf53c14297e484b90e8ff8279652ec6c74a658e151b92924beb3d",
+      "source_predictions_sha256": "ffcec069620e730dfaa1eade3f1d1721ef408b0ed5a9c69060c2f21f5b8201f6"
+    },
+    {
+      "final_selected_candidate": "embedding_results/method_benchmark_data_20260503/analyses/abmil_reconstructed_index_parity_v1/units/depth_2000/outer_fold_01/selected_candidate.json",
+      "final_selected_sha256": "d67b0ca3fd59589984cb1713940c5634d72e8fbed0962f3431f9bb2b1309e0ec",
+      "member_id": "fold01_seed02",
+      "pca_cache_complete_sha256": "d3d0e240934af6262b36f7810433b5f9aab894d8de4109b6056b3829563ff963",
+      "refit_epoch": 66,
+      "seed": 2718,
+      "source_model": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_fullcore_refit_stability_v2/embedding/members/member_fold01_seed02/model.pt",
+      "source_model_sha256": "019b5852943d97891cb3a2e49957d37774782f7081a6761344c38b6e01b395f7",
+      "source_predictions_sha256": "87132922092007bf148e80479cddc812dafec71b2384dc8830a022ff17f17d58"
+    },
+    {
+      "final_selected_candidate": "embedding_results/method_benchmark_data_20260503/analyses/abmil_reconstructed_index_parity_v1/units/depth_2000/outer_fold_01/selected_candidate.json",
+      "final_selected_sha256": "d67b0ca3fd59589984cb1713940c5634d72e8fbed0962f3431f9bb2b1309e0ec",
+      "member_id": "fold01_seed03",
+      "pca_cache_complete_sha256": "d3d0e240934af6262b36f7810433b5f9aab894d8de4109b6056b3829563ff963",
+      "refit_epoch": 66,
+      "seed": 3141,
+      "source_model": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_fullcore_refit_stability_v2/embedding/members/member_fold01_seed03/model.pt",
+      "source_model_sha256": "b004ff20d7ab74764f6e68a53a15be94b402e0ffbfa8803a1663bc14eaac3656",
+      "source_predictions_sha256": "443cb5fcdba2ffddba5cca8b6721f137423fbfad6c7fa093a4c29896b87875d9"
+    },
+    {
+      "final_selected_candidate": "embedding_results/method_benchmark_data_20260503/analyses/abmil_reconstructed_index_parity_v1/units/depth_2000/outer_fold_02/selected_candidate.json",
+      "final_selected_sha256": "04ca99286b06ead83d5ad874167ef69e27b6a4beecb609d2a2e4e956e23e6741",
+      "member_id": "fold02_seed01",
+      "pca_cache_complete_sha256": "9c2b67e4976f2e9b51bbdd9a0ef3cf81d1dd5fed580466f9a7eb1306553035bf",
+      "refit_epoch": 19,
+      "seed": 1729,
+      "source_model": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_fullcore_refit_stability_v2/embedding/members/member_fold02_seed01/model.pt",
+      "source_model_sha256": "1178ba31a2706908187e231cfe05100afa535fcfaad72d354a783a07c8c7c61d",
+      "source_predictions_sha256": "4782bc45111c0181d5615d43e578237020c9de4aaf38c7fcdcc3b5f8045a4811"
+    },
+    {
+      "final_selected_candidate": "embedding_results/method_benchmark_data_20260503/analyses/abmil_reconstructed_index_parity_v1/units/depth_2000/outer_fold_02/selected_candidate.json",
+      "final_selected_sha256": "04ca99286b06ead83d5ad874167ef69e27b6a4beecb609d2a2e4e956e23e6741",
+      "member_id": "fold02_seed02",
+      "pca_cache_complete_sha256": "9c2b67e4976f2e9b51bbdd9a0ef3cf81d1dd5fed580466f9a7eb1306553035bf",
+      "refit_epoch": 19,
+      "seed": 2718,
+      "source_model": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_fullcore_refit_stability_v2/embedding/members/member_fold02_seed02/model.pt",
+      "source_model_sha256": "db4c60de2475235b4b2f97126d25cb5e77e747e8462528e62d7fa70130c28d44",
+      "source_predictions_sha256": "cceb9877b6148b8313c2d2138ff5287cae0177ee6e1d0cb61765c7927d55ad00"
+    },
+    {
+      "final_selected_candidate": "embedding_results/method_benchmark_data_20260503/analyses/abmil_reconstructed_index_parity_v1/units/depth_2000/outer_fold_02/selected_candidate.json",
+      "final_selected_sha256": "04ca99286b06ead83d5ad874167ef69e27b6a4beecb609d2a2e4e956e23e6741",
+      "member_id": "fold02_seed03",
+      "pca_cache_complete_sha256": "9c2b67e4976f2e9b51bbdd9a0ef3cf81d1dd5fed580466f9a7eb1306553035bf",
+      "refit_epoch": 19,
+      "seed": 3141,
+      "source_model": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_fullcore_refit_stability_v2/embedding/members/member_fold02_seed03/model.pt",
+      "source_model_sha256": "316b059def01d4022eb292b1ce05e7d0604f7289998e6c3fdb96eb9e44091de9",
+      "source_predictions_sha256": "14e869de2846aaa6ee04a0be31c2e2455a78c78f08c2e812b385ef22f05361a5"
+    },
+    {
+      "final_selected_candidate": "embedding_results/method_benchmark_data_20260503/analyses/abmil_reconstructed_index_parity_v1/units/depth_2000/outer_fold_03/selected_candidate.json",
+      "final_selected_sha256": "91bacd2244c3ebc0db79740de65567e8a9fd8addf4a14e492493543a5d1ce7dd",
+      "member_id": "fold03_seed01",
+      "pca_cache_complete_sha256": "efa82d14bcea1da7a280982924c963169d1179683b8e72d8c3b047a9cf5de2fa",
+      "refit_epoch": 15,
+      "seed": 1729,
+      "source_model": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_fullcore_refit_stability_v2/embedding/members/member_fold03_seed01/model.pt",
+      "source_model_sha256": "14b63307397634e0a912a7c295aa66329b6e71503d25f7be84a74aef01b7e060",
+      "source_predictions_sha256": "e9e3c7a0e4329b694f111a33fc61004a7895b774c816af00668a9b7ec1f94ed6"
+    },
+    {
+      "final_selected_candidate": "embedding_results/method_benchmark_data_20260503/analyses/abmil_reconstructed_index_parity_v1/units/depth_2000/outer_fold_03/selected_candidate.json",
+      "final_selected_sha256": "91bacd2244c3ebc0db79740de65567e8a9fd8addf4a14e492493543a5d1ce7dd",
+      "member_id": "fold03_seed02",
+      "pca_cache_complete_sha256": "efa82d14bcea1da7a280982924c963169d1179683b8e72d8c3b047a9cf5de2fa",
+      "refit_epoch": 15,
+      "seed": 2718,
+      "source_model": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_fullcore_refit_stability_v2/embedding/members/member_fold03_seed02/model.pt",
+      "source_model_sha256": "a8f7d2e02818ca577e1d5afe2416ecd07272a96361ef4023faca83bb7d1c2bd9",
+      "source_predictions_sha256": "0cff6aaa1aaa426bf2adcbd39df9800c22f4ccf32e0ab6d058c70557894d8174"
+    },
+    {
+      "final_selected_candidate": "embedding_results/method_benchmark_data_20260503/analyses/abmil_reconstructed_index_parity_v1/units/depth_2000/outer_fold_03/selected_candidate.json",
+      "final_selected_sha256": "91bacd2244c3ebc0db79740de65567e8a9fd8addf4a14e492493543a5d1ce7dd",
+      "member_id": "fold03_seed03",
+      "pca_cache_complete_sha256": "efa82d14bcea1da7a280982924c963169d1179683b8e72d8c3b047a9cf5de2fa",
+      "refit_epoch": 15,
+      "seed": 3141,
+      "source_model": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_fullcore_refit_stability_v2/embedding/members/member_fold03_seed03/model.pt",
+      "source_model_sha256": "dcaa4a9df9745f75bd40d2e9fd3bd6a78ef679e9f68d2067e85061a583a88320",
+      "source_predictions_sha256": "55b63b938bb7bb32638f29b944c1286ae72c536e352361a61794e9a9965b25d5"
+    },
+    {
+      "final_selected_candidate": "embedding_results/method_benchmark_data_20260503/analyses/abmil_reconstructed_index_parity_v1/units/depth_2000/outer_fold_04/selected_candidate.json",
+      "final_selected_sha256": "dcbab69501c74c2318c29be1f59930116b0952e4d0393627ad04946c008d7a52",
+      "member_id": "fold04_seed01",
+      "pca_cache_complete_sha256": "d3d0e240934af6262b36f7810433b5f9aab894d8de4109b6056b3829563ff963",
+      "refit_epoch": 20,
+      "seed": 1729,
+      "source_model": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_fullcore_refit_stability_v2/embedding/members/member_fold04_seed01/model.pt",
+      "source_model_sha256": "de767573a1e190b63fa3be71eed8d8dbb8ced94f42c582a672e773013e4257d7",
+      "source_predictions_sha256": "46a960217ef19e64967620b2e5a612ef42952116780104e214e9d7edaca06538"
+    },
+    {
+      "final_selected_candidate": "embedding_results/method_benchmark_data_20260503/analyses/abmil_reconstructed_index_parity_v1/units/depth_2000/outer_fold_04/selected_candidate.json",
+      "final_selected_sha256": "dcbab69501c74c2318c29be1f59930116b0952e4d0393627ad04946c008d7a52",
+      "member_id": "fold04_seed02",
+      "pca_cache_complete_sha256": "d3d0e240934af6262b36f7810433b5f9aab894d8de4109b6056b3829563ff963",
+      "refit_epoch": 20,
+      "seed": 2718,
+      "source_model": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_fullcore_refit_stability_v2/embedding/members/member_fold04_seed02/model.pt",
+      "source_model_sha256": "d842c351286490e5ff73c61e1ee849569f57b9e9a92541a00ad2e238031abd4a",
+      "source_predictions_sha256": "dca128f86844017b2567ddd5d39adaa72f0e54f94a2f738ac2ab64f9ec662837"
+    },
+    {
+      "final_selected_candidate": "embedding_results/method_benchmark_data_20260503/analyses/abmil_reconstructed_index_parity_v1/units/depth_2000/outer_fold_04/selected_candidate.json",
+      "final_selected_sha256": "dcbab69501c74c2318c29be1f59930116b0952e4d0393627ad04946c008d7a52",
+      "member_id": "fold04_seed03",
+      "pca_cache_complete_sha256": "d3d0e240934af6262b36f7810433b5f9aab894d8de4109b6056b3829563ff963",
+      "refit_epoch": 20,
+      "seed": 3141,
+      "source_model": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_fullcore_refit_stability_v2/embedding/members/member_fold04_seed03/model.pt",
+      "source_model_sha256": "b1a9ccdf69b14288b1d6c93d8a62d1bc4c913d06591b6a50a237a1a0b37cb825",
+      "source_predictions_sha256": "9f0f7a53bf6dc813eefe1475babc777201596c383b7f298f5dad63282a8ca9ba"
+    },
+    {
+      "final_selected_candidate": "embedding_results/method_benchmark_data_20260503/analyses/abmil_reconstructed_index_parity_v1/units/depth_2000/outer_fold_05/selected_candidate.json",
+      "final_selected_sha256": "4e4c6b30742100f494dbc201a6542d087969ca74f6b401ba02db38d07962313f",
+      "member_id": "fold05_seed01",
+      "pca_cache_complete_sha256": "226283a1500dd7216086f9e58c92e8255fee87f23d35aef7b2eb507c1ea8bae6",
+      "refit_epoch": 54,
+      "seed": 1729,
+      "source_model": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_fullcore_refit_stability_v2/embedding/members/member_fold05_seed01/model.pt",
+      "source_model_sha256": "11a17671ad1fd5f3901ff3cd9be506fc5b795f0364a9987fe0f53cc754bade10",
+      "source_predictions_sha256": "cd9f5093f0d8d17715910ed5118b8b227cc4640d046937de26f2c3af20eb8140"
+    },
+    {
+      "final_selected_candidate": "embedding_results/method_benchmark_data_20260503/analyses/abmil_reconstructed_index_parity_v1/units/depth_2000/outer_fold_05/selected_candidate.json",
+      "final_selected_sha256": "4e4c6b30742100f494dbc201a6542d087969ca74f6b401ba02db38d07962313f",
+      "member_id": "fold05_seed02",
+      "pca_cache_complete_sha256": "226283a1500dd7216086f9e58c92e8255fee87f23d35aef7b2eb507c1ea8bae6",
+      "refit_epoch": 54,
+      "seed": 2718,
+      "source_model": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_fullcore_refit_stability_v2/embedding/members/member_fold05_seed02/model.pt",
+      "source_model_sha256": "a673acad24e601b6dce4d21ea3e00455f05f083b668a127a62088ce4ed991977",
+      "source_predictions_sha256": "86008b7221faa605346a0d9a626b2d690a684c7ea0e5443ddc7ec25ac95c7471"
+    },
+    {
+      "final_selected_candidate": "embedding_results/method_benchmark_data_20260503/analyses/abmil_reconstructed_index_parity_v1/units/depth_2000/outer_fold_05/selected_candidate.json",
+      "final_selected_sha256": "4e4c6b30742100f494dbc201a6542d087969ca74f6b401ba02db38d07962313f",
+      "member_id": "fold05_seed03",
+      "pca_cache_complete_sha256": "226283a1500dd7216086f9e58c92e8255fee87f23d35aef7b2eb507c1ea8bae6",
+      "refit_epoch": 54,
+      "seed": 3141,
+      "source_model": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_fullcore_refit_stability_v2/embedding/members/member_fold05_seed03/model.pt",
+      "source_model_sha256": "d6a8061ab57a99a3ee39737b4b1e409aa7e78677c8047336914d020ddfcaef06",
+      "source_predictions_sha256": "c4eb47352c279af5ca23cc9c0c14f6c976f234c53dc99c8a47dde205bd114615"
+    },
+    {
+      "final_selected_candidate": "embedding_results/method_benchmark_data_20260503/analyses/abmil_reconstructed_index_parity_v1/units/depth_2000/outer_fold_06/selected_candidate.json",
+      "final_selected_sha256": "5f930278af532bd6c9191ce8765416e2deb4f5b082c753e65b14db3b2402cb9d",
+      "member_id": "fold06_seed01",
+      "pca_cache_complete_sha256": "d3d0e240934af6262b36f7810433b5f9aab894d8de4109b6056b3829563ff963",
+      "refit_epoch": 15,
+      "seed": 1729,
+      "source_model": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_fullcore_refit_stability_v2/embedding/members/member_fold06_seed01/model.pt",
+      "source_model_sha256": "6d1fa875b208d6ea94d22598199885beb452427899b005382dc937a55e10b8f9",
+      "source_predictions_sha256": "9398a667e4b74d4920ff1cceefebc6c43c7bc48d344c0916400b6c76ed0019a8"
+    },
+    {
+      "final_selected_candidate": "embedding_results/method_benchmark_data_20260503/analyses/abmil_reconstructed_index_parity_v1/units/depth_2000/outer_fold_06/selected_candidate.json",
+      "final_selected_sha256": "5f930278af532bd6c9191ce8765416e2deb4f5b082c753e65b14db3b2402cb9d",
+      "member_id": "fold06_seed02",
+      "pca_cache_complete_sha256": "d3d0e240934af6262b36f7810433b5f9aab894d8de4109b6056b3829563ff963",
+      "refit_epoch": 15,
+      "seed": 2718,
+      "source_model": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_fullcore_refit_stability_v2/embedding/members/member_fold06_seed02/model.pt",
+      "source_model_sha256": "5ed37bc56e6c161e01e6db4ad4c22343c66edd7ed68aec84ceeb4812a696b270",
+      "source_predictions_sha256": "715398e02878ba247bd75678d99f9cab0b31cf8feb48af1f8fd827367438327d"
+    },
+    {
+      "final_selected_candidate": "embedding_results/method_benchmark_data_20260503/analyses/abmil_reconstructed_index_parity_v1/units/depth_2000/outer_fold_06/selected_candidate.json",
+      "final_selected_sha256": "5f930278af532bd6c9191ce8765416e2deb4f5b082c753e65b14db3b2402cb9d",
+      "member_id": "fold06_seed03",
+      "pca_cache_complete_sha256": "d3d0e240934af6262b36f7810433b5f9aab894d8de4109b6056b3829563ff963",
+      "refit_epoch": 15,
+      "seed": 3141,
+      "source_model": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_fullcore_refit_stability_v2/embedding/members/member_fold06_seed03/model.pt",
+      "source_model_sha256": "11b3bb7e87341201108ffb16350ed8760fc633fc3d137d55e8ecd40118420ccf",
+      "source_predictions_sha256": "a5ddb074bdbbde54c5ff481bb1ae208ffd0a131ac5c29ac78edc96006d7a792a"
+    }
+  ],
+  "n_members": 18,
+  "panel_packed_sha256": "207dc126cf5cb74c22cc58664146fde88fa5c1395a8a7e46562b8e3ac2303349",
+  "selection_equivalence": "all_six_exact_candidate_and_epoch_matches",
+  "source_code": "identical_flexible_encoder_model_and_functionally_identical_inference_source"
+}

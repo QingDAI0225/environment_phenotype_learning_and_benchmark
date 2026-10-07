@@ -1,0 +1,90 @@
+Panel	BioProject	Label	Metadata	n_samples	Family XGB	Species elastic net	Species ABMIL	Genus ABMIL	K-means XGB	K-means LDA	Anchor allocation	ABMIL (3 seeds)	ABMIL (10 seeds)
+Canonical	PRJDB17221	Gut	Horizontal gene transfer shapes pathogenic bacteria in multiple sclerosis_fecal metagenome	2	2/2	2/2	2/2	2/2	2/2	0.67/2 (W1.33)	2/2	2/2	2/2
+Canonical	PRJEB50473	Gut	PacBio HiFi sequencing of a human fecal metagenome	1	1/1	1/1	1/1	1/1	1/1	0.33/1 (W0.67)	1/1	1/1	1/1
+Canonical	PRJEB88618	Gut	Nano-MDBG benchmarking across HiFi and ONT and multiple biomes	1	1/1	1/1	1/1	1/1	1/1	0.89/1 (W0.11)	1/1	1/1	1/1
+Canonical	PRJEB90666	Gut	Optimizing storage, high-molecular weight DNA extraction and genome reconstructions from human faecal samples	3	3/3	3/3	3/3	3/3	3/3	3/3	3/3	3/3	3/3
+Canonical	PRJNA1052403	Gut	Pacbio SMRT sequencing of gut microbime of T2D patients	2	2/2	2/2	2/2	2/2	2/2	0.89/2 (W1.11)	2/2	2/2	2/2
+Canonical	PRJNA1207694	Gut	Global studies of epigenetic phase variation in the gut microbiome	3	3/3	3/3	3/3	3/3	3/3	0.22/3 (W2.78)	3/3	3/3	3/3
+Canonical	PRJNA1445377	Gut	Comparison of Illumina, ONT, and PacBio HiFi sequencing for gut metagenome characterization	1	1/1	1/1	1/1	1/1	1/1	0.44/1 (W0.56)	1/1	1/1	1/1
+Canonical	PRJNA1512081	Gut	Human fecal microbiome multiomics sequencing	3	3/3	3/3	3/3	3/3	3/3	1.33/3 (W1.67)	3/3	3/3	3/3
+Canonical	PRJNA754443	Gut	Comparison of short-read and long-read amplicon and metagenomic sequencing data from clinical microbiome samples	2	2/2	2/2	2/2	2/2	2/2	0/2 (W2)	2/2	2/2	2/2
+Canonical	PRJNA798244	Gut	HiFi Metagenomic Sequencing Enables Assembly of Accurate Circularized Genomes of Long and Uncultured Human Gut Microbiota	1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+Canonical	PRJNA893826	Gut	Culture-independent long read metagenomic diagnostics for genomic surveillance and infection control of pathogenic bacteria in clinical settings	1	1/1	1/1	1/1	1/1	1/1	0.22/1 (F0.33,S0.11,W0.33)	1/1	1/1	1/1
+Canonical	PRJDB11069	Marine	Metaepigenomic anaysis of pelagic microbial communities	1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+Canonical	PRJEB107967	Marine	Long-read metagenomic and metatranscriptomic datasets from marine nano and microplankton	1	1/1	1/1	1/1	1/1	1/1	0.11/1 (F0.89)	1/1	0/1 (F1)	0/1 (F1)
+Canonical	PRJEB52999	Marine	Spring phytoplankton bloom at Helgoland in the year 2020	1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+Canonical	PRJEB66156	Marine	Illumina and PacBio HiFi read metagenomes and 16S rRNA gene amplicons generated from surface seawater samples collected around Herschel Island, Canada, in July-August of 2019 and 2022	1	1/1	1/1	1/1	1/1	0/1 (F1)	0.78/1 (F0.22)	0/1 (F1)	1/1	1/1
+Canonical	PRJEB71397	Marine	Cruise a cross the South Pacific gyre	2	2/2	2/2	2/2	2/2	2/2	2/2	2/2	2/2	2/2
+Canonical	PRJNA1088973	Marine	Depth profile long-read metagenomics of the Mediterranean Sea pelagic microbiota	1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+Canonical	PRJNA1201851	Marine	Hawaii Diel Sampling for Marine Microbial Multi Omics	1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+Canonical	PRJNA1220790	Marine	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_191002.NPB metagenome	1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+Canonical	PRJNA1220791	Marine	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_190717.NPB metagenome	1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+Canonical	PRJNA1220797	Marine	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_110112.NPB metagenome	1	1/1	1/1	1/1	1/1	0/1 (F1)	1/1	1/1	1/1	1/1
+Canonical	PRJNA1220803	Marine	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_120718.NP1 metagenome	1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+Canonical	PRJNA1220805	Marine	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_190410.NPB metagenome	1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+Canonical	PRJNA1220921	Marine	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_110427.NPB metagenome	1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+Canonical	PRJNA1220941	Marine	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_111019.NPB metagenome	1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+Canonical	PRJNA1220977	Marine	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_200108.NPB metagenome	1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+Canonical	PRJNA1263017	Marine	Marine biofilm and seawater metagenome	1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+Canonical	PRJNA1275043	Marine	Seawater microbial communities from Station ALOHA in the North Pacific Subtropical Gyre (NPSG), Pacific Ocean - ChrysoV_050419_NPSG metagenome	1	1/1	1/1	1/1	1/1	1/1	0.78/1 (F0.22)	0/1 (S1)	1/1	1/1
+Canonical	PRJNA853328	Marine	Long vs short read metagenome comparison	2	2/2	2/2	2/2	2/2	2/2	1.44/2 (F0.56)	2/2	2/2	2/2
+Canonical	PRJEB108436	Soil	Fungal species communities detected from eDNA are highly dependent on primer choice and sequencing approach	2	2/2	2/2	2/2	2/2	2/2	2/2	2/2	2/2	2/2
+Canonical	PRJEB88618	Soil	Nano-MDBG benchmarking across HiFi and ONT and multiple biomes	1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+Canonical	PRJEB97182	Soil	HiFi long-read sequencing enables more complete microbial genome reconstruction than short-read sequencing, but its cost and low coverage can limit binning. The authors propose a novel hybrid approach: using high-depth short-read data to improve the binning of HiFi contigs rather than for assembly. Tested on tunnel-cultivated soil, this method substantially increases the number and quality of recovered genomes, showing that combining short- and long-read data remains valuable for complex microbiomes and maximizes the use of existing short-read datasets.	1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+Canonical	PRJEB83306	Wastewater	[influent 3] Sulfonamide resistance gene sul4 is hosted by common wastewater sludge bacteria and found in various newly described contexts and hosts including clinically relevant species	3	3/3	3/3	3/3	3/3	3/3	3/3	3/3	3/3	3/3
+Challenging	PRJNA1425911	Freshwater	Long-Read PacBio HiFi Metagenomic Profiling of Anthropogenically Polluted Wetland Waters in Tshirela and Sharpeville Townships, South Africa	5	0/5 (G4,S1)	0/5 (G5)	0/5 (S1,W4)	0/5 (G2,W3)	0/5 (W5)	4.22/5 (W0.78)	0/5 (S1,W4)	4/5 (W1)	4/5 (W1)
+Challenging	PRJDB39835	Gut	High-Resolution Time-Series Analysis of the Gut Microbiota in Mice Using an Automated Fecal Collection System	2	2/2	2/2	2/2	2/2	2/2	0.44/2 (W1.56)	2/2	2/2	2/2
+Challenging	PRJEB60080	Gut	Shotgun metagenomic data from mock communities and pig faeces samples	1	1/1	1/1	1/1	1/1	1/1	0.56/1 (W0.44)	1/1	1/1	1/1
+Challenging	PRJEB65885	Gut	Comparison of short and long read metagenomic assembly on mice faecal samples	1	1/1	1/1	1/1	1/1	1/1	0.44/1 (W0.56)	1/1	1/1	1/1
+Challenging	PRJEB73981	Gut	Metabolic modeling reveals the aging-associated decline of host-microbiome metabolic interactions in mice	2	0/2 (M1,W1)	2/2	0/2 (M2)	0/2 (M2)	1/2 (W1)	0/2 (M1.44,W0.56)	2/2	0/2 (M2)	0/2 (M2)
+Challenging	PRJNA1073587	Gut	HiFi-Based Metagenomic Assembly Strategy Provides Accuracy Near Isolated Genome Resolution in MAGs Assembly	1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+Challenging	PRJNA1314805	Gut	Metagenome assembled genome for uncultivated Roseburia sp. from mouse fecal DNA	1	1/1	1/1	1/1	1/1	1/1	0/1 (W1)	1/1	1/1	1/1
+Challenging	PRJNA1340093	Gut	Mealworm larvae gut microbial communities from Newark, Delaware, USA - Gut-D30_PS metagenome	1	1/1	1/1	0/1 (S1)	1/1	1/1	0/1 (S0.33,W0.67)	1/1	1/1	1/1
+Challenging	PRJNA1340468	Gut	Mealworm larvae gut microbial communities from Newark, Delaware, USA - Gut-D30_HDPE metagenome	1	1/1	1/1	0/1 (S1)	1/1	1/1	0/1 (S0.78,W0.22)	1/1	1/1	0/1 (S1)
+Challenging	PRJNA1340529	Gut	Mealworm larvae gut microbial communities from Newark, Delaware, USA - Gut-D30_PP metagenome	1	1/1	1/1	1/1	1/1	1/1	0/1 (W1)	1/1	1/1	1/1
+Challenging	PRJNA1343562	Gut	Mealworm larvae gut microbial communities from Newark, Delaware, USA - Gut-D30_LDPE metagenome	1	1/1	1/1	1/1	1/1	1/1	0.11/1 (W0.89)	1/1	1/1	1/1
+Challenging	PRJNA1343929	Gut	Mealworm larvae gut microbial communities from Newark, Delaware, USA - Gut-D30_HDPE_oats metagenome	1	1/1	1/1	1/1	1/1	1/1	0/1 (W1)	1/1	1/1	1/1
+Challenging	PRJNA1343987	Gut	Mealworm larvae gut microbial communities from Newark, Delaware, USA - Gut-D30_PP_oats metagenome	1	1/1	1/1	1/1	1/1	1/1	0/1 (W1)	1/1	1/1	1/1
+Challenging	PRJNA1425444	Gut	Cricket (Teleogryllus occipitalis) gut bacteria MAG refinement PacBio HiFi metagenome	1	1/1	1/1	0/1 (M1)	0/1 (M1)	1/1	0/1 (F0.89,M0.11)	1/1	0/1 (F1)	0/1 (F1)
+Challenging	PRJNA1445377	Gut	Comparison of Illumina, ONT, and PacBio HiFi sequencing for gut metagenome characterization	2	1/2 (W1)	2/2	1/2 (W1)	1/2 (W1)	0/2 (W2)	0/2 (W2)	1/2 (W1)	1/2 (W1)	1/2 (W1)
+Challenging	PRJNA1480958	Gut	PacBio Long-reads Sequencing for FMT	1	1/1	1/1	1/1	1/1	1/1	0.11/1 (W0.89)	1/1	1/1	1/1
+Challenging	PRJNA595610	Gut	1898966 Metagenome	1	0/1 (M1)	1/1	1/1	1/1	1/1	0/1 (W1)	1/1	1/1	1/1
+Challenging	PRJNA748109	Gut	Broiler chicken microbial metagenome	1	1/1	1/1	1/1	1/1	1/1	0.33/1 (W0.67)	1/1	1/1	1/1
+Challenging	PRJEB41592	Marine	Short and long read metagenomics of the 0.2 - 3 micron fraction from the Fram Strait region (2018)	3	3/3	3/3	3/3	3/3	3/3	3/3	3/3	3/3	3/3
+Challenging	PRJEB52171	Marine	PacBio HiFi read metagenomes from water samples collected in the western Fram Strait using Remote Access Samplers	8	8/8	8/8	8/8	8/8	8/8	7.78/8 (F0.22)	4/8 (S4)	8/8	8/8
+Challenging	PRJEB58071	Marine	PacBio HiFi read metagenomes and Illumina paired-end metatranscriptomes of seawater samples collected in the Eastern Fram Strait in September 2020	1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+Challenging	PRJEB67368	Marine	PacBio HiFi read metagenomes from water samples collected in the eastern Fram Strait (West Spitsbergen Current) using Remote Access Samplers	8	8/8	8/8	8/8	8/8	8/8	7.11/8 (F0.89)	8/8	8/8	8/8
+Challenging	PRJEB108436	Soil	Fungal species communities detected from eDNA are highly dependent on primer choice and sequencing approach	1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+Challenging	PRJNA1126331	Soil	An integrated metagenomic survey of Antarctic geothermal habitats	1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+Challenging	PRJNA1148538	Soil	Peat soil microbial communities from Stordalen Mire, Sweden - 719 P1 20-24 metagenome	1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+Challenging	PRJNA1148567	Soil	Peat soil microbial communities from Stordalen Mire, Sweden - 719 S1 20-24 metagenome	1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+Challenging	PRJNA1148568	Soil	Peatland microbial communities from Stordalen Mire, Sweden - 714 S1 1-5 metagenome	1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+Challenging	PRJNA1148570	Soil	Peat soil microbial communities from Stordalen Mire, Sweden - 719 E1 20-24 metagenome	1	1/1	1/1	1/1	1/1	1/1	0.89/1 (W0.11)	1/1	1/1	1/1
+Challenging	PRJNA1148584	Soil	Peat soil microbial communities from Stordalen Mire, Sweden - 719 S1 1-5 metagenome	1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+Challenging	PRJNA1148591	Soil	Peat soil microbial communities from Stordalen Mire, Sweden - 719 P1 1-5 metagenome	1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+Challenging	PRJNA1148637	Soil	Peat soil microbial communities from Stordalen Mire, Sweden - 719 E1 1-5 metagenome	1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+Challenging	PRJNA1324587	Soil	Desert biocrust microbial communities from Utah, USA - HS003 metagenome	1	0/1 (F1)	0/1 (F1)	0/1 (F1)	0/1 (F1)	1/1	0/1 (F1)	1/1	0/1 (F1)	0/1 (F1)
+Challenging	PRJNA1324596	Soil	Desert biocrust microbial communities from Utah, USA - HSN023 metagenome	1	0/1 (F1)	0/1 (F1)	0/1 (F1)	0/1 (F1)	0/1 (W1)	0/1 (F1)	1/1	0/1 (F1)	0/1 (F1)
+Challenging	PRJNA1324599	Soil	Desert biocrust microbial communities from Arizona, USA - SON60 metagenome	1	0/1 (G1)	0/1 (F1)	0/1 (F1)	0/1 (F1)	0/1 (W1)	0/1 (F1)	1/1	0/1 (F1)	0/1 (F1)
+Challenging	PRJNA1324603	Soil	Desert biocrust microbial communities from Utah, USA - HS035 metagenome	1	0/1 (F1)	0/1 (F1)	0/1 (F1)	0/1 (F1)	0/1 (W1)	0/1 (F1)	1/1	0/1 (F1)	0/1 (F1)
+Challenging	PRJNA1324654	Soil	Desert biocrust microbial communities from Utah, USA - DW001 metagenome	1	0/1 (G1)	0/1 (F1)	0/1 (F1)	1/1	0/1 (W1)	0/1 (F1)	1/1	0/1 (F1)	0/1 (F1)
+Challenging	PRJNA1324702	Soil	Desert biocrust microbial communities from Arizona, USA - SON57 metagenome	1	0/1 (G1)	0/1 (F1)	0/1 (F1)	0/1 (F1)	0/1 (W1)	0/1 (F1)	1/1	0/1 (F1)	0/1 (F1)
+Challenging	PRJNA1324703	Soil	Desert biocrust microbial communities from New Mexico, USA - CYAN3 metagenome	1	0/1 (F1)	0/1 (F1)	0/1 (F1)	0/1 (F1)	1/1	0.11/1 (F0.89)	1/1	0/1 (F1)	0/1 (F1)
+Challenging	PRJNA1324922	Soil	Desert biocrust microbial communities from New Mexico, USA - SEV30 metagenome	1	0/1 (F1)	0/1 (F1)	0/1 (F1)	0/1 (F1)	1/1	0/1 (F1)	1/1	0/1 (F1)	0/1 (F1)
+Challenging	PRJNA1324923	Soil	Desert biocrust microbial communities from Utah, USA - HS041 metagenome	1	0/1 (F1)	0/1 (F1)	0/1 (F1)	0/1 (F1)	0/1 (W1)	0/1 (F1)	1/1	0/1 (F1)	0/1 (F1)
+Challenging	PRJNA1325016	Soil	Desert biocrust microbial communities from Utah, USA - HSN013 metagenome	1	0/1 (G1)	0/1 (F1)	0/1 (F1)	0/1 (F1)	0/1 (W1)	0/1 (F1)	1/1	0/1 (F1)	0/1 (F1)
+Challenging	PRJNA1456484	Soil	A PacBio HiFi metagenome-assembled genome catalog from Arctic tundra active-layer soils	1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+Challenging	PRJEB48021	Wastewater	Metagenome sequencing of anaerobic digester at Fredericia WWTP with short and long read sequencing platforms.	1	0/1 (M1)	0/1 (G1)	1/1	0/1 (M1)	0/1 (G1)	1/1	0/1 (G1)	0/1 (S1)	0/1 (S1)
+Challenging	PRJEB83306	Wastewater	[effluent 3; sludge 3] Sulfonamide resistance gene sul4 is hosted by common wastewater sludge bacteria and found in various newly described contexts and hosts including clinically relevant species	6	1/6 (F4,S1)	0/6 (F3,G3)	1/6 (F3,S2)	5/6 (F1)	3/6 (S3)	4.56/6 (F1.44)	2/6 (S4)	0/6 (F3,S3)	0/6 (F3,S3)
+Challenging	PRJNA1029205	Wastewater	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2021-01-27_SampleA metagenome	1	1/1	0/1 (F1)	0/1 (F1)	0/1 (F1)	1/1	0/1 (F1)	1/1	0/1 (F1)	0/1 (F1)
+Challenging	PRJNA1029214	Wastewater	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2020-02-12_SampleA metagenome	1	0/1 (F1)	0/1 (F1)	0/1 (F1)	0/1 (F1)	0/1 (S1)	0.44/1 (F0.22,S0.33)	0/1 (S1)	0/1 (F1)	0/1 (F1)
+Challenging	PRJNA1029224	Wastewater	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2021-10-20_SampleA metagenome	1	0/1 (F1)	0/1 (F1)	0/1 (F1)	0/1 (F1)	0/1 (S1)	0/1 (F1)	0/1 (F1)	0/1 (F1)	0/1 (F1)
+Challenging	PRJNA1029226	Wastewater	Biomass microbial communities from acid-phase anaerobic digester in WWTP, Madison, WI, USA - 20201123_SampleA metagenome	1	1/1	1/1	1/1	1/1	1/1	0.89/1 (F0.11)	1/1	1/1	1/1
+Challenging	PRJNA1029228	Wastewater	Biomass microbial communities from acid-phase anaerobic digester in WWTP, Madison, WI, USA - 20210121_SampleA metagenome	1	1/1	1/1	1/1	1/1	1/1	0.89/1 (F0.11)	1/1	1/1	1/1
+Challenging	PRJNA1029229	Wastewater	Biomass microbial communities from acid-phase anaerobic digester in WWTP, Madison, WI, USA - 20210121_SampleB metagenome	1	1/1	0/1 (G1)	1/1	1/1	1/1	0.89/1 (F0.11)	1/1	1/1	1/1
+Challenging	PRJNA1029230	Wastewater	Biomass microbial communities from acid-phase anaerobic digester in WWTP, Madison, WI, USA - 20210507_SampleA metagenome	1	1/1	1/1	1/1	1/1	1/1	0.89/1 (F0.11)	1/1	1/1	1/1
+Challenging	PRJNA1029233	Wastewater	Biomass microbial communities from acid-phase anaerobic digester in WWTP, Madison, WI, USA - 20210811_SampleB metagenome	1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+Challenging	PRJNA1339901	Wastewater	Biomass microbial communities from acid-phase anaerobic digester in WWTP, Madison, WI, USA - 20201123_SampleC metagenome	1	1/1	1/1	1/1	1/1	1/1	0.78/1 (F0.22)	1/1	1/1	1/1
+Challenging	PRJNA1340259	Wastewater	Biomass microbial communities from acid-phase anaerobic digester in WWTP, Madison, WI, USA - 20210507_SampleC metagenome	1	1/1	0/1 (G1)	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+Challenging	PRJNA768576	Wastewater	Activated sludge microbial communities from digester in WWTP, Madison, Wisconsin, United States - Acid_Sludge_Seed_A metagenome	1	1/1	0/1 (G1)	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+Challenging	PRJNA768577	Wastewater	Activated sludge microbial communities from digester in WWTP, Madison, Wisconsin, United States - Acid_Sludge_Seed_B metagenome	1	1/1	0/1 (G1)	1/1	1/1	1/1	1/1	1/1	1/1	1/1

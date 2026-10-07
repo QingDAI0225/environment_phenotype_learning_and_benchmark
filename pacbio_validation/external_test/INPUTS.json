@@ -1,0 +1,32 @@
+{
+  "counts": {
+    "canonical/Gut": 20,
+    "canonical/Marine": 20,
+    "canonical/Soil": 4,
+    "canonical/Wastewater": 20,
+    "challenging/Freshwater": 5,
+    "challenging/Gut": 20,
+    "challenging/Marine": 20,
+    "challenging/Soil": 20,
+    "challenging/Wastewater": 19
+  },
+  "embedding_input_sha256": "4179682e83841a94ecdbce79d937697079c1741556a8562fb526a7fa17969cc7",
+  "evo2_batch_size": 32,
+  "evo2_layer": "blocks.20.mlp.l3",
+  "evo2_model": "official evo2_7b Light install, no Transformer Engine",
+  "kraken2_version": "2.17.1",
+  "manifest_sha256": "b2041dd065e3356fb339802785a17ee1d5ca4a1caf2362382e079a31c1c9e0a2",
+  "n_reads_per_sample": 2000,
+  "n_samples": 148,
+  "reference": "k2_pluspfp_20260226 full",
+  "script_sha256": "6402e35e9d1f9ec6086e72e77de994016961c249b970dae8e9b29b839e1e6ce4",
+  "source_sha256": {
+    "containers/kraken2_2.1.7--pl5321h077b44d_0.sif": "e246722bb0bd0844b13b3048ec5119696a267ab77b046fbc3c66b8aa18582808",
+    "git_export/metagenomic_environment_benchmark_release/metadata/core_samples.tsv": "46b4e22a2f942e70291ef24bd0589acdd27f4ded9c775f761121525821d26527",
+    "pacbio_validation/data/panel_20_per_environment/allocation.tsv": "84ad2b25635f4b673136c63c8ebf0609ed2c95f075331d97afa1609c74bdf891",
+    "pacbio_validation/data/panel_20_per_environment/selected_biosamples.tsv": "e40db18df59ab6487fe8cd5c4605f5af83173885f1a75e06ff1cf8b329035639",
+    "pacbio_validation/data/panel_20_per_environment/selection_config.json": "f167569ce91b69a2a1318edcea980deb0ed2ec33a8327b3da1558a3e016f3cef",
+    "pacbio_validation/data/panel_20_per_environment/summary.tsv": "577f302e53a00da912fa40a5ec2f8d1f37746d17f95d1cc8958b52bfc31ade1c",
+    "reference/kraken2/k2_pluspfp_full_20260226/REFERENCE_COMPLETE.json": "d2a1d5e33430fcbb4073564ca1cff7d1fb13754eaf1c8b554a417089e44aec73"
+  }
+}

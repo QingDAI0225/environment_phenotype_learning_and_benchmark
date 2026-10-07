@@ -1,0 +1,15 @@
+\begin{table*}[htbp]
+\centering
+\caption{Observed and joint-permutation null performance of the within-taxon sequence probes. Each value weights the 29 taxon groups equally. Null intervals are the central 95\% of 5,000 complete-pipeline BioProject-label permutations, not confidence intervals. Held-out reads are balanced across environments within each fold, so accuracy equals BA here. The number of eligible environments and hence the chance rate can change under permutation. Evo2 was the prespecified primary test; TNF is a post hoc sequence control.}
+\label{tab:within_taxon_null}
+\fontsize{7}{8}\selectfont
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+Representation & Observed BA & Observed chance & Observed $\Delta$BA & Null BA, mean [95\%] & Null $\Delta$BA, mean [95\%] & One-sided $p$\\
+\midrule
+Evo2 embedding & 0.387 & 0.309 & 0.079 & 0.294 [0.219, 0.396] & 0.000 [-0.072, 0.097] & 0.058\\
+TNF (post hoc) & 0.451 & 0.309 & 0.142 & 0.293 [0.245, 0.349] & -0.002 [-0.042, 0.047] & 0.000\\
+\bottomrule
+\end{tabular*}
+\end{table*}

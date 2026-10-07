@@ -1,0 +1,34 @@
+\begin{table*}[htbp]
+\centering
+\caption{Core project-disjoint out-of-fold performance.
+Fold columns report mean $\pm$ SE across six 25-sample folds.
+Values are rounded to two decimal places for display.
+The K-means LDA scores and confusion matrix average nine protocol models.}
+\label{tab:core}
+\fontsize{6.6}{7.6}\selectfont
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+Method & Overall F1 & Fold F1 & Fold precision & Fold accuracy\\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{Taxonomy}}\\[-1pt]
+Family XGBoost & .91 & $.90 \pm .02$ & $.93 \pm .01$ & $.91 \pm .02$\\
+Species elastic net & .97 & $.97 \pm .01$ & $.98 \pm .01$ & $.97 \pm .01$\\
+Genus ABMIL (3 seeds) & .91 & $.91 \pm .04$ & $.92 \pm .03$ & $.91 \pm .03$\\
+\addlinespace[2pt]
+\multicolumn{5}{@{}l}{\textbf{Evo2 Embedding}}\\[-1pt]
+ABMIL (3 seeds) & .93 & $.92 \pm .04$ & $.96 \pm .02$ & $.93 \pm .04$\\
+ABMIL (10 seeds) & .97 & $.96 \pm .04$ & $.98 \pm .02$ & $.97 \pm .03$\\
+Anchor allocation & .93 & $.92 \pm .04$ & $.92 \pm .05$ & $.93 \pm .04$\\
+K-means XGBoost & .74 & $.72 \pm .04$ & $.74 \pm .05$ & $.74 \pm .03$\\
+K-means LDA & .72 & $.71 \pm .06$ & $.75 \pm .05$ & $.72 \pm .06$\\
+\addlinespace[2pt]
+\multicolumn{5}{@{}l}{\textbf{Taxonomy and Embedding Fusion}}\\[-1pt]
+Genus XGBoost feature fusion & .88 & $.88 \pm .05$ & $.91 \pm .04$ & $.89 \pm .04$\\
+Genus XGBoost probability fusion & .85 & $.84 \pm .04$ & $.88 \pm .04$ & $.85 \pm .04$\\
+ABMIL feature fusion & .92 & $.91 \pm .02$ & $.94 \pm .01$ & $.92 \pm .02$\\
+ABMIL probability fusion & .93 & $.92 \pm .04$ & $.96 \pm .02$ & $.93 \pm .03$\\
+\bottomrule
+\end{tabular*}
+\end{table*}

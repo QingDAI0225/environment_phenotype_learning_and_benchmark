@@ -1,0 +1,17 @@
+{
+  "fixed_seeds": [
+    1729,
+    2718,
+    3141,
+    5772,
+    8119,
+    104729,
+    130363,
+    155921,
+    196613,
+    262147
+  ],
+  "implementation_sha256": "b47c4eece9e814ad338d024c3670b8bc1ccda1ec69320e33adab513a2173d186",
+  "n_evo2_members": 60,
+  "n_taxonomy_members": 54
+}

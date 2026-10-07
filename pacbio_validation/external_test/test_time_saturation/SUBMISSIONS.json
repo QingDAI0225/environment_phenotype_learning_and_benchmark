@@ -1,0 +1,150 @@
+{
+  "aws_upload": "none",
+  "depths": [
+    5,
+    10,
+    20,
+    50,
+    100,
+    300,
+    500,
+    1000,
+    1500
+  ],
+  "evaluation_groups_script_sha256": "ea7fd31bb40f250d41ddcdbbd5b42d21e3e6f78e63f69fc20c4af3c7ef21a845",
+  "evaluation_groups_sha256": "8e1fa6583f544f9adab1fb0bbd31cd391390a84fd2371f76feea2aa17028e3e7",
+  "evaluation_panel_counts": {
+    "all": 131,
+    "canonical": 47,
+    "challenging": 84,
+    "excluded": 17
+  },
+  "full_depth": 2000,
+  "full_depth_replicates": 1,
+  "genus_extension": {
+    "full_depth_reuses_external_2000_prediction": true,
+    "low_depths": 9,
+    "method": "taxonomy_abmil_genus",
+    "model_members": 18,
+    "shared_read_subsets": "subset_indices.npz",
+    "test_subsets_per_depth": 10
+  },
+  "input_panel_manifest_sha256": "b2041dd065e3356fb339802785a17ee1d5ca4a1caf2362382e079a31c1c9e0a2",
+  "plot_metric": "macro_f1_observed: canonical averages four observed classes; all and challenging average five; model probabilities remain five-class",
+  "prepared_sha256": "d22678287f5316009d70ca3764d00fbbe7e4728f9319323f0bebc8fd4f0e0171",
+  "protocol": "PacBio fixed-model test-time saturation on ONT-trained 2000-read full-core models",
+  "results_sha256": {
+    "metrics.tsv": "e9d582e259b229044710f3849cd7f4e5d34b79a151b043939c56c4fe3fb9699f",
+    "pacbio_test_time_saturation.pdf": "01a108a863e209d6983e222524252e5590fea6a5f36da66fc4504deca0052a55",
+    "pacbio_test_time_saturation.png": "ce9225e3ca1c3362eebde42a85e69c784d5dd405e9fc6c2b3d108e853fe3720f",
+    "predictions.tsv": "16ab6403ad7401d89daa605851034e72dc9510e52a31df2f9a78f4d05d5b30e5",
+    "summary.tsv": "065400985c0a9fb2136d6d694550cf8081da8915e3f70bdea266f8938199dbcd"
+  },
+  "scripts_sha256": {
+    "aggregate.py": "b1dc7ef725725f238c82459363c3c76f45c83cda6ebc88e040a50c4ce57bc263",
+    "aggregate.slurm": "59ee848fb370042bbcfd300c0a42c4dad63f9fcbbad654b0fb546f07eaff0afe",
+    "evo2_members.py": "dd6fe23eedb56eac2b370027881b7f3fd5a39732a87d32172d8e4e8284367f17",
+    "evo2_members.slurm": "f86ca901b1e2e976c6b68582f86aa5bb4ac83090c4aede781f59afc85a12be1a",
+    "gmm_members.py": "90b013e0b96cc4764b4788137593c8338b277fbed5646f62f7ce3ab8a47536a5",
+    "gmm_members.slurm": "9ea277692973e0b6125a93387d98eed717938bd4aa74f4b86419a1062adea21c",
+    "kmeans_members.py": "842a03223ec74d42256e04d92d72a73877cf88b5149a8b031467926e935e9747",
+    "kmeans_members.slurm": "05c6735ae28789cffa2b0666fb2c1f00d60b17cfe401a56050d238c66a2ba571",
+    "prepare.py": "b52ec3a11596318a999faf8ce4616ffa0ccbe1bcf851fbe3e2fa315ef2babca4",
+    "prepare.slurm": "e54356420e54bc30c80850d00e9b1272770923f6a221a49e96b7107af0146192",
+    "taxonomy_members.py": "59d15f7f09fb1b0baa43686b0e378bcfce69ae66d41788ea22e595cdd41bc90f",
+    "taxonomy_members.slurm": "53486c950786d2ce1090dd300025e46edf2a7ce69acd977e486068edd4b6694b",
+    "verify_read_alignment.py": "ce6f70839af0ebaa1f5e60bcff664518b3e4226f1ac2edbee836e39ff868d349",
+    "verify_read_alignment.slurm": "bcd16006d921f91beb9cb27ef328de9628ac460ae508d9bc4576943c33afe868"
+  },
+  "slurm_dependencies": {
+    "aggregate": [
+      58038767
+    ],
+    "evo2_members": [
+      58035364,
+      58036297
+    ],
+    "gmm_members": [
+      58035364,
+      58036297
+    ],
+    "kmeans_members": [
+      58036297
+    ],
+    "read_alignment": [
+      58035265,
+      58036525
+    ]
+  },
+  "slurm_jobs": {
+    "aggregate": 58047260,
+    "evo2_members": 58036323,
+    "final_subsets": 58036525,
+    "gmm_members": 58036382,
+    "kmeans_members": 58036404,
+    "read_alignment": 58036297,
+    "taxonomy_abmil_genus_aggregate": 58057989,
+    "taxonomy_abmil_genus_members": 58057466,
+    "taxonomy_members": 58038767
+  },
+  "software": {
+    "attention_gmm": {
+      "numpy": "2.5.3",
+      "python": "3.12.14",
+      "scikit_learn": "1.9.0",
+      "torch": "2.5.1"
+    },
+    "classical": {
+      "numpy": "2.5.3",
+      "python": "3.12.14",
+      "scikit_learn": "1.9.1",
+      "xgboost": "3.4.2"
+    },
+    "plotting": {
+      "environment": "method_benchmark_ml_20260819_recovered",
+      "matplotlib": "3.11.1",
+      "pyparsing": "3.3.2",
+      "scikit_learn": "1.9.0"
+    }
+  },
+  "source_model_root": "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_current_v1",
+  "source_selection_n": 148,
+  "subset_base_seed": 1729,
+  "subset_indices_sha256": "cae353553fdf0bac7a90d25ee555508dbebd5caf4312a6579291a1be54f62161",
+  "taxonomy_class_order": {
+    "full_depth_max_probability_difference_after_reorder": {
+      "enet_species": 4.994772897365385e-09,
+      "xgb_family": 4.990439769758659e-09
+    },
+    "written_probabilities": [
+      "Freshwater",
+      "Gut",
+      "Marine",
+      "Soil",
+      "Wastewater"
+    ],
+    "xgb_family_and_enet_source": [
+      "Gut",
+      "Soil",
+      "Marine",
+      "Freshwater",
+      "Wastewater"
+    ]
+  },
+  "taxonomy_counts_sha256": "442d2d7f93d2c7b270208c0faf295b11507ac3cf78f4979c2fbdc4d40ab8b691",
+  "test_replicates_per_depth": 10,
+  "validation": {
+    "complete_member_counts": {
+      "enet_species": 18,
+      "evo2_abmil_10seed": 60,
+      "gmm_anchor": 18,
+      "kmeans_lda": 54,
+      "kmeans_xgb": 18,
+      "taxonomy_abmil_species": 18,
+      "xgb_family": 18
+    },
+    "full_depth_endpoint": "All 131, canonical 47, challenging 84: 24/24 method-by-panel 2000-read endpoints exactly match pacbio_external_performance.tsv on accuracy, fixed-five macro F1 and observed-class macro F1; 17 excluded samples contribute no formal performance.",
+    "n_summary_rows": 240
+  },
+  "x_axis": "logarithmic, labeled at 5, 10, 20, 50, 100, 300, 500, 1000, 1500, 2000 fragments per BioSample; matches ONT saturation depth ticks"
+}
