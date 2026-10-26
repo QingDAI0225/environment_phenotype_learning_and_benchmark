@@ -1,0 +1,7 @@
+asset	workspace_relative_path	identity_record
+core original inputs	BENCHMARK_INPUTS.json	see keyed path/hash records
+ONT numerical replay	embedding_results/method_benchmark_data_20260503/analyses	original prediction and model asset hierarchy
+Kraken reference	reference/kraken2/k2_pluspfp_full_20260226	full PlusPFP 20260226; large database excluded
+read-length inputs	embedding_results/method_benchmark_data_20260503/analyses/ont_core_read_length_ablation_v1	feature hashes in read_length_ablation/results/evaluation/COMPLETE.json
+PacBio saved fits	embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_current_v1	full-core fixed prediction members; model-reuse audit in results
+within-taxon plans and fits	embedding_results/method_benchmark_data_20260503/analyses/within_exact_taxid_9_project_nested_converged_v1	Exact-taxid feature matrices and fitted units; packaged read IDs, maps, feature hashes and numerical-function hashes in within_taxon/inputs and NUMERICAL_FUNCTIONS.json

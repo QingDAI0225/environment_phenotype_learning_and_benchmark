@@ -1,0 +1,14 @@
+run_accession	study_accession	fastq_ftp	submitted_ftp	submitted_format	submitted_file_role	bam_ftp	read_count	base_count
+DRR348039	PRJDB13037	ftp.sra.ebi.ac.uk/vol1/fastq/DRR348/DRR348039/DRR348039_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/DRR348/DRR348039/DRR348039_2.fastq.gz					52497	31555645
+DRR350543	PRJDB13037	ftp.sra.ebi.ac.uk/vol1/fastq/DRR350/DRR350543/DRR350543_subreads.fastq.gz					1427586	13278745574
+DRR350544	PRJDB13037	ftp.sra.ebi.ac.uk/vol1/fastq/DRR350/DRR350544/DRR350544_subreads.fastq.gz					16176	152307751
+DRR348033	PRJDB13037	ftp.sra.ebi.ac.uk/vol1/fastq/DRR348/DRR348033/DRR348033_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/DRR348/DRR348033/DRR348033_2.fastq.gz					70110	42095841
+DRR348035	PRJDB13037	ftp.sra.ebi.ac.uk/vol1/fastq/DRR348/DRR348035/DRR348035_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/DRR348/DRR348035/DRR348035_2.fastq.gz					88682	53257991
+DRR348036	PRJDB13037	ftp.sra.ebi.ac.uk/vol1/fastq/DRR348/DRR348036/DRR348036_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/DRR348/DRR348036/DRR348036_2.fastq.gz					48203	28967207
+DRR350541	PRJDB13037	ftp.sra.ebi.ac.uk/vol1/fastq/DRR350/DRR350541/DRR350541_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/DRR350/DRR350541/DRR350541_2.fastq.gz					122682795	37050204090
+DRR348037	PRJDB13037	ftp.sra.ebi.ac.uk/vol1/fastq/DRR348/DRR348037/DRR348037_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/DRR348/DRR348037/DRR348037_2.fastq.gz					56035	33668719
+DRR348038	PRJDB13037	ftp.sra.ebi.ac.uk/vol1/fastq/DRR348/DRR348038/DRR348038_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/DRR348/DRR348038/DRR348038_2.fastq.gz					45071	27073172
+DRR348034	PRJDB13037	ftp.sra.ebi.ac.uk/vol1/fastq/DRR348/DRR348034/DRR348034_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/DRR348/DRR348034/DRR348034_2.fastq.gz					83355	50043071
+DRR350540	PRJDB13037	ftp.sra.ebi.ac.uk/vol1/fastq/DRR350/DRR350540/DRR350540_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/DRR350/DRR350540/DRR350540_2.fastq.gz					136745593	41297169086
+DRR350542	PRJDB13037	ftp.sra.ebi.ac.uk/vol1/fastq/DRR350/DRR350542/DRR350542_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/DRR350/DRR350542/DRR350542_2.fastq.gz					123695796	37356130392
+DRR350545	PRJDB13037	ftp.sra.ebi.ac.uk/vol1/fastq/DRR350/DRR350545/DRR350545_subreads.fastq.gz					603124	3271979043

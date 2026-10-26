@@ -1,0 +1,38 @@
+{
+  "source_repository": "git@github.com:QingDAI0225/environment_phenotype_learning_and_benchmark.git",
+  "source_commit": "da6d5a8b25a4caa4bb922f7cc755c3133e1690f9",
+  "manuscript_sha256": {
+    "Reading_microbiome_status_from_the_native_language_of_DNA (4).pdf": "a873a4185872930269462106be38580931f4dd43b6cb660ae3ef6f762e48bd08",
+    "Reading_microbiome_status_from_the_native_language_of_DNA (5).pdf": "ac091c1b6b735ec3586d44e60165386920aa26ff6d94fb110a1367d8ab976171"
+  },
+  "scope": [
+    "taxonomy and Evo2 core benchmark",
+    "ONT matched and test-time saturation",
+    "PacBio matched and test-time saturation, final 133 samples",
+    "within-taxon probes, joint permutations and compatibility audit",
+    "ONT sequence-length ablation"
+  ],
+  "excluded": [
+    "fusion",
+    "former 50-sample ONT external evaluation"
+  ],
+  "pacbio": {
+    "cached_samples": 150,
+    "canonical": 48,
+    "challenging": 85,
+    "excluded_cached": 17
+  },
+  "publication_status": "validated manuscript release",
+  "external_asset_notice": "Large raw reads, embeddings, database and most model checkpoints are external. See EXTERNAL_ASSETS.tsv and BENCHMARK_INPUTS.json.",
+  "numerical_policy": "Original training/inference functions and original environment locks reused; release adds scope filtering, path adaptations, compressed-cache reading and dispatch.",
+  "archive_sibling": "metagenomic_environment_benchmark_archive",
+  "within_taxon": {
+    "assignment": "exact_taxid",
+    "n_groups": 9,
+    "n_permutations": 5000,
+    "selection": "nested BioProject-plan feasibility",
+    "max_iter": 20000,
+    "precision_retry": "float64 retry on identical standardized values after an L-BFGS convergence warning",
+    "n_final_convergence_warnings": 0
+  }
+}

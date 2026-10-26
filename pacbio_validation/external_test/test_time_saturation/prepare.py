@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[5])))
 PANEL = ROOT / "pacbio_validation/external_test"
 OUT = Path(__file__).resolve().parent
 MANIFEST = PANEL / "taxonomy/kraken2_frag4000_biosample_manifest.tsv"

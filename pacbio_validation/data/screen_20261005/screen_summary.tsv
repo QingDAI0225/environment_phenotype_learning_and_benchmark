@@ -1,0 +1,11 @@
+panel	environment	biosamples	bioprojects	ccs_mentioned	source_discordant
+canonical	freshwater	1	1	1	0
+canonical	gut	175	20	16	0
+canonical	marine	72	20	19	0
+canonical	soil	15	10	0	5
+canonical	wastewater	56	28	9	0
+challenging	freshwater	5	1	5	0
+challenging	gut	114	26	27	0
+challenging	marine	56	4	1	0
+challenging	soil	55	32	3	0
+challenging	wastewater	33	21	3	2

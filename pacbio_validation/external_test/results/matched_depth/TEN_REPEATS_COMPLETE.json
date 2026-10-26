@@ -1,0 +1,18 @@
+{
+  "methods": [
+    "xgb_family",
+    "enet_species",
+    "taxonomy_abmil_genus",
+    "evo2_abmil",
+    "gmm_anchor"
+  ],
+  "low_depth_training_repeats": 10,
+  "low_depth_test_repeats": 10,
+  "aggregation": "average fold/seed probabilities within each training repeat; score each training/test pair separately; average F1 over test repeats then training repeats",
+  "endpoint_training_repeats": 1,
+  "summary_sha256": "e0cfa0c8ffacd8b8b5d08af4dd72dac0657abf4e4009afb0e06e522006bcc3ed",
+  "png_sha256": "25b988155c217a3d8752a899254ec1f944c50ffac93a484136f8b9f8391789d0",
+  "confidence_intervals_sha256": "66300ab0f9e2100ce20d8eedbb1a50ada656132ff5c3420aab817a902da5804e",
+  "ci_manifest_sha256": "cebd27946e1a414f456a127d51e827db8d4e0589952bbc68ed73e924a1a7e981",
+  "uncertainty": "95% stratified BioProject cluster bootstrap CI"
+}

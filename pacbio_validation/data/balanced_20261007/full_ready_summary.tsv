@@ -1,0 +1,7 @@
+environment	canonical_biosamples	canonical_bioprojects	challenging_biosamples	challenging_bioprojects
+freshwater	0	0	5	1
+gut	54	11	50	17
+marine	69	18	55	4
+soil	4	3	24	20
+wastewater	24	17	19	11
+TOTAL	151	48	153	53

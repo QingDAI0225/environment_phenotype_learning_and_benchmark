@@ -22,20 +22,9 @@ classifications.
 The runner also supports the species ABMIL rank comparison; the manuscript
 depth figure displays genus ABMIL.
 
-`evo2_abmil.slurm` and `mean_pooling.slurm` use the shared
+`scheduler/site_examples/evo2_abmil.slurm` and `scheduler/site_examples/mean_pooling.slurm` use the shared
 `evo2_abmil/seed_ensemble/run_saturation.py` inference code with their
-respective stored checkpoint manifests. `anchor_subsets.slurm` builds read
-indices for the accepted GMM packed embedding rows; `anchor_units.slurm`
-applies the accepted GMM fold models. `tnf_abmil.slurm` loads the TNF models
+respective stored checkpoint manifests. `scheduler/site_examples/anchor_subsets.slurm` builds read
+indices for the accepted GMM packed embedding rows; `scheduler/site_examples/anchor_units.slurm`
+applies the accepted GMM fold models. `scheduler/site_examples/tnf_abmil.slurm` loads the TNF models
 used at the 2,000-fragment endpoint of the matched-retraining ablation.
-
-Run the Slurm scripts from the project root after restoring the frozen paths
-in the wrappers. Their outputs and `slurm_logs/` are under
-`analyses/final_test_time_saturation_v1/`. Run `aggregate.py` in the recovered
-manuscript plotting environment after `build_manuscript_results.py`. It checks
-each 2,000-fragment macro F1 against the current main table or matched-depth
-endpoint, then writes the TSV, PDF, and PNG to `manuscript/figures/`.
-`collect_manuscript_outputs.py` copies these verified outputs to
-`manuscript_outputs/figures/` for the repository. Genus XGBoost fusion uses
-the accepted genus 2,000-fragment outer predictions for its taxonomy fallback;
-see `fusion/README.md` for the inner-fold policy selection.

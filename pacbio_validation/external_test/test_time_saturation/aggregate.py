@@ -7,22 +7,15 @@ import hashlib
 import json
 from pathlib import Path
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 from sklearn.metrics import accuracy_score, balanced_accuracy_score, f1_score
 
-ROOT = Path(__file__).resolve().parents[3]
+from plot_panels import DEPTHS, METHODS, plot_panels
+
+ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[5])))
 PANEL = ROOT / "pacbio_validation/external_test"
 OUT = Path(__file__).resolve().parent
 CLASSES = ("Freshwater", "Gut", "Marine", "Soil", "Wastewater")
-DEPTHS = (5, 10, 20, 50, 100, 300, 500, 1000, 1500)
-METHODS = ("xgb_family", "enet_species", "taxonomy_abmil_species", "taxonomy_abmil_genus", "evo2_abmil_3seed",
-           "evo2_abmil_10seed", "gmm_anchor", "kmeans_xgb", "kmeans_lda")
-COLORS = ("#b77900", "#c32f27", "#913f65", "#b25891", "#175aa1", "#4f86bd", "#21865d", "#696969", "#8f8f8f")
-DISPLAY = ("Family XGBoost", "Species elastic net", "Species ABMIL", "Genus ABMIL", "Evo2 ABMIL (3 seeds)",
-           "Evo2 ABMIL (10 seeds)", "Evo2 anchor allocation", "K-means XGBoost", "K-means LDA")
 
 
 def sha(path):
@@ -171,27 +164,7 @@ def main():
     write(OUT / "predictions.tsv", prediction_rows)
     write(OUT / "metrics.tsv", metric_rows)
     write(OUT / "summary.tsv", summary_rows)
-    fig, axes = plt.subplots(1, 3, figsize=(15, 4.5), sharey=True)
-    for ax, group in zip(axes, ("all", "canonical", "challenging"), strict=True):
-        for method, color, label in zip(METHODS, COLORS, DISPLAY, strict=True):
-            values = [row for row in summary_rows if row["method"] == method and row["panel"] == group]
-            values.sort(key=lambda row: row["depth"])
-            ax.plot([row["depth"] for row in values], [row["macro_f1_observed_mean"] for row in values],
-                    marker="o", markersize=2.5, linewidth=1.3, color=color, label=label)
-        n_classes = len({label for label, assignment in zip(truth, panel, strict=True)
-                         if assignment in ("canonical", "challenging")
-                         and (group == "all" or assignment == group)})
-        ax.set(xscale="log", xlabel="Test fragments per BioSample",
-               title=f"{group.capitalize()} (n={values[0]['n_samples']}; {n_classes} classes)")
-        ax.set_xticks((*DEPTHS, 2000), [str(depth) for depth in (*DEPTHS, 2000)],
-                      rotation=45, ha="right", fontsize=7)
-        ax.grid(alpha=.18)
-    axes[0].set_ylabel("Macro F1 (classes present in panel)")
-    handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(.5, -.13), ncol=4, frameon=False)
-    fig.tight_layout()
-    fig.savefig(OUT / "pacbio_test_time_saturation.pdf", bbox_inches="tight", metadata={"CreationDate": None})
-    fig.savefig(OUT / "pacbio_test_time_saturation.png", dpi=220, bbox_inches="tight")
+    plot_panels(summary_rows, OUT)
     print("[COMPLETE]", OUT / "summary.tsv")
 
 

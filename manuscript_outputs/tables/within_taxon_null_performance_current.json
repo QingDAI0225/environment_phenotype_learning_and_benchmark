@@ -1,22 +1,13 @@
 {
-  "input_sha256": {
-    "embedding_results/method_benchmark_data_20260503/analyses/within_kraken_taxon_project_nested_v1/c_grid_decade_11pt_v1/joint_project_permutation/FINAL_AUDIT.json": "e47264d07155049318f9b3bdcb12aa42f4ae2dd35e1dd83aa6ea23cb2bbcf657",
-    "embedding_results/method_benchmark_data_20260503/analyses/within_kraken_taxon_project_nested_v1/c_grid_decade_11pt_v1/joint_project_permutation/extension_to_5000/EXTENSION_FINAL_AUDIT.json": "19a70b36259017ced07a8ec7d5aa5fd595db045417ef52218f40a8f375563669",
-    "embedding_results/method_benchmark_data_20260503/analyses/within_kraken_taxon_project_nested_v1/c_grid_decade_11pt_v1/joint_project_permutation/extension_to_5000/global_null_5000.tsv": "531079123d342fe2ddc7f8775c725772587ffc7cfa3a9cba1990817d092de779",
-    "embedding_results/method_benchmark_data_20260503/analyses/within_kraken_taxon_project_nested_v1/c_grid_decade_11pt_v1/joint_project_permutation/extension_to_5000/global_test_5000.tsv": "f89edc8252d95fa2b0fc3e90f4b31d9b2c23dee8877c9b2eeeb26b12c116723a",
-    "embedding_results/method_benchmark_data_20260503/analyses/within_kraken_taxon_project_nested_v1/c_grid_decade_11pt_v1/joint_project_permutation/tnf_joint_null_5000/FINAL_AUDIT.json": "fb9a207de135fcf06bb8da429b53abe1a9201a5e92c3e86eb9ecdf16b0f70e4d",
-    "embedding_results/method_benchmark_data_20260503/analyses/within_kraken_taxon_project_nested_v1/c_grid_decade_11pt_v1/joint_project_permutation/tnf_joint_null_5000/global_null.tsv": "5ec45aa7fcf652904d1422d3b95b68c4de4564cb40e06f68a9c4ba4c68c63422",
-    "embedding_results/method_benchmark_data_20260503/analyses/within_kraken_taxon_project_nested_v1/c_grid_decade_11pt_v1/joint_project_permutation/tnf_joint_null_5000/global_test.tsv": "e5e9f171ea99899e7e5e909be42171cffd1bca1c0b5cbd901e72f7a93f31fce0",
-    "embedding_results/method_benchmark_data_20260503/analyses/within_kraken_taxon_project_nested_v1/c_grid_decade_11pt_v1/outer_fold_performance.tsv": "338f1d8b94f07e30965b77842ae380c287154d84036c5f2f3d69f2c7fef3bbe1",
-    "embedding_results/method_benchmark_data_20260503/analyses/within_kraken_taxon_project_nested_v1/depth_plan.tsv": "b814480871dca8b8792fe1f71928e0ed0c63f3d9844685dc7731029b54944ef5",
-    "unit_complete_manifest": "fb9a207de135fcf06bb8da429b53abe1a9201a5e92c3e86eb9ecdf16b0f70e4d"
-  },
+  "complete": true,
+  "n_groups": 9,
   "n_methods": 2,
   "n_permutations": 5000,
   "outputs": {
-    "manuscript/tables/within_taxon_null_per_taxon_current.tsv": "e1bd5e6b0d1e4e6c02aafb49ec7a79c9ff72e9455214d91951c8082dad30c294",
-    "manuscript/tables/within_taxon_null_performance_current.tex": "e4ced3d54408865e6160ea2b7c81fab93441dd346933da82251f4c85ef59c60a",
-    "manuscript/tables/within_taxon_null_performance_current.tsv": "756b5bbf63e90dd69ecb7f14a8bd5da703cd3c21b9eec292983ccd4360292dde"
-  },
-  "script_sha256": "4b43d2cf5984421c526595d4587752459372fea758d35f8202cd7d414db92db2"
+    "within_taxon_null_per_taxon_current.tsv": "dacaf8fc5e82241d4164d34d8e3de14c1b46cecda53b615b0d49ad4985f77030",
+    "within_taxon_null_performance_current.tsv": "f8c38f1bdd46c002af8fbaf939dec35a679a44d48914fecd8828df6a18fc1b22",
+    "within_taxon_group_metadata_current.tsv": "bcdcdb1c32fbe9d804192b75a43ffc2a9bb10fc38c3817f052073e57c73f56ff",
+    "within_taxon_group_metadata_current.tex": "9cb850c0cdb9a68a1c528bf6bba261639d9d71f3945435561a0fac8dc2309916",
+    "within_taxon_null_performance_current.tex": "721a5853ddaeb6c0ee4df1e4cbe162174e41cce611aa76bb89a304857bda79cd"
+  }
 }

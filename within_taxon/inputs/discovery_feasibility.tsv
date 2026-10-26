@@ -1,0 +1,10 @@
+taxid	taxon_name	rank	cohort	n_exact_reads	n_biosamples	n_projects	nested_feasible
+237	Flavobacterium	G	panel	280	86	32	True
+239	Flavobacterium sp.	S	broad	218	49	20	True
+286	Pseudomonas	G	panel	1999	124	39	True
+374	Bradyrhizobium	G	broad	418	72	28	True
+543	Enterobacteriaceae	F	broad	311	73	31	True
+562	Escherichia coli	S	broad	8263	100	33	True
+573	Klebsiella pneumoniae	S	panel	3763	78	24	True
+1883	Streptomyces	G	panel	1618	123	37	True
+80864	Comamonadaceae	F	panel	448	84	28	True

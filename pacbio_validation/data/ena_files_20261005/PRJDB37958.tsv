@@ -1,0 +1,2 @@
+run_accession	study_accession	fastq_ftp	submitted_ftp	submitted_format	submitted_file_role	bam_ftp	read_count	base_count
+DRR796587	PRJDB37958	ftp.sra.ebi.ac.uk/vol1/fastq/DRR796/DRR796587/DRR796587_subreads.fastq.gz					1604261	34171143992

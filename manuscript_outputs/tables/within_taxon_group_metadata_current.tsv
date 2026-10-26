@@ -1,30 +1,10 @@
-cohort	taxid	taxon_name	conditioning	environments	n_environments	train_reads_per_environment	test_reads_per_environment	n_outer_splits	n_candidate_reads	n_candidate_biosamples	n_candidate_bioprojects	train_reads_per_outer_split	train_biosamples_min	train_biosamples_max	train_bioprojects_min	train_bioprojects_max	test_reads_per_outer_split	test_biosamples_min	test_biosamples_max	test_bioprojects_min	test_bioprojects_max
-panel	573	Klebsiella pneumoniae	exact_taxid	Freshwater,Gut,Wastewater	3	35	15	4	2127	64	18	105	21	24	9	9	45	8	11	3	3
-panel	286	Pseudomonas	exact_taxid	Freshwater,Marine,Soil,Wastewater	4	35	15	4	1508	113	34	140	50	54	12	12	60	17	20	4	4
-panel	1883	Streptomyces	exact_taxid	Freshwater,Marine,Soil,Wastewater	4	35	15	4	1468	109	32	140	47	50	12	12	60	12	18	4	4
-panel	119060	Burkholderiaceae	family_ancestor	Freshwater,Marine,Soil,Wastewater	4	70	30	3	2407	116	32	280	73	75	16	16	120	18	20	4	4
-panel	80864	Comamonadaceae	family_ancestor	Freshwater,Soil,Wastewater	3	70	30	5	3884	90	25	210	52	57	12	12	90	11	15	3	3
-panel	469	Acinetobacter	genus_ancestor	Freshwater,Marine,Wastewater	3	70	30	3	2379	83	27	210	47	50	12	12	90	11	14	3	3
-broad	374	Bradyrhizobium	genus_ancestor	Freshwater,Marine,Soil,Wastewater	4	35	15	3	1462	109	32	140	42	46	12	12	60	14	19	4	4
-broad	41275	Brevundimonas	genus_ancestor	Freshwater,Soil,Wastewater	3	10	5	4	298	70	22	30	19	21	9	9	15	7	9	3	3
-broad	59732	Chryseobacterium	genus_ancestor	Freshwater,Marine,Wastewater	3	20	10	3	382	69	23	60	28	30	9	9	30	10	12	3	3
-broad	1485	Clostridium	genus_ancestor	Freshwater,Gut,Wastewater	3	35	15	3	735	98	32	105	30	37	9	9	45	8	13	3	3
-broad	561	Escherichia	genus_ancestor	Freshwater,Gut,Wastewater	3	35	15	5	2332	93	31	105	21	27	9	9	45	4	11	3	3
-panel	237	Flavobacterium	genus_ancestor	Freshwater,Marine,Wastewater	3	70	30	4	2657	82	27	210	42	49	12	12	90	11	14	3	3
-broad	68287	Mesorhizobium	genus_ancestor	Freshwater,Soil,Wastewater	3	20	10	3	651	73	23	60	25	30	9	9	30	8	11	3	3
-broad	33882	Microbacterium	genus_ancestor	Freshwater,Soil,Wastewater	3	35	15	4	767	84	25	105	34	36	9	9	45	11	14	3	3
-broad	1873	Micromonospora	genus_ancestor	Freshwater,Marine,Soil,Wastewater	4	10	5	4	549	93	32	40	27	31	12	12	20	10	13	4	4
-broad	1763	Mycobacterium	genus_ancestor	Freshwater,Soil,Wastewater	3	35	15	3	910	81	24	105	32	36	9	9	45	10	13	3	3
-broad	1866885	Mycolicibacterium	genus_ancestor	Freshwater,Soil,Wastewater	3	20	10	3	813	77	25	60	32	33	9	9	30	8	14	3	3
-broad	1839	Nocardioides	genus_ancestor	Freshwater,Soil,Wastewater	3	20	10	3	683	72	23	60	27	30	9	9	30	9	15	3	3
-broad	165696	Novosphingobium	genus_ancestor	Freshwater,Soil,Wastewater	3	20	10	3	468	68	25	60	22	26	9	9	30	8	11	3	3
-broad	44249	Paenibacillus	genus_ancestor	Freshwater,Gut,Marine,Soil,Wastewater	5	20	10	3	401	120	38	100	53	57	15	15	50	21	23	5	5
-broad	265	Paracoccus	genus_ancestor	Freshwater,Marine,Soil,Wastewater	4	20	10	3	616	101	32	80	38	43	12	12	40	14	19	4	4
-broad	379	Rhizobium	genus_ancestor	Freshwater,Soil,Wastewater	3	20	10	5	666	83	25	60	27	32	9	9	30	10	13	3	3
-broad	22	Shewanella	genus_ancestor	Freshwater,Marine,Wastewater	3	20	10	3	386	72	26	60	28	33	9	9	30	10	14	3	3
-broad	13687	Sphingomonas	genus_ancestor	Freshwater,Marine,Soil,Wastewater	4	35	15	3	1023	103	33	140	44	48	12	12	60	15	17	4	4
-broad	165697	Sphingopyxis	genus_ancestor	Freshwater,Soil,Wastewater	3	10	5	4	295	71	21	30	20	24	9	9	15	7	11	3	3
-broad	40323	Stenotrophomonas	genus_ancestor	Freshwater,Soil,Wastewater	3	10	5	5	292	77	24	30	20	24	9	9	15	5	11	3	3
-broad	1301	Streptococcus	genus_ancestor	Gut,Marine,Wastewater	3	35	15	3	1516	77	22	105	25	28	9	9	45	9	10	3	3
-broad	662	Vibrio	genus_ancestor	Freshwater,Marine,Wastewater	3	35	15	3	802	82	27	105	32	35	9	9	45	12	13	3	3
-broad	338	Xanthomonas	genus_ancestor	Freshwater,Soil,Wastewater	3	10	5	5	282	76	25	30	20	25	9	9	15	6	11	3	3
+taxid	taxon_name	rank	cohort	n_exact_reads	n_biosamples	n_projects	environments	n_environments	train_reads_per_environment	test_reads_per_environment	n_outer_splits	train_reads_per_outer_split	train_biosamples_min	train_biosamples_max	train_bioprojects_min	train_bioprojects_max	test_reads_per_outer_split	test_biosamples_min	test_biosamples_max	test_bioprojects_min	test_bioprojects_max
+237	Flavobacterium	G	panel	280	86	32	Freshwater,Marine,Soil,Wastewater	4	10	5	3	40	27	31	12	12	20	11	12	4	4
+239	Flavobacterium sp.	S	broad	218	49	20	Freshwater,Marine,Wastewater	3	10	5	3	30	18	22	9	9	15	6	8	3	3
+286	Pseudomonas	G	panel	1999	124	39	Freshwater,Marine,Soil,Wastewater	4	35	15	4	140	50	54	12	12	60	17	20	4	4
+374	Bradyrhizobium	G	broad	418	72	28	Freshwater,Soil,Wastewater	3	10	5	3	30	18	19	9	9	15	6	9	3	3
+543	Enterobacteriaceae	F	broad	311	73	31	Freshwater,Marine,Wastewater	3	10	5	3	30	18	19	9	9	15	7	8	3	3
+562	Escherichia coli	S	broad	8263	100	33	Freshwater,Gut,Wastewater	3	35	15	3	105	19	24	9	9	45	5	10	3	3
+573	Klebsiella pneumoniae	S	panel	3763	78	24	Freshwater,Gut,Wastewater	3	35	15	4	105	19	23	9	9	45	8	11	3	3
+1883	Streptomyces	G	panel	1618	123	37	Freshwater,Marine,Soil,Wastewater	4	35	15	4	140	47	50	12	12	60	12	18	4	4
+80864	Comamonadaceae	F	panel	448	84	28	Freshwater,Soil,Wastewater	3	10	5	5	30	19	22	9	9	15	6	10	3	3

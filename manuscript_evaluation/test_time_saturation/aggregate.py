@@ -15,13 +15,13 @@ import numpy as np
 from sklearn.metrics import f1_score
 
 HERE = Path(__file__).resolve().parent
-PROJECT = HERE.parents[3]
+PROJECT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(HERE.parents[3])))
 PACKAGE = HERE.parents[1]
 ANALYSES = PROJECT / "embedding_results/method_benchmark_data_20260503/analyses"
 RUN = ANALYSES / "final_test_time_saturation_v1"
-OUTPUT = PROJECT / "manuscript/figures"
-MAIN = PROJECT / "manuscript/tables/core_main_table_current.tsv"
-MATCHED = PROJECT / "manuscript/figures/matched_retraining_fragment_depth_saturation_current.tsv"
+OUTPUT = PACKAGE / "manuscript_outputs/figures"
+MAIN = PACKAGE / "manuscript_outputs/tables/core_main_table_current.tsv"
+MATCHED = PACKAGE / "manuscript_outputs/figures/matched_retraining_fragment_depth_saturation_current.tsv"
 SUBSETS = ANALYSES / "abmil_reconstructed_index_parity_v1/frozen_inputs/subsets_nine.tsv"
 SUBSET_SHA256 = "4d3400958de909a4044c270137d4524aa2d8c9d677a3bc6a8c61429d4b9022a5"
 CLASSES = ("Freshwater", "Gut", "Marine", "Soil", "Wastewater")

@@ -1,0 +1,11 @@
+run_accession	study_accession	fastq_ftp	submitted_ftp	submitted_format	submitted_file_role	bam_ftp	read_count	base_count
+SRR12481498	PRJNA658179	ftp.sra.ebi.ac.uk/vol1/fastq/SRR124/098/SRR12481498/SRR12481498_subreads.fastq.gz					1703192	12363987629
+SRR12481499	PRJNA658179	ftp.sra.ebi.ac.uk/vol1/fastq/SRR124/099/SRR12481499/SRR12481499_subreads.fastq.gz					1191948	8662447780
+SRR12481502	PRJNA658179	ftp.sra.ebi.ac.uk/vol1/fastq/SRR124/002/SRR12481502/SRR12481502_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR124/002/SRR12481502/SRR12481502_2.fastq.gz					15113893	4534167900
+SRR12481496	PRJNA658179	ftp.sra.ebi.ac.uk/vol1/fastq/SRR124/096/SRR12481496/SRR12481496_subreads.fastq.gz					1859177	13787671907
+SRR12481497	PRJNA658179	ftp.sra.ebi.ac.uk/vol1/fastq/SRR124/097/SRR12481497/SRR12481497_subreads.fastq.gz					1583970	10897184950
+SRR12481500	PRJNA658179	ftp.sra.ebi.ac.uk/vol1/fastq/SRR124/000/SRR12481500/SRR12481500_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR124/000/SRR12481500/SRR12481500_2.fastq.gz					15120735	4536220500
+SRR12481501	PRJNA658179	ftp.sra.ebi.ac.uk/vol1/fastq/SRR124/001/SRR12481501/SRR12481501_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR124/001/SRR12481501/SRR12481501_2.fastq.gz					15052468	4515740400
+SRR12481495	PRJNA658179	ftp.sra.ebi.ac.uk/vol1/fastq/SRR124/095/SRR12481495/SRR12481495_subreads.fastq.gz					871813	6616257797
+SRR12481504	PRJNA658179	ftp.sra.ebi.ac.uk/vol1/fastq/SRR124/004/SRR12481504/SRR12481504_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR124/004/SRR12481504/SRR12481504_2.fastq.gz					15114446	4534333800
+SRR12481503	PRJNA658179	ftp.sra.ebi.ac.uk/vol1/fastq/SRR124/003/SRR12481503/SRR12481503_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR124/003/SRR12481503/SRR12481503_2.fastq.gz					15102230	4530669000

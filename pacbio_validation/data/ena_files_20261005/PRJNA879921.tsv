@@ -1,0 +1,2 @@
+run_accession	study_accession	fastq_ftp	submitted_ftp	submitted_format	submitted_file_role	bam_ftp	read_count	base_count
+SRR21539855	PRJNA879921	ftp.sra.ebi.ac.uk/vol1/fastq/SRR215/055/SRR21539855/SRR21539855_subreads.fastq.gz					5833109	64564585452

@@ -12,7 +12,7 @@ import numpy as np
 from scipy.stats import t
 from sklearn.metrics import f1_score
 
-PROJECT = Path(__file__).resolve().parents[4]
+PROJECT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[4])))
 ANALYSES = PROJECT / "embedding_results/method_benchmark_data_20260503/analyses"
 RESULTS = ANALYSES / "taxonomy_training_matched_fullpluspfp_v1/results/taxonomy_abmil"
 PINNED = ANALYSES / "taxonomy_pinned_kraken_reproduction_v1/abmil"

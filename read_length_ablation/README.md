@@ -1,0 +1,50 @@
+# ONT sequence-length ablation
+
+The 150 ONT core BioSamples each contribute the same 2,000 4-kb parent fragments (8 Mb). `prepare_segments.py` partitions each parent into nonoverlapping fragments:
+
+| Fragment length | Fragments per BioSample | Children per parent |
+| ---: | ---: | ---: |
+| 250 bp | 32,000 | 16 |
+| 1 kb | 8,000 | 4 |
+| 2 kb | 4,000 | 2 |
+| 4 kb | 2,000 | 1 |
+
+## Features and evaluation
+
+`cpu_features.py` calculates 136 reverse-complement-collapsed tetranucleotide frequencies using `dependencies/precompute_sample.py`. The 4-kb Evo2 condition uses the stored read embeddings matched by read ID. `embed_mean.py` computes shorter-fragment features using the official `evo2_7b` model, token means at `blocks.20.mlp.l3` and per-fragment L2 normalization.
+
+`aggregate_parents.py` averages child vectors within each parent, then averages the 2,000 parent vectors per sample. It verifies parent identities, intervals and child counts. Saved parent-level matrices have 2,000 rows per BioSample at every length.
+
+`evaluate.py` uses the six BioProject-disjoint outer folds in `metadata/core_project_nested_splits.tsv`, with 125 training and 25 test BioSamples per fold. Every representation and length uses training-only `StandardScaler` and L2 logistic regression (`C=1`, `solver="lbfgs"`, `class_weight="balanced"`, `max_iter=10000`). Performance is pooled out-of-fold five-class macro-F1.
+
+Uncertainty uses 2,000 paired bootstrap draws with seed 1729, resampling the 30 benchmark project groups. The same draws are used for all contrasts. Interactions compare each representation's change from a shorter length to 4 kb. Their two-sided P values use the centered bootstrap distribution with an add-one correction.
+
+## Reproduce the figure
+
+```bash
+python reproduce.py read-length-figure
+```
+
+`results/evaluation/` contains the scores, out-of-fold predictions, paired comparisons and interaction effects. `plot_main_figure.py` produces the fragmentation schematic, macro-F1 curves and interaction confidence intervals.
+
+## Run from sequence inputs
+
+Set `BENCHMARK_WORKSPACE` to the input-asset root. `READ_LENGTH_WORK` optionally sets the analysis output directory. The source FASTAs are under `embedding_results/method_benchmark_data_20260503/analyses/core_kraken2_per_read_frag4000_shift0_v1/fastas/`.
+
+```bash
+python read_length_ablation/prepare_segments.py
+python read_length_ablation/cpu_features.py --method tnf
+python read_length_ablation/cpu_features.py --method evo2_cached
+python read_length_ablation/aggregate_parents.py --method tnf
+sbatch scheduler/site_examples/read_length_ablation/embed_array.slurm
+```
+
+After embedding completes:
+
+```bash
+python read_length_ablation/aggregate_parents.py --method evo2
+python read_length_ablation/evaluate.py
+python read_length_ablation/plot_main_figure.py
+```
+
+Use the Evo2 GPU environment for embedding and the benchmark ML environment for feature aggregation and evaluation. The embedding array has 450 tasks (three lengths by 150 BioSamples). Adapt the Slurm account, partition and environment paths to your cluster. Packed shorter-fragment embeddings require approximately 108 GB.

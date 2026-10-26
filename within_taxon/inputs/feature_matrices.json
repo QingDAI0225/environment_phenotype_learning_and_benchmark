@@ -1,0 +1,18 @@
+{
+  "evo2_l2.npy": {
+    "sha256": "663a9c1c6ca957628f8c881b1f965b2ed2c36a774c073a10d2247fac73824918",
+    "shape": [
+      17318,
+      4096
+    ],
+    "workspace_relative_path": "embedding_results/method_benchmark_data_20260503/analyses/within_exact_taxid_9_project_nested_converged_v1/evo2_l2.npy"
+  },
+  "tnf_canonical_4mer.npy": {
+    "sha256": "c0fba564492f7cbfec43d5234f76e4ecee3b698e9594e422d28a6acbd3dc6ef4",
+    "shape": [
+      17318,
+      136
+    ],
+    "workspace_relative_path": "embedding_results/method_benchmark_data_20260503/analyses/within_exact_taxid_9_project_nested_converged_v1/tnf_canonical_4mer.npy"
+  }
+}

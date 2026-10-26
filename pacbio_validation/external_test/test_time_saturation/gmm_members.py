@@ -10,9 +10,9 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[3]
-CODE = ROOT / "git_export/metagenomic_environment_benchmark_release"
-sys.path[:0] = [str(CODE / "challenging_panel"), str(CODE / "gmm_anchor/shared"),
+ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[5])))
+CODE = Path(__file__).resolve().parents[3]
+sys.path[:0] = [str(CODE / "fullcore_refit"), str(CODE / "gmm_anchor/shared"),
                 str(CODE / "gmm_anchor/anchor_allocation")]
 from common import ENVIRONMENTS, read_tsv, sha256_file, write_json, write_tsv  # noqa: E402
 from run_nested_cv import downstream_probabilities  # noqa: E402

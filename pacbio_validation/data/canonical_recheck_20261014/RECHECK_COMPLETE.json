@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-14",
+  "rules": {
+    "marine_depth": "No surface-only or numeric-depth requirement under user clarification; polar geography is a separate existing criterion.",
+    "soil": "Direct soil, including agricultural soil, is eligible; known deliberate additions, enrichment or synthetic mixtures fail canonical. Ordinary extraction is not an ecological treatment.",
+    "forest_pools": "No user answer yet; provisional recommendation keeps pooled horizons challenging. Existing labels were not changed."
+  },
+  "new_eligible_canonical_soil_biosamples": 1,
+  "new_eligible_canonical_soil_projects": 0,
+  "canonical_soil_if_added": {
+    "biosamples": 5,
+    "bioprojects": 3
+  },
+  "full_download_completed_for_new_candidate": false,
+  "source_labels_or_predictions_modified": false,
+  "forest_horizon_counts": {
+    "litter_horizon": 1,
+    "single_soil_horizon": 3,
+    "pooled_horizons": 3
+  },
+  "source_hashes": {
+    "pacbio_validation/data/panel_20_per_environment/selected_biosamples.tsv": "e40db18df59ab6487fe8cd5c4605f5af83173885f1a75e06ff1cf8b329035639",
+    "pacbio_validation/external_test/evaluation_groups.tsv": "8e1fa6583f544f9adab1fb0bbd31cd391390a84fd2371f76feea2aa17028e3e7",
+    "pacbio_validation/data/screen_20261005/final_confirmed_samples.tsv": "b0193d00bd660e651f417bea0162e4a3ae09bdbdf1b2d26bb0f1c9576681a0df",
+    "pacbio_validation/sampled_fragments/processing_status.tsv": "9ce8f66abd537b6972125a95ff4b683bf31b44fc4a33bca0c9cfcc4df7ea40f1"
+  },
+  "outputs": {
+    "forest_horizon_comparison.tsv": "5c83e30f57805041ab9a3638e7a9c46cdf4d3e14da73474d43f1de9896026b93",
+    "canonical_soil_retained_and_additional.tsv": "1d7e8bfa1edd85327a4bc797265698ee2080c12568143ebcd0e7b8e36355bdbc",
+    "canonical_soil_remaining_candidates.tsv": "00ae7a961602be2544ba56763f51a4bfd9829d0c559c2edddfd2cd22ff0b9f9a",
+    "previously_confirmed_ready_unselected.tsv": "3ee7d395044f7446c538f196fe9fa94f012da2a0b1295bdbbd7d7f942c96b1fd",
+    "initial_soil_screen_inventory.tsv": "e190f18309bdf467ce48ba17ab9c7b67488718090b08046f4b5c2b1dbe608d32",
+    "mineral2_read_prefix_check.json": "544a93c210b63bd3014dc941d5a2e265ba5db3915b98c332b8d7739892ae0085"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "status": "complete",
+  "n_reused_prediction_samples": 148,
+  "n_additional_prediction_samples": 2,
+  "n_evaluation_samples": 133,
+  "canonical_samples": 48,
+  "challenging_samples": 85,
+  "old_prediction_rows_reused_exactly": 666740,
+  "new_prediction_rows": 9010,
+  "max_compatibility_error": 2.0265579223632812e-05,
+  "new_model_fits": 0,
+  "new_evo2_embedding_samples": 2,
+  "old_prediction_table_sha256": "d641c8ed38a4be905b511aae9bb13aabde941e9ac81d8278d99d951eedcccf8c",
+  "new_prediction_table_sha256": "4fa9a02f3e01fdeaeea8c94485e9fed042976d7018fd75ad84570763175aaa6f",
+  "evaluation_groups_sha256": "688ee8ee90168b5edeb9da64777281fd979214b557f9f36e0d450d9cdedf234e",
+  "summary_sha256": "e0cfa0c8ffacd8b8b5d08af4dd72dac0657abf4e4009afb0e06e522006bcc3ed",
+  "png_sha256": "25b988155c217a3d8752a899254ec1f944c50ffac93a484136f8b9f8391789d0",
+  "script_sha256": "c3f0d9d1009bd606f884181d2ea42ac92e43e6f9b2ac249f83f12e6f227afe33"
+}

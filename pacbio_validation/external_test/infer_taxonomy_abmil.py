@@ -10,9 +10,9 @@ from pathlib import Path
 import numpy as np
 import torch
 
-ROOT = Path(__file__).resolve().parents[2]
-CODE = ROOT / "git_export/metagenomic_environment_benchmark_release"
-sys.path.insert(0, str(CODE / "challenging_panel"))
+ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[4])))
+CODE = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(CODE / "fullcore_refit"))
 from attention_member import normalized_metadata, taxonomy_samples  # noqa: E402
 from common import prediction_rows, sha256_file, write_json, write_tsv  # noqa: E402
 from run_nested_cv import TaxonAttentionMIL, make_bags, predict  # noqa: E402

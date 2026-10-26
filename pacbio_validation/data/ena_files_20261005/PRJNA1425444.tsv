@@ -1,0 +1,7 @@
+run_accession	study_accession	fastq_ftp	submitted_ftp	submitted_format	submitted_file_role	bam_ftp	read_count	base_count
+SRR37275304	PRJNA1425444	ftp.sra.ebi.ac.uk/vol1/fastq/SRR372/004/SRR37275304/SRR37275304_subreads.fastq.gz					615012	6151791707
+SRR37275309	PRJNA1425444	ftp.sra.ebi.ac.uk/vol1/fastq/SRR372/009/SRR37275309/SRR37275309_subreads.fastq.gz					899617	7703715094
+SRR37275305	PRJNA1425444	ftp.sra.ebi.ac.uk/vol1/fastq/SRR372/005/SRR37275305/SRR37275305_subreads.fastq.gz					1481440	9168813222
+SRR37275307	PRJNA1425444	ftp.sra.ebi.ac.uk/vol1/fastq/SRR372/007/SRR37275307/SRR37275307_subreads.fastq.gz					770457	6901570172
+SRR37275306	PRJNA1425444	ftp.sra.ebi.ac.uk/vol1/fastq/SRR372/006/SRR37275306/SRR37275306_subreads.fastq.gz					785038	7198008958
+SRR37275308	PRJNA1425444	ftp.sra.ebi.ac.uk/vol1/fastq/SRR372/008/SRR37275308/SRR37275308_subreads.fastq.gz					1766911	9953352792

@@ -149,14 +149,6 @@
     "core_samples_minimal.tsv": {
       "sha256": "64d483d44064692666933c17535e66b23e5a74a62b00dcbe0febe2e631c86cb5",
       "bytes": 9722
-    },
-    "outer_panel_project_descriptions.tsv": {
-      "sha256": "6151f62c9bf19f4af625ca366837c3f018523075ba1f3e17216a850f7fddcb4d",
-      "bytes": 890
-    },
-    "outer_panel_samples.tsv": {
-      "sha256": "33f278de8276d079213a22d1ba1a13290a09946c6d88b9942c70ca5d44d0d516",
-      "bytes": 3144
     }
   }
 }

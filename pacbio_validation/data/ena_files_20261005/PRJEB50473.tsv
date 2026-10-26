@@ -1,0 +1,2 @@
+run_accession	study_accession	fastq_ftp	submitted_ftp	submitted_format	submitted_file_role	bam_ftp	read_count	base_count
+ERR8157883	PRJEB50473	ftp.sra.ebi.ac.uk/vol1/fastq/ERR815/003/ERR8157883/ERR8157883.fastq.gz	ftp.sra.ebi.ac.uk/vol1/run/ERR815/ERR8157883/min17.noHost.sup1K.fastq.gz	FASTQ	SUBMISSION_FILE	ftp.sra.ebi.ac.uk/vol1/err/ERR815/003/ERR8157883.bam	1645079	13012430198

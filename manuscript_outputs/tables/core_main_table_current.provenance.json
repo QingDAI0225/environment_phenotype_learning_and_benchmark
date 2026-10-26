@@ -1,5 +1,5 @@
 {
-  "depth_data": "manuscript/figures/matched_retraining_fragment_depth_saturation_current.tsv",
+  "depth_data": "git_export/metagenomic_environment_benchmark_clean/manuscript_outputs/figures/matched_retraining_fragment_depth_saturation_current.tsv",
   "depth_data_sha256": "e12ea99c3d0b51352a0d8c7514e67385541298603049913b4d6db550d688a573",
   "depth_inputs": {
     "Evo2 ABMIL (10 seeds)": {
@@ -83,22 +83,16 @@
       "summary_sha256": "63ae7e8e9f43026895f27cecbff8fa47eb3f67e698fede5e883f3ec5c26a79fd"
     }
   },
-  "depth_pdf": "manuscript/figures/matched_retraining_fragment_depth_saturation_current.pdf",
-  "depth_pdf_sha256": "2fd55be9f259eb4df48d46746c25aedab4ae755c8c740507acc1d5eddea1c68a",
-  "latex_table": "manuscript/tables/core_main_table_current.tex",
-  "latex_table_sha256": "4b87f8685a81137680245609b2a539d44458f62a0fb75e4189f58464b95e182f",
-  "main_bar_pdf": "manuscript/figures/core_main_macro_f1_current.pdf",
-  "main_bar_pdf_sha256": "5a807106d18ff128d994fcfd1588ca71a4b909332453c6211019a48410917e68",
+  "depth_pdf": "git_export/metagenomic_environment_benchmark_clean/manuscript_outputs/figures/matched_retraining_fragment_depth_saturation_current.pdf",
+  "depth_pdf_sha256": "e94953ec97253a8f27912ddeaaa4f1404c4df5567860ce0965c4a8fcb2cf9003",
+  "latex_table": "git_export/metagenomic_environment_benchmark_clean/manuscript_outputs/tables/core_main_table_current.tex",
+  "latex_table_sha256": "5bfb3b9a3d6ba549ef5ee8b65994ee6b2682047ae420213a9fe640a0222fe14d",
+  "main_bar_pdf": "git_export/metagenomic_environment_benchmark_clean/manuscript_outputs/figures/core_main_macro_f1_current.pdf",
+  "main_bar_pdf_sha256": "65a23e6a7e53cd117f5b9fa5335b9660f39b9d49ee4ec47f7846b62cdbff5184",
   "metric_note": "OOF pooled 150-sample scores. LDA metrics are the mean of nine separately scored models. Depth<2000: ten trained models each on ten test subsets; depth 2000: one accepted model and one test set.",
   "n_depth_methods": 9,
-  "n_table_methods": 18,
+  "n_table_methods": 14,
   "prediction_inputs": {
-    "ABMIL feature fusion": {
-      "embedding_results/method_benchmark_data_20260503/analyses/final_fusion_2000_v1/genus/outer_predictions_2000.tsv": "e5c7b063b0db4d1d9a8b0c646cbd19bc6265bbc0b04ff0c536852b45cabb29b6"
-    },
-    "ABMIL probability fusion": {
-      "embedding_results/method_benchmark_data_20260503/analyses/final_fusion_2000_v1/genus/outer_predictions_2000.tsv": "e5c7b063b0db4d1d9a8b0c646cbd19bc6265bbc0b04ff0c536852b45cabb29b6"
-    },
     "Evo2 ABMIL (10 seeds)": {
       "embedding_results/method_benchmark_data_20260503/analyses/environment_attention_optuna_expanded56_v2/embedding_seed10_saturation/saturation_units/outer_fold_01/predictions.tsv": "ee69ca7e688728038e3fe0e9f657b141b1dac820a43a917b73bfc071e821ecf8",
       "embedding_results/method_benchmark_data_20260503/analyses/environment_attention_optuna_expanded56_v2/embedding_seed10_saturation/saturation_units/outer_fold_02/predictions.tsv": "59af0b16e8e51bd8a2271f7e8532a8fcda608acf45d26af1869ea4a7ef458204",
@@ -158,19 +152,13 @@
     },
     "Taxonomy species + XGBoost": {
       "embedding_results/method_benchmark_data_20260503/analyses/taxonomy_training_matched_fullpluspfp_v1/performance/xgb64_species_oof_predictions.tsv": "c85948d73b52669b55d660f0539a34a4743051a0e9060f8d752028d1ecd5855e"
-    },
-    "XGB feature fusion": {
-      "embedding_results/method_benchmark_data_20260503/analyses/final_fusion_2000_v1/genus/outer_predictions_2000.tsv": "e5c7b063b0db4d1d9a8b0c646cbd19bc6265bbc0b04ff0c536852b45cabb29b6"
-    },
-    "XGB probability fusion": {
-      "embedding_results/method_benchmark_data_20260503/analyses/final_fusion_2000_v1/genus/outer_predictions_2000.tsv": "e5c7b063b0db4d1d9a8b0c646cbd19bc6265bbc0b04ff0c536852b45cabb29b6"
     }
   },
   "schema_version": 1,
-  "script": "git_export/metagenomic_environment_benchmark_release/manuscript_evaluation/build_manuscript_results.py",
-  "script_sha256": "5aee2e1152e8f600b65ebaa598c08c4ad9a8e2830863c1f7d9cff9a661653e44",
+  "script": "git_export/metagenomic_environment_benchmark_clean/manuscript_evaluation/build_manuscript_results.py",
+  "script_sha256": "6a7370003a72545c27b2718f9d48917a7d6bd2ae7bdd96939489ea64968447ed",
   "split_manifest": "embedding_results/method_benchmark_data_20260503/analyses/abmil_main_reproduction_v1/source/metadata/core_project_nested_splits.tsv",
   "split_manifest_sha256": "bd3656cf5516d90d0cea20937e8dda08ab6b41fa784451b03e617ab0cc774121",
-  "table": "manuscript/tables/core_main_table_current.tsv",
-  "table_sha256": "8818b9cec1ea7fc00c2e7fc932d4a301e7aaac6f9205eb777ab017a776339833"
+  "table": "git_export/metagenomic_environment_benchmark_clean/manuscript_outputs/tables/core_main_table_current.tsv",
+  "table_sha256": "72ecc3e2857f931a0527211ce74d64bc281d5aba983bdae089400fb8af8aca3a"
 }

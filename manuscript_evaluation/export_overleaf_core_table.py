@@ -40,7 +40,6 @@ def source_models():
         "outer_fold_*/predictions.tsv"))
     if len(lda) != 9 or len(ten) != 6:
         raise ValueError("Incomplete LDA or ten-seed inputs")
-    fusion = a / "final_fusion_2000_v1/genus/outer_predictions_2000.tsv"
     return [
         ("Taxonomy", "Family XGBoost", "Taxonomy family + XGBoost", "Family XGBoost",
          [load_predictions(current_xgb_paths(), filters={"depth": "2000", "replicate": "1"})]),
@@ -59,14 +58,7 @@ def source_models():
         ("Evo2 Embedding", "K-means LDA", "Evo2 K-means + LDA", "Evo2 K-means + LDA",
          [load_predictions([path], sample="biosample_accession", truth="environment", prefix="probability_")
           for path in lda]),
-        *[("Taxonomy and Embedding Fusion", label, key, figure,
-           [load_predictions([fusion], filters={"model": model, "policy": policy})])
-          for model, policy, label, key, figure in (
-              ("xgb", "feature", "Genus XGBoost feature fusion", "XGB feature fusion", "XGBoost feature fusion"),
-              ("xgb", "probability", "Genus XGBoost probability fusion", "XGB probability fusion", "XGBoost probability fusion"),
-              ("abmil", "feature", "ABMIL feature fusion", "ABMIL feature fusion", "ABMIL feature fusion"),
-              ("abmil", "probability", "ABMIL probability fusion", "ABMIL probability fusion", "ABMIL probability fusion"),
-          )],
+
     ]
 
 
@@ -91,7 +83,7 @@ def main():
                  for row in read_tsv(split) if row["split_role"] == "outer_test"}
     main_rows, _ = build_table(reference)
     main_by_key = {row["method"]: row for row in main_rows}
-    figure_path = ROOT / "manuscript/figures/core_oof_confusion_matrices_current.tsv"
+    figure_path = Path(__file__).resolve().parents[1] / "manuscript_outputs/figures/core_oof_confusion_matrices_current.tsv"
     figure = {}
     for row in read_tsv(figure_path):
         key = row["method"]
@@ -144,7 +136,7 @@ def main():
              r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc@{}}",
              r"\toprule", r"Method & Overall F1 & Fold F1 & Fold precision & Fold accuracy\\",
              r"\midrule"]
-    for group in ("Taxonomy", "Evo2 Embedding", "Taxonomy and Embedding Fusion"):
+    for group in ("Taxonomy", "Evo2 Embedding"):
         if group != "Taxonomy":
             lines.append(r"\addlinespace[2pt]")
         lines.append(r"\multicolumn{5}{@{}l}{\textbf{" + group + r"}}\\[-1pt]")

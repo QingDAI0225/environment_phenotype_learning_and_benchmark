@@ -1,0 +1,20 @@
+{
+  "doi": "10.3389/fmars.2025.1661535",
+  "article_url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2025.1661535/full",
+  "biosample": "SAMN48507310",
+  "project": "PRJNA1263017",
+  "source_paragraphs": [
+    "The copper panels (90\u201310 Cu-Ni alloy, 4 X 4 inches, 0.25 inch) were deployed for 7 days at Key West, Florida (October 2023). The copper panels were suspended in an ambient seawater, continuous flow-through trough ( Supplementary Figure 1 ). At the time of deployment, the seawater temperature was 25\u00b0C, pH was 8.02, salinity was 36 and DO was 7.5 mg/L. These parameters remained relatively stable until sampling. A thin layer of biofilm was observed and scraped off the surface after 7 days of immersion. The seawater samples from the same area were collected by filtering 1 liter of seawater through a sterile 0.22 \u00b5m membrane filter. After collection, the biofilm and seawater were suspended in a nucleic acid stabilizer, DNA/RNA shield (Zymo Research). Samples were immediately frozen at -20\u00b0C until shipped.",
+    "In contrast, the dominant genus in seawater was Pelagibacter (phylum Pseudomonadota), representing approximately 10% of the community profile ( Figure 1 )."
+  ],
+  "source_jats_sha256": "5531126b7617cce8b0466311a7e6b2e8d0f1a8a0931adcd265bb1a7ab04e5a00",
+  "findings": [
+    "Copper-nickel panels were deployed for seven days in an ambient-seawater continuous-flow trough.",
+    "Biofilm was scraped from panel surfaces; the water specimen was separately collected as one litre and filtered at 0.22 micrometres.",
+    "The water specimen was used as a surrounding-seawater comparator; no deliberate copper dosing of the water is described in the main text.",
+    "The main text does not distinguish a trough-interior versus external collection point or quantify water-sample copper exposure."
+  ],
+  "recommendation": "Marine is supported. Under a criterion requiring positive evidence of deliberate treatment to exclude ordinary seawater, provisionally retain canonical and annotate copper-panel-adjacent seawater. Do not describe as demonstrably copper-unexposed.",
+  "limitation": "Supplementary DOCX was not retrieved from the attempted URL; recommendation uses main text and fresh BioSample metadata.",
+  "frozen_labels_modified": false
+}

@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 from sklearn.metrics import accuracy_score, balanced_accuracy_score, f1_score
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[4])))
 OUT = ROOT / "pacbio_validation/external_test"
 CLASSES = ("Freshwater", "Gut", "Marine", "Soil", "Wastewater")
 METHODS = ("xgb_family", "enet_species", "taxonomy_abmil_species", "taxonomy_abmil_genus", "evo2_abmil_3seed",

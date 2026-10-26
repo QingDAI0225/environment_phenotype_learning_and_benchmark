@@ -1,0 +1,10 @@
+{
+  "query": "PACBIO_SMRT[Platform] AND METAGENOMIC[Source] AND WGS[Strategy]",
+  "experiment_count": 4943,
+  "retrieved_utc": "2026-10-05T17:24:43.157421+00:00",
+  "endpoints": [
+    "ESearch",
+    "EFetch runinfo",
+    "EFetch XML"
+  ]
+}

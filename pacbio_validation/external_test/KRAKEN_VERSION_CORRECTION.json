@@ -1,7 +1,0 @@
-{
-  "affected_completed_samples": 148,
-  "container_filename": "kraken2_2.1.7--pl5321h077b44d_0.sif",
-  "container_sha256": "e246722bb0bd0844b13b3048ec5119696a267ab77b046fbc3c66b8aa18582808",
-  "correction": "Only version metadata was corrected from filename-derived 2.1.7 to executable-reported 2.17.1; classifications and reports were unchanged.",
-  "executable_version_output": "Kraken version 2.17.1"
-}

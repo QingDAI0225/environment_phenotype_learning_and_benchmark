@@ -1,0 +1,6 @@
+bioproject	biosample	run	status	count_as_additional	reason
+PRJEB50284	SAMEA120817894	ERR16025330	excluded	False	Paper describes a deliberately assembled mixture of mangrove sediment and palm-tree soil, unsuitable as an ordinary soil specimen despite CCS reads.
+PRJNA1315483	SAMN51145965	SRR35645277	excluded	False	The named Symplocastrum torsivum CPER-KK1 is a maintained cyanobacterial culture with heterotroph associates, not uncultured bulk soil; new CCS run has same strain name.
+PRJNA1404836	SAMN54725527	SRR36881984	unresolved	False	Fresh experiment is WGS/METAGENOMIC with rice-field BioSample, original CCS read header and qualifying count already verified. Same BioSample alias is a published Methanoperedens genome; unselected whole-community library versus genome-recruited reads remains unresolved. Do not count as newly eligible.
+PRJNA364550	SAMN06265749	SRR10520897	unresolved	False	Direct vadose-zone soil in ENA BioSample; older PacBio RS II FASTQ has no CCS/HiFi identity in submitted filename or linked paper.
+PRJNA651859	SAMN15721495	SRR12918224	unresolved	False	Direct prairie soil in ENA BioSample; older PacBio RS II FASTQ has no CCS/HiFi identity in submitted filename or linked paper.

@@ -1,0 +1,14 @@
+{
+  "complete": true,
+  "n_permutations": 5000,
+  "n_rejected": 36781,
+  "maps_sha256": "40a10368de600439f31c400c250254d2ec9fba643c4d34ac9a93a7ac057733dd",
+  "seed": 17292901,
+  "project_counts": {
+    "Freshwater": 12,
+    "Gut": 6,
+    "Marine": 9,
+    "Soil": 6,
+    "Wastewater": 7
+  }
+}

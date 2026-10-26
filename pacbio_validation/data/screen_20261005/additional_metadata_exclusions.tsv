@@ -1,0 +1,18 @@
+panel	environment	bioproject	biosample	reason
+canonical	gut	PRJNA603756		synthetic mixture of cultured gut bacteria
+canonical	gut	PRJNA1525611		NIST pooled reference standard rather than independent gut specimens
+canonical	marine	PRJDB37958		microbes from cultured Ostreopsis
+canonical	marine	PRJNA1316067		viral fraction, not a whole-community metagenome
+canonical	marine	PRJNA1263017	SAMN48507309	copper-panel biofilm rather than seawater
+canonical	wastewater	PRJNA1041404		plastic-associated biofilm rather than wastewater or sludge
+canonical	wastewater	PRJNA1297605		oxygenic photogranule with no documented wastewater source
+canonical	wastewater	PRJNA885859		enriched acid-tolerant nitrifier culture
+canonical	wastewater	PRJNA916529		pulp-mill digester rather than wastewater treatment sample
+challenging	gut	PRJDB6854		bacterial isolate genome
+challenging	gut	PRJNA1134639		in-vitro ruminal fluid incubation
+challenging	gut	PRJNA1330498		isolated waterfowl pathogen, not gut community
+challenging	soil	PRJNA1272261		90% autoclaved soil plus mock soil experimental mixture
+challenging	soil	PRJNA1343698		laboratory EcoFAB model ecosystem
+challenging	soil	PRJNA365026		plant-associated fungal endosymbiont community
+challenging	soil	PRJNA388298		Bacillus isolate genome
+challenging	soil	PRJNA1404836		vernal-pool samples rather than soil; rice-field sample is in canonical soil panel

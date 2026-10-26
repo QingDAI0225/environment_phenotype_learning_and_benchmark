@@ -1,0 +1,3 @@
+endpoint=https://www.ebi.ac.uk/ena/portal/api/filereport
+fields=run_accession,study_accession,fastq_ftp,submitted_ftp,submitted_format,submitted_file_role,bam_ftp,read_count,base_count
+retrieved_utc=2026-10-05T18:06:10.992541+00:00

@@ -1,0 +1,254 @@
+[
+  {
+    "accession": "PMC12379486",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12379486/fullTextXML",
+    "status": 200,
+    "bytes": 181194,
+    "sha256": "91af504e9bde43caae1d87c89ceed4f8f2140764ad80e8669f2c491bf86ea6c5",
+    "retrieved_utc": "2026-10-14T03:39:43Z",
+    "elapsed": 1.23
+  },
+  {
+    "accession": "PMC13087279",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13087279/fullTextXML",
+    "status": 200,
+    "bytes": 141059,
+    "sha256": "3c243e16ee3be94b18e2d28270d599434c42d5534cd7763a4ce81c2124314c03",
+    "retrieved_utc": "2026-10-14T03:39:43Z",
+    "elapsed": 1.05
+  },
+  {
+    "accession": "PMC9176275",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9176275/fullTextXML",
+    "status": 200,
+    "bytes": 165151,
+    "sha256": "1bfe97ee6d5bcba494abfd7f2ffdc9f0e3d47c4f1628b6809f7a1928c355bc59",
+    "retrieved_utc": "2026-10-14T03:39:43Z",
+    "elapsed": 0.76
+  },
+  {
+    "accession": "PMC9765425",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9765425/fullTextXML",
+    "status": 200,
+    "bytes": 255953,
+    "sha256": "d35ce508aad4cf9fe0a241f2acf1153155bd9bd8c083a535bfd5ae4961674c84",
+    "retrieved_utc": "2026-10-14T03:39:43Z",
+    "elapsed": 1.3
+  },
+  {
+    "accession": "PRJEB108436",
+    "url": "https://www.ebi.ac.uk/ena/browser/api/xml/PRJEB108436",
+    "status": 200,
+    "bytes": 2730,
+    "sha256": "5143ccc0ca3e3befc3573df54df9668d75c5979e6b867b61656d917f2f536ef4",
+    "retrieved_utc": "2026-10-14T03:39:42Z",
+    "elapsed": 0.38
+  },
+  {
+    "accession": "PRJEB66156",
+    "url": "https://www.ebi.ac.uk/ena/browser/api/xml/PRJEB66156",
+    "status": 200,
+    "bytes": 3352,
+    "sha256": "09afb93bf38b1531d109d5cd36e6dabdd261634f537516d9efd20261cfedb54a",
+    "retrieved_utc": "2026-10-14T03:39:41Z",
+    "elapsed": 0.42
+  },
+  {
+    "accession": "PRJEB88618",
+    "url": "https://www.ebi.ac.uk/ena/browser/api/xml/PRJEB88618",
+    "status": 200,
+    "bytes": 2054,
+    "sha256": "374fa192d1e3cc1fe2b882c26c8d79c4a99e7651f8f27fa08b7a010572301b57",
+    "retrieved_utc": "2026-10-14T03:39:42Z",
+    "elapsed": 0.38
+  },
+  {
+    "accession": "PRJEB97182",
+    "url": "https://www.ebi.ac.uk/ena/browser/api/xml/PRJEB97182",
+    "status": 200,
+    "bytes": 4576,
+    "sha256": "3191a9ff5db5410078ebfdc48e4074fdfff94f1391e46d62c73ecbb120d4a789",
+    "retrieved_utc": "2026-10-14T03:39:42Z",
+    "elapsed": 0.38
+  },
+  {
+    "accession": "PRJNA1088973",
+    "url": "https://www.ebi.ac.uk/ena/browser/api/xml/PRJNA1088973",
+    "status": 200,
+    "bytes": 23421,
+    "sha256": "260426c7413631233a4d50124ef62f21cf506d12415721c00976aff52d3a1cc2",
+    "retrieved_utc": "2026-10-14T03:39:41Z",
+    "elapsed": 0.49
+  },
+  {
+    "accession": "PRJNA1263017",
+    "url": "https://www.ebi.ac.uk/ena/browser/api/xml/PRJNA1263017",
+    "status": 200,
+    "bytes": 2612,
+    "sha256": "e0f3580962898e6b410153ad754e8ec86adc6074b5f0d8e4dba5e58a19413f2e",
+    "retrieved_utc": "2026-10-14T03:39:42Z",
+    "elapsed": 0.4
+  },
+  {
+    "accession": "PRJNA1275043",
+    "url": "https://www.ebi.ac.uk/ena/browser/api/xml/PRJNA1275043",
+    "status": 200,
+    "bytes": 2296,
+    "sha256": "30218b0746f7463700140827992a620884fc6561b646690af3eacd2f4ba38fab",
+    "retrieved_utc": "2026-10-14T03:39:41Z",
+    "elapsed": 0.42
+  },
+  {
+    "accession": "PRJNA1480958",
+    "url": "https://www.ebi.ac.uk/ena/browser/api/xml/PRJNA1480958",
+    "status": 200,
+    "bytes": 1928,
+    "sha256": "ca6a5e1d1531165420b128b59088e710f2088bbd19f1a9b3161dfefa860ba31d",
+    "retrieved_utc": "2026-10-14T03:39:42Z",
+    "elapsed": 0.41
+  },
+  {
+    "accession": "PRJNA754443",
+    "url": "https://www.ebi.ac.uk/ena/browser/api/xml/PRJNA754443",
+    "status": 200,
+    "bytes": 2647,
+    "sha256": "58f4407ffdca9578534a1baa0eff030a219f4b580bf06ae311501d86eafa28c0",
+    "retrieved_utc": "2026-10-14T03:39:42Z",
+    "elapsed": 0.4
+  },
+  {
+    "accession": "PRJNA853328",
+    "url": "https://www.ebi.ac.uk/ena/browser/api/xml/PRJNA853328",
+    "status": 200,
+    "bytes": 2139,
+    "sha256": "44d47d31775dc897b6fb5e191d07bd98395442049e2550977eff71da2ae5bae3",
+    "retrieved_utc": "2026-10-14T03:39:42Z",
+    "elapsed": 0.39
+  },
+  {
+    "accession": "SAMEA114493751",
+    "url": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMEA114493751",
+    "status": 200,
+    "bytes": 4110,
+    "sha256": "c6e6873d0a0cc67fd740ce2c5a0cdc5bc02769f6d54f94e0f0d82b6c235f6916",
+    "retrieved_utc": "2026-10-14T03:39:40Z",
+    "elapsed": 0.59
+  },
+  {
+    "accession": "SAMEA118770165",
+    "url": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMEA118770165",
+    "status": 200,
+    "bytes": 2062,
+    "sha256": "6e25759b3160765f712ec9df08ebe3e9fe8c3c0b7df99c5da766a1a56babbb2c",
+    "retrieved_utc": "2026-10-14T03:39:40Z",
+    "elapsed": 0.39
+  },
+  {
+    "accession": "SAMEA120139550",
+    "url": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMEA120139550",
+    "status": 200,
+    "bytes": 3695,
+    "sha256": "5169dbbd0ae90ba44240f4d87c1be420e934d350cc23421eac33e16b00a42b0d",
+    "retrieved_utc": "2026-10-14T03:39:41Z",
+    "elapsed": 0.67
+  },
+  {
+    "accession": "SAMEA122182859",
+    "url": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMEA122182859",
+    "status": 200,
+    "bytes": 3509,
+    "sha256": "5f1158efac3d4330d134cdbac2cb57847dedc3e434509cd077d0c0aa63ab8fa7",
+    "retrieved_utc": "2026-10-14T03:39:40Z",
+    "elapsed": 0.39
+  },
+  {
+    "accession": "SAMEA122182860",
+    "url": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMEA122182860",
+    "status": 200,
+    "bytes": 3513,
+    "sha256": "e97a93763fd1169e40849fd6262c84c381874710eb7675ca2d970ce4efc650e7",
+    "retrieved_utc": "2026-10-14T03:39:40Z",
+    "elapsed": 0.38
+  },
+  {
+    "accession": "SAMEA122182863",
+    "url": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMEA122182863",
+    "status": 200,
+    "bytes": 3527,
+    "sha256": "428c1ce9a64d7c346c7689d78ff232983ae79850e6e0c588f8484b8a8f0d6655",
+    "retrieved_utc": "2026-10-14T03:39:41Z",
+    "elapsed": 0.4
+  },
+  {
+    "accession": "SAMN20775162",
+    "url": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN20775162",
+    "status": 200,
+    "bytes": 3489,
+    "sha256": "6e4107ae2e01f14293f66c44cbef9df789a88d786e9a87f068a2a360f9263e1c",
+    "retrieved_utc": "2026-10-14T03:39:41Z",
+    "elapsed": 0.39
+  },
+  {
+    "accession": "SAMN20775167",
+    "url": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN20775167",
+    "status": 200,
+    "bytes": 3491,
+    "sha256": "e202bfe9e155b7dd294bc7a790db6310d36ff744e2e3dd71b6cea9bcf8308bcf",
+    "retrieved_utc": "2026-10-14T03:39:41Z",
+    "elapsed": 0.39
+  },
+  {
+    "accession": "SAMN29384519",
+    "url": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN29384519",
+    "status": 200,
+    "bytes": 3813,
+    "sha256": "30aa7e39d2f8bb5c5463610d7f7d1da43d2508d646b71bc096e69e4f67fc86cc",
+    "retrieved_utc": "2026-10-14T03:39:40Z",
+    "elapsed": 0.6
+  },
+  {
+    "accession": "SAMN40517306",
+    "url": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN40517306",
+    "status": 200,
+    "bytes": 3600,
+    "sha256": "86c919adda2cd5ca008d2fdf9a7b76299e08b5f8579097a7f00c66a813126d50",
+    "retrieved_utc": "2026-10-14T03:39:40Z",
+    "elapsed": 0.59
+  },
+  {
+    "accession": "SAMN48507310",
+    "url": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN48507310",
+    "status": 200,
+    "bytes": 3099,
+    "sha256": "25ff2403cb66e13c88f37bc166c593c459b580f6aa6efdf2af15f4d18dd6337d",
+    "retrieved_utc": "2026-10-14T03:39:41Z",
+    "elapsed": 0.41
+  },
+  {
+    "accession": "SAMN49011031",
+    "url": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN49011031",
+    "status": 200,
+    "bytes": 3311,
+    "sha256": "7d5378e69cabe582844bd1b78ab7a55c4ac90a6db6a5beb5a56657b3e4fabb0f",
+    "retrieved_utc": "2026-10-14T03:39:40Z",
+    "elapsed": 0.6
+  },
+  {
+    "accession": "SAMN61046828",
+    "url": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN61046828",
+    "status": 200,
+    "bytes": 3121,
+    "sha256": "653f2ff93531a209656e9b10077ceac01c431b78c293119f142440314bd80224",
+    "retrieved_utc": "2026-10-14T03:39:41Z",
+    "elapsed": 0.41
+  },
+  {
+    "accession": "soil_paper_search",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1186/s40793-026-00952-1&format=json",
+    "status": 200,
+    "bytes": 193,
+    "sha256": "2882476379f98963434c617d3374ed326c4f0169470771f373c1dd84be4c482e",
+    "retrieved_utc": "2026-10-14T03:39:43Z",
+    "elapsed": 0.39
+  }
+]

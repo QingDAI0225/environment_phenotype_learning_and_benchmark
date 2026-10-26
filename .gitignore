@@ -12,3 +12,8 @@ slurm_logs/
 *.pth
 *.npy
 .pytest_cache/
+
+workdir/
+.local/
+validation_run/
+**/reports/

@@ -1,0 +1,10 @@
+{
+  "query": "PACBIO_SMRT[Platform] AND WGS[Strategy] AND (metagenome[Title] OR microbiome[Title] OR soil[Title] OR gut[Title] OR marine[Title] OR freshwater[Title] OR wastewater[Title] OR seawater[Title] OR stool[Title] OR feces[Title] OR sludge[Title] OR lake[Title] OR river[Title]) NOT METAGENOMIC[Source]",
+  "experiment_count": 1625,
+  "retrieved_utc": "2026-10-05T17:43:53.526742+00:00",
+  "endpoints": [
+    "ESearch",
+    "EFetch runinfo",
+    "EFetch XML"
+  ]
+}

@@ -1,0 +1,34 @@
+PacBio canonical/challenging 分组复核（2026-10-13）
+
+范围
+对用户提出的10个BioSample逐项核查；另外核查当前所选面板中1个铜板相关海水样本及2个活菌治疗试验人类粪便样本。对冻结的148个样本进行归档metadata一致性扫描，其余135个未逐项重新裁决，不代表已证明无问题。
+本次不读取模型预测，不改动冻结标签、图或统计结果。原始ENA XML、4篇可获取的论文XML及来源/校验和保存在raw/和fetch_manifest.json。
+
+明确发现
+1. SAMEA114493751：69.5751 N、2 m，Herschel Island北极海水；在polar marine归challenging的规则下应转challenging。
+2. SAMEA118770165：原论文明确Oxfordshire agricultural field；SAMEA120139550：登记明确tunnel farming crop-row soil。二者均是Soil，但在canonical限定natural soil的规则下不合格，应按managed/agricultural soil处理。
+3. SAMN61046828：host=Homo. Sapiens。旧代码仅接受Homo sapiens连续拼写，因句点误报nonhuman_host。此问题影响305份确认登记中的同项目6个样本，当前148所选面板中涉及1个。若沿用人类/非人类宿主规则，应归canonical；若采用干预规则，必须同时复核其他临床干预项目，不能仅以FMT名称作为例外。
+
+规则或证据未决
+4. SAMN40517306：75 m，原论文lower photic layer。SAMN29384519：45 m。二者均为海水；不能把epipelagic与近水面surface等同。旧关键词分组没有数值水深门槛，需要根据科学定义和原benchmark定义统一水层条件，再一次性应用到全体Marine样本；不能根据模型表现选择阈值。
+5. SAMN49011031：oceanic water成立，未登记采样水深，不能仅凭ALOHA名称推断surface。
+6. SAMEA122182859、SAMEA122182860：原始XML明确forest soil、Organic/Mineral1及50-150 mm/150-250 mm。森林单层土壤身份有依据；没有找到明确处理史或accession关联原论文，不能将没有处理字段解释为已经证明untreated。若natural-soil规则允许直接森林层位土且无已知扰动，可暂保留并标证据等级；若要求肯定的untreated证据，则先置pending。
+7. SAMEA122182863：原始TITLE明确Litter, organic and mineral1 pool shotgun genomics，深度0-250 mm。跨层加凋落物混合的证据成立，并非仅由别名N1C_3推测。该证据支持composite specimen，不支持受处理；只有在规则明确将litter/composite horizon列为boundary时才能据此保留challenging。此样本与canonical两份层位样本同项目、地点、日期，不能称完全独立样本来源。
+
+额外一致性问题
+8. SAMN48507310/PRJNA1263017：海水来自铜板悬挂区域。论文方法描述铜板置于continuous flow-through trough，海水来自same area；不能仅因研究铜就断言海水受铜处理，也不能无依据叫普通未扰动野外对照。需明确该样本具体采样水体。
+9. SAMN20775162、SAMN20775167/PRJNA754443：当前canonical，来自包括治疗前基线和LBP干预后4周样本的试验。现有样本登记没有在本次审计中完成个体时点对应；若FMT因干预列challenging，该项目须按样本时点统一复核，不能将全项目一律视为治疗后。
+10. 原下载metadata指南已写过polar漏分和Homo. Sapiens误判，但外部评估脚本只修正Wastewater分组，其他环境沿用了source_panel；因此旧文档的已确认资格不能替代分组正确性复核。build_final_confirmed_register.py中大量confirmed条件检查的是测序技术与read资格，未完成canonical/challenging规则核验。
+
+处理建议
+环境类别、测序资格、分组资格分开记录；只对有明确boundary依据者赋challenging，未知信息赋pending。用宿主、干预、极区/水层、土地利用、层位/混合、废水处理流程等结构化字段表达规则，缺失值显式保存。先按metadata和原benchmark定义冻结规则，再更新分组并重算图及配对CI。本次结论不依赖模型表现。
+既有embedding和逐样本分类概率可以继续使用；本次涉及panel分配，通常只需重新聚合、bootstrap及绘图，无需重跑embedding或ONT训练。
+先前0.7876/0.4967及显著性结果对应旧分组，不能直接当作修订分组后的最终数字。
+
+文件
+- targeted_grouping_review.tsv：10个问题样本+3个额外一致性复核样本，含证据、建议、当前XML字段及校验和。
+- selected_148_metadata_scan.tsv：全所选148个样本；未逐个裁决者明确标not_individually_readjudicated。
+- human_host_typo_affected_register.tsv：完整登记中受host拼写问题影响的6个样本。
+- fresh_ena_metadata.tsv：新抓取ENA项目/样本metadata，保留UNITS。
+- AUDIT_COMPLETE.json：输入与输出校验和，明确未改冻结标签且未读取模型预测。
+重建：python pacbio_validation/data/grouping_audit_20261013/build_audit.py

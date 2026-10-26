@@ -1,0 +1,507 @@
+panel	environment	bioproject	biosample	run	url	tested_reads	qualifying_reads	first_header	result	error
+canonical	gut	PRJEB88618	SAMEA118767328	ERR15289675	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR152/075/ERR15289675/ERR15289675.fastq.gz	2037	2000	@ERR15289675.1 m84049_240513_162337_s1/97063948	passes_read_count_and_length	
+canonical	gut	PRJEB90666	SAMEA118581495	ERR15479332	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR154/032/ERR15479332/ERR15479332.fastq.gz	2048	2000	"@ERR15479332.1 m84049_240705_135542_s2/243077319/ccs	RG:Z:4aa9b372"	passes_read_count_and_length	
+canonical	gut	PRJDB17221	SAMD00154081	DRR520504	https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR520/DRR520504/DRR520504_subreads.fastq.gz	2232	2000	@DRR520504.1 m64075_220724_043114/1/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJEB90666	SAMEA118581496	ERR15479331	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR154/031/ERR15479331/ERR15479331.fastq.gz	2062	2000	"@ERR15479331.1 m84049_240705_135542_s2/260574361/ccs	RG:Z:4aa9b372"	passes_read_count_and_length	
+canonical	gut	PRJEB90666	SAMEA118581497	ERR15479329	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR154/029/ERR15479329/ERR15479329.fastq.gz	2039	2000	"@ERR15479329.1 m84049_240705_135542_s2/251661912/ccs	RG:Z:4aa9b372"	passes_read_count_and_length	
+canonical	gut	PRJEB50473	SAMEA12616356	ERR8157883	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR815/003/ERR8157883/ERR8157883.fastq.gz	2193	2000	@ERR8157883.1 m54119U_190516_061409/2	passes_read_count_and_length	
+canonical	gut	PRJDB17221	SAMD00154117	DRR520505	https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR520/DRR520505/DRR520505_subreads.fastq.gz	2214	2000	@DRR520505.1 m64075_230316_072346/1/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJEB90666	SAMEA118581498	ERR15479330	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR154/030/ERR15479330/ERR15479330.fastq.gz	2076	2000	"@ERR15479330.1 m84049_240705_135542_s2/254154309/ccs	RG:Z:4aa9b372"	passes_read_count_and_length	
+canonical	gut	PRJDB17221	SAMD00154044	DRR520503	https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR520/DRR520503/DRR520503_subreads.fastq.gz	2205	2000	@DRR520503.1 m64075_230627_160530/61/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA1052403	SAMN38817335	SRR27281043	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR272/043/SRR27281043/SRR27281043_subreads.fastq.gz	2052	2000	@SRR27281043.1 m64015_190928_182658/0/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA1052403	SAMN38817336	SRR27281042	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR272/042/SRR27281042/SRR27281042_subreads.fastq.gz	2152	2000	@SRR27281042.1 m64081_200827_091321/7/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA1052403	SAMN38817337	SRR27281031	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR272/031/SRR27281031/SRR27281031_subreads.fastq.gz	2057	2000	@SRR27281031.1 m54119U_190920_043644/5/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA1052403	SAMN38817338	SRR27281027	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR272/027/SRR27281027/SRR27281027_subreads.fastq.gz	2184	2000	@SRR27281027.1 m64081_200827_091321/52/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA1052403	SAMN38817339	SRR27281026	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR272/026/SRR27281026/SRR27281026_subreads.fastq.gz	2054	2000	@SRR27281026.1 m64081_200827_091321/0/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA1052403	SAMN38817340	SRR27281025	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR272/025/SRR27281025/SRR27281025_subreads.fastq.gz	2042	2000	@SRR27281025.1 m64081_200827_091321/10/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA1052403	SAMN38817341	SRR27281024	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR272/024/SRR27281024/SRR27281024_subreads.fastq.gz	2031	2000	@SRR27281024.1 m64081_200827_091321/1/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA1052403	SAMN38817342	SRR27281023	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR272/023/SRR27281023/SRR27281023_subreads.fastq.gz	2042	2000	@SRR27281023.1 m64015_191001_204107/0/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA1052403	SAMN38817343	SRR27281022	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR272/022/SRR27281022/SRR27281022_subreads.fastq.gz	2045	2000	@SRR27281022.1 m64064_201103_201837/194/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA1052403	SAMN38817345	SRR27281041	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR272/041/SRR27281041/SRR27281041_subreads.fastq.gz	2249	2000	@SRR27281041.1 m64066_201204_115811/36/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA1052403	SAMN38817344	SRR27281021	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR272/021/SRR27281021/SRR27281021_subreads.fastq.gz	2055	2000	@SRR27281021.1 m64015_190927_120226/0/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA1052403	SAMN38817346	SRR27281040	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR272/040/SRR27281040/SRR27281040_subreads.fastq.gz	2069	2000	@SRR27281040.1 m54119U_190918_222418/2/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA1052403	SAMN38817347	SRR27281039	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR272/039/SRR27281039/SRR27281039_subreads.fastq.gz	2042	2000	@SRR27281039.1 m64064_201103_201837/4/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA1052403	SAMN38817348	SRR27281038	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR272/038/SRR27281038/SRR27281038_subreads.fastq.gz	2053	2000	@SRR27281038.1 m64064_201103_201837/28/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA1052403	SAMN38817350	SRR27281036	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR272/036/SRR27281036/SRR27281036_subreads.fastq.gz	2470	2000	@SRR27281036.1 m64066_201204_115811/59/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA1052403	SAMN38817349	SRR27281037	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR272/037/SRR27281037/SRR27281037_subreads.fastq.gz	2034	2000	@SRR27281037.1 m64064_201103_201837/85/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA1052403	SAMN38817351	SRR27281035	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR272/035/SRR27281035/SRR27281035_subreads.fastq.gz	2035	2000	@SRR27281035.1 m64064_201114_140359/5/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA1052403	SAMN38817352	SRR27281034	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR272/034/SRR27281034/SRR27281034_subreads.fastq.gz	2179	2000	@SRR27281034.1 m64066_201204_115811/3/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA1052403	SAMN38817353	SRR27281033	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR272/033/SRR27281033/SRR27281033_subreads.fastq.gz	2060	2000	@SRR27281033.1 m64015_191003_025319/7/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA1052403	SAMN38817354	SRR27281032	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR272/032/SRR27281032/SRR27281032_subreads.fastq.gz	2048	2000	@SRR27281032.1 m64064_201103_201837/84/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA1052403	SAMN38817356	SRR27281029	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR272/029/SRR27281029/SRR27281029_subreads.fastq.gz	2068	2000	@SRR27281029.1 m64015_190924_232542/1/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA1052403	SAMN38817357	SRR27281028	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR272/028/SRR27281028/SRR27281028_subreads.fastq.gz	2065	2000	@SRR27281028.1 m64064_201103_201837/24/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA1052403	SAMN38817355	SRR27281030	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR272/030/SRR27281030/SRR27281030_subreads.fastq.gz	2044	2000	@SRR27281030.1 m64015_191004_091743/8/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA1365828	SAMN53295247	SRR36082374		0	0		no_fastq_url	
+canonical	gut	PRJNA1365828	SAMN53295248	SRR36082373		0	0		no_fastq_url	
+canonical	gut	PRJNA1365828	SAMN53295250	SRR36082381		0	0		no_fastq_url	
+canonical	gut	PRJNA1365828	SAMN53295251	SRR36082384		0	0		no_fastq_url	
+canonical	gut	PRJNA1365828	SAMN53295252	SRR36082380		0	0		no_fastq_url	
+canonical	gut	PRJNA1365828	SAMN53295253	SRR36082376		0	0		no_fastq_url	
+canonical	gut	PRJNA1365828	SAMN53295254	SRR36082372		0	0		no_fastq_url	
+canonical	gut	PRJNA1365828	SAMN53295255	SRR36082371		0	0		no_fastq_url	
+canonical	gut	PRJNA1365828	SAMN53295256	SRR36082379		0	0		no_fastq_url	
+canonical	gut	PRJNA1365828	SAMN53295257	SRR36082378		0	0		no_fastq_url	
+canonical	gut	PRJNA1365828	SAMN53295258	SRR36082377		0	0		no_fastq_url	
+canonical	gut	PRJNA1207694	SAMN46410699	SRR32170771	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR321/071/SRR32170771/SRR32170771_subreads.fastq.gz	3025	2000	@SRR32170771.1 m64019_200205_230350/49/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA1480782	SAMN61040721	SRR39281878		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040722	SRR39281877		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040723	SRR39281850		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040724	SRR39281839		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040725	SRR39281828		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040726	SRR39281817		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040727	SRR39281806		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040728	SRR39281795		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040729	SRR39281784		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040730	SRR39281773		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040731	SRR39281876		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040732	SRR39281865		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040733	SRR39281858		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040734	SRR39281857		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040735	SRR39281856		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040736	SRR39281855		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040737	SRR39281854		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040738	SRR39281853		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040739	SRR39281852		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040740	SRR39281851		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040741	SRR39281849		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040756	SRR39281833		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040757	SRR39281832		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040758	SRR39281831		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040759	SRR39281830		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040760	SRR39281829		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040761	SRR39281827		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040762	SRR39281826		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040763	SRR39281825		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040764	SRR39281824		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040779	SRR39281808		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040780	SRR39281807		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040781	SRR39281805		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040782	SRR39281804		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040783	SRR39281803		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040784	SRR39281802		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040785	SRR39281801		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040786	SRR39281800		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040787	SRR39281799		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040788	SRR39281798		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040789	SRR39281797		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040790	SRR39281796		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040791	SRR39281794		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040792	SRR39281793		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040793	SRR39281792		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040794	SRR39281791		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040795	SRR39281790		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040796	SRR39281789		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040797	SRR39281788		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040798	SRR39281787		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040799	SRR39281786		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040814	SRR39281769		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040815	SRR39281768		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040816	SRR39281767		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040817	SRR39281766		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040818	SRR39281765		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040819	SRR39281764		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040820	SRR39281763		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040821	SRR39281875		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN61040822	SRR39281874		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN62966396	SRR40539744		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN62966397	SRR40539743		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN62966398	SRR40539742		0	0		no_fastq_url	
+canonical	gut	PRJNA1480782	SAMN62966399	SRR40539741		0	0		no_fastq_url	
+canonical	gut	PRJNA1512081	SAMN62375817	SRR40145776		0	0		no_fastq_url	
+canonical	gut	PRJNA1512081	SAMN62375818	SRR40145775		0	0		no_fastq_url	
+canonical	gut	PRJNA1207694	SAMN46410700	SRR32170770	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR321/070/SRR32170770/SRR32170770_subreads.fastq.gz	2825	2000	@SRR32170770.1 m64019_200205_230350/5/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA1207694	SAMN46410701	SRR32170769	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR321/069/SRR32170769/SRR32170769_subreads.fastq.gz	2990	2000	@SRR32170769.1 m64019_200205_230350/14/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA1445377	SAMN56788540	SRR37880796	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR378/096/SRR37880796/SRR37880796_subreads.fastq.gz	2057	2000	@SRR37880796.1 m84213_251205_105326_s4/247401755/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA1207694	SAMN46410707	SRR32170779	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR321/079/SRR32170779/SRR32170779_subreads.fastq.gz	2296	2000	@SRR32170779.1 m84112_231012_184609_s3/234885481/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA1207694	SAMN46410702	SRR32170768	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR321/068/SRR32170768/SRR32170768_subreads.fastq.gz	2722	2000	@SRR32170768.1 m54312U_191228_002040/12/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA1512081	SAMN62375819	SRR40145764	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR401/064/SRR40145764/SRR40145764_subreads.fastq.gz	2000	2000	@SRR40145764.1 m84067_230530_063809_s1/246027692/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA1512081	SAMN62375820	SRR40145756	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR401/056/SRR40145756/SRR40145756_subreads.fastq.gz	2000	2000	@SRR40145756.1 m84067_230530_070834_s2/240457008/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA1512081	SAMN62375821	SRR40145755	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR401/055/SRR40145755/SRR40145755_subreads.fastq.gz	2003	2000	@SRR40145755.1 m84067_230530_070834_s2/246027473/ccs/1	passes_read_count_and_length	
+canonical	gut	PRJNA362284	SAMN06241973	SRR9599175	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR959/005/SRR9599175/SRR9599175_subreads.fastq.gz	5654	2000	@SRR9599175.1 /1	passes_read_count_and_length	
+canonical	gut	PRJNA362284	SAMN06241974	SRR9599136	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR959/006/SRR9599136/SRR9599136_subreads.fastq.gz	7468	2000	@SRR9599136.1 /1	passes_read_count_and_length	
+canonical	gut	PRJNA343144	SAMN05780991	SRR4432181	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR443/001/SRR4432181/SRR4432181_subreads.fastq.gz	9900	2000	@SRR4432181.1 /1	passes_read_count_and_length	
+canonical	gut	PRJNA362284	SAMN06241977	SRR9599102	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR959/002/SRR9599102/SRR9599102_subreads.fastq.gz	6643	2000	@SRR9599102.1 /1	passes_read_count_and_length	
+canonical	gut	PRJNA362284	SAMN06241976	SRR9599111	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR959/001/SRR9599111/SRR9599111_subreads.fastq.gz	8431	2000	@SRR9599111.1 /1	passes_read_count_and_length	
+canonical	gut	PRJNA362284	SAMN06241975	SRR9599129	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR959/009/SRR9599129/SRR9599129_subreads.fastq.gz	4693	2000	@SRR9599129.1 /1	passes_read_count_and_length	
+canonical	gut	PRJNA362284	SAMN06241979	SRR5219187	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR521/007/SRR5219187/SRR5219187_subreads.fastq.gz	3951	2000	@SRR5219187.1 /1	passes_read_count_and_length	
+canonical	gut	PRJNA362284	SAMN06241978	SRR9599037	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR959/007/SRR9599037/SRR9599037_subreads.fastq.gz	2809	2000	@SRR9599037.1 /1	passes_read_count_and_length	
+canonical	gut	PRJNA362284	SAMN06241980	SRR9599006	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR959/006/SRR9599006/SRR9599006_subreads.fastq.gz	3004	2000	@SRR9599006.1 /1	passes_read_count_and_length	
+canonical	gut	PRJNA362284	SAMN06241981	SRR9598992	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR959/002/SRR9598992/SRR9598992_subreads.fastq.gz	4757	2000	@SRR9598992.1 /1	passes_read_count_and_length	
+canonical	gut	PRJNA689363	SAMN17254793	SRR13392931	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR133/031/SRR13392931/SRR13392931_subreads.fastq.gz	2052	2000	@SRR13392931.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA689363	SAMN17254794	SRR13392930	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR133/030/SRR13392930/SRR13392930_subreads.fastq.gz	2212	2000	@SRR13392930.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA362284	SAMN06241983	SRR9598970	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR959/000/SRR9598970/SRR9598970_subreads.fastq.gz	2693	2000	@SRR9598970.1 /1	passes_read_count_and_length	
+canonical	gut	PRJNA689363	SAMN17254796	SRR13392914	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR133/014/SRR13392914/SRR13392914_subreads.fastq.gz	2513	2000	@SRR13392914.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA689363	SAMN17254795	SRR13392919	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR133/019/SRR13392919/SRR13392919_subreads.fastq.gz	2057	2000	@SRR13392919.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA362284	SAMN06241984	SRR9598961	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR959/001/SRR9598961/SRR9598961_subreads.fastq.gz	2737	2000	@SRR9598961.1 /1	passes_read_count_and_length	
+canonical	gut	PRJNA362284	SAMN06241985	SRR9598948	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR959/008/SRR9598948/SRR9598948_subreads.fastq.gz	2850	2000	@SRR9598948.1 /1	passes_read_count_and_length	
+canonical	gut	PRJNA689363	SAMN17254797	SRR13392913	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR133/013/SRR13392913/SRR13392913_subreads.fastq.gz	2227	2000	@SRR13392913.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA689363	SAMN17254798	SRR13392912	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR133/012/SRR13392912/SRR13392912_subreads.fastq.gz	2157	2000	@SRR13392912.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA689363	SAMN17254799	SRR13392911	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR133/011/SRR13392911/SRR13392911_subreads.fastq.gz	2219	2000	@SRR13392911.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA362284	SAMN06241982	SRR9598975	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR959/005/SRR9598975/SRR9598975_subreads.fastq.gz	3492	2000	@SRR9598975.1 /1	passes_read_count_and_length	
+canonical	gut	PRJNA689363	SAMN17254801	SRR13392909	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR133/009/SRR13392909/SRR13392909_subreads.fastq.gz	2136	2000	@SRR13392909.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA689363	SAMN17254800	SRR13392910	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR133/010/SRR13392910/SRR13392910_subreads.fastq.gz	2042	2000	@SRR13392910.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA689363	SAMN17254802	SRR13392908	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR133/008/SRR13392908/SRR13392908_subreads.fastq.gz	2033	2000	@SRR13392908.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA689363	SAMN17254804	SRR13392928	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR133/028/SRR13392928/SRR13392928_subreads.fastq.gz	2616	2000	@SRR13392928.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA689363	SAMN17254807	SRR13392925	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR133/025/SRR13392925/SRR13392925_subreads.fastq.gz	2118	2000	@SRR13392925.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA689363	SAMN17254806	SRR13392926	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR133/026/SRR13392926/SRR13392926_subreads.fastq.gz	2172	2000	@SRR13392926.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA689363	SAMN17254803	SRR13392929	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR133/029/SRR13392929/SRR13392929_subreads.fastq.gz	2055	2000	@SRR13392929.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA689363	SAMN17254805	SRR13392927	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR133/027/SRR13392927/SRR13392927_subreads.fastq.gz	2069	2000	@SRR13392927.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA689363	SAMN17254808	SRR13392924	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR133/024/SRR13392924/SRR13392924_subreads.fastq.gz	2330	2000	@SRR13392924.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA689363	SAMN17254809	SRR13392923	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR133/023/SRR13392923/SRR13392923_subreads.fastq.gz	3144	2000	@SRR13392923.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA689363	SAMN17254810	SRR13392922	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR133/022/SRR13392922/SRR13392922_subreads.fastq.gz	2150	2000	@SRR13392922.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA689363	SAMN17254811	SRR13392921	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR133/021/SRR13392921/SRR13392921_subreads.fastq.gz	3241	2000	@SRR13392921.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA689363	SAMN17254813	SRR13392918	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR133/018/SRR13392918/SRR13392918_subreads.fastq.gz	2185	2000	@SRR13392918.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA689363	SAMN17254812	SRR13392920	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR133/020/SRR13392920/SRR13392920_subreads.fastq.gz	2060	2000	@SRR13392920.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA689363	SAMN17254816	SRR13392915	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR133/015/SRR13392915/SRR13392915_subreads.fastq.gz	2320	2000	@SRR13392915.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA689363	SAMN17254814	SRR13392917	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR133/017/SRR13392917/SRR13392917_subreads.fastq.gz	2044	2000	@SRR13392917.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA717332	SAMN18498595	SRR14074353	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR140/053/SRR14074353/SRR14074353_subreads.fastq.gz	2409	2000	@SRR14074353.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA689363	SAMN17254815	SRR13392916	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR133/016/SRR13392916/SRR13392916_subreads.fastq.gz	2068	2000	@SRR13392916.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA717332	SAMN18498596	SRR14074352	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR140/052/SRR14074352/SRR14074352_subreads.fastq.gz	2486	2000	@SRR14074352.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA754443	SAMN20775158	SRR15489020	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR154/020/SRR15489020/SRR15489020_subreads.fastq.gz	2612	2000	@SRR15489020.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA754443	SAMN20775160	SRR15489018	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR154/018/SRR15489018/SRR15489018_subreads.fastq.gz	2360	2000	@SRR15489018.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA754443	SAMN20775161	SRR15489017	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR154/017/SRR15489017/SRR15489017_subreads.fastq.gz	2427	2000	@SRR15489017.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA754443	SAMN20775162	SRR15489016	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR154/016/SRR15489016/SRR15489016_subreads.fastq.gz	3191	2000	@SRR15489016.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA754443	SAMN20775159	SRR15489019	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR154/019/SRR15489019/SRR15489019_subreads.fastq.gz	2549	2000	@SRR15489019.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA754443	SAMN20775163	SRR15489015	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR154/015/SRR15489015/SRR15489015_subreads.fastq.gz	2517	2000	@SRR15489015.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA754443	SAMN20775165	SRR15489013	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR154/013/SRR15489013/SRR15489013_subreads.fastq.gz	2526	2000	@SRR15489013.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA754443	SAMN20775166	SRR15489011	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR154/011/SRR15489011/SRR15489011_subreads.fastq.gz	2523	2000	@SRR15489011.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA754443	SAMN20775167	SRR15489010	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR154/010/SRR15489010/SRR15489010_subreads.fastq.gz	2478	2000	@SRR15489010.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA754443	SAMN20775168	SRR15489009	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR154/009/SRR15489009/SRR15489009_subreads.fastq.gz	2560	2000	@SRR15489009.1 1/1	passes_read_count_and_length	
+canonical	marine	PRJDB11069	SAMD00271742	DRR267102	https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR267/DRR267102/DRR267102_subreads.fastq.gz	2732	2000	@DRR267102.1 1/1	passes_read_count_and_length	
+canonical	marine	PRJDB11069	SAMD00271743	DRR267105	https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR267/DRR267105/DRR267105_subreads.fastq.gz	2068	2000	@DRR267105.1 1/1	passes_read_count_and_length	
+canonical	marine	PRJDB11069	SAMD00271744	DRR267107	https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR267/DRR267107/DRR267107_subreads.fastq.gz	2011	2000	@DRR267107.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA893826	SAMN31445146	SRR22042376	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR220/076/SRR22042376/SRR22042376_subreads.fastq.gz	2402	2000	@SRR22042376.1 1/1	passes_read_count_and_length	
+canonical	gut	PRJNA754443	SAMN20775164	SRR15489014	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR154/014/SRR15489014/SRR15489014_subreads.fastq.gz	2436	2000	@SRR15489014.1 1/1	passes_read_count_and_length	
+canonical	marine	PRJDB11069	SAMD00271745	DRR267109	https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR267/DRR267109/DRR267109_subreads.fastq.gz	2298	2000	@DRR267109.1 1/1	passes_read_count_and_length	
+canonical	marine	PRJEB107967	SAMEA5996790	ERR16662437	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR166/037/ERR16662437/ERR16662437.fastq.gz	2090	2000	@ERR16662437.1 m84158_250618_133708_s2/253892397	passes_read_count_and_length	
+canonical	marine	PRJEB107967	SAMEA6000744	ERR16662438	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR166/038/ERR16662438/ERR16662438.fastq.gz	2609	2000	@ERR16662438.1 m84158_250429_092757_s1/255004366	passes_read_count_and_length	
+canonical	marine	PRJEB107967	SAMEA6000787	ERR16662439	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR166/039/ERR16662439/ERR16662439.fastq.gz	2593	2000	@ERR16662439.1 m84158_241119_163056_s2/184487433	passes_read_count_and_length	
+canonical	marine	PRJEB107967	SAMEA6002362	ERR16662440	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR166/040/ERR16662440/ERR16662440.fastq.gz	2185	2000	@ERR16662440.1 m84184_250403_184635_s2/250483358	passes_read_count_and_length	
+canonical	marine	PRJEB52999	SAMEA14431082	ERR9769277	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR976/007/ERR9769277/ERR9769277.fastq.gz	2099	2000	@ERR9769277.1 m64078_201021_200620/75235391	passes_read_count_and_length	
+canonical	marine	PRJEB52999	SAMEA14431080	ERR9769275	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR976/005/ERR9769275/ERR9769275.fastq.gz	2017	2000	@ERR9769275.1 m64078_201011_034657/51	passes_read_count_and_length	
+canonical	marine	PRJEB52999	SAMEA14431081	ERR9769276	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR976/006/ERR9769276/ERR9769276.fastq.gz	2059	2000	@ERR9769276.1 m64078_201009_211857/11	passes_read_count_and_length	
+canonical	marine	PRJEB52999	SAMEA14431083	ERR9769278	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR976/008/ERR9769278/ERR9769278.fastq.gz	3088	2000	@ERR9769278.1 m64078_200717_081029/1249	passes_read_count_and_length	
+canonical	marine	PRJEB52999	SAMEA14431085	ERR9769280	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR976/000/ERR9769280/ERR9769280.fastq.gz	2495	2000	@ERR9769280.1 m64078_200722_192103/3408986	passes_read_count_and_length	
+canonical	marine	PRJEB52999	SAMEA14431086	ERR9769281	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR976/001/ERR9769281/ERR9769281.fastq.gz	2142	2000	@ERR9769281.1 m64078_200823_015526/120456888	passes_read_count_and_length	
+canonical	marine	PRJEB52999	SAMEA14431084	ERR9769279	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR976/009/ERR9769279/ERR9769279.fastq.gz	2086	2000	@ERR9769279.1 m64078_200815_103618/67502363	passes_read_count_and_length	
+canonical	marine	PRJEB52999	SAMEA14431087	ERR9769282	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR976/002/ERR9769282/ERR9769282.fastq.gz	2122	2000	@ERR9769282.1 m64078_200824_082326/81660665	passes_read_count_and_length	
+canonical	gut	PRJNA798244	SAMN25050908	SRR17687125	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR176/025/SRR17687125/SRR17687125_subreads.fastq.gz	2013	2000	@SRR17687125.1 1/1	passes_read_count_and_length	
+canonical	marine	PRJEB52999	SAMEA14431088	ERR9769283	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR976/003/ERR9769283/ERR9769283.fastq.gz	3020	2000	@ERR9769283.1 m64078_200721_130741/1068	passes_read_count_and_length	
+canonical	marine	PRJEB52999	SAMEA14431089	ERR9769284	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR976/004/ERR9769284/ERR9769284.fastq.gz	2178	2000	@ERR9769284.1 m64078_200826_095420/68485721	passes_read_count_and_length	
+canonical	marine	PRJEB52999	SAMEA14431092	ERR9769287	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR976/007/ERR9769287/ERR9769287.fastq.gz	2184	2000	@ERR9769287.1 m64078_200827_160901/157747102	passes_read_count_and_length	
+canonical	marine	PRJEB52999	SAMEA14431091	ERR9769286	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR976/006/ERR9769286/ERR9769286.fastq.gz	2545	2000	@ERR9769286.1 m64078_201008_150431/3081785	passes_read_count_and_length	
+canonical	marine	PRJEB52999	SAMEA14431093	ERR9769288	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR976/008/ERR9769288/ERR9769288.fastq.gz	3363	2000	@ERR9769288.1 m64078_200828_223655/53281198	passes_read_count_and_length	
+canonical	marine	PRJEB52999	SAMEA14431090	ERR9769285	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR976/005/ERR9769285/ERR9769285.fastq.gz	2375	2000	@ERR9769285.1 m64078_201012_155934/165741733	passes_read_count_and_length	
+canonical	marine	PRJEB52999	SAMEA14431094	ERR9769289	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR976/009/ERR9769289/ERR9769289.fastq.gz	3563	2000	@ERR9769289.1 m64078_200903_204146/142148470	passes_read_count_and_length	
+canonical	marine	PRJEB52999	SAMEA14431097	ERR9769292	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR976/002/ERR9769292/ERR9769292.fastq.gz	4422	2000	@ERR9769292.1 m64078_200905_031021/172427720	passes_read_count_and_length	
+canonical	marine	PRJEB52999	SAMEA14431100	ERR9769295	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR976/005/ERR9769295/ERR9769295.fastq.gz	3042	2000	@ERR9769295.1 m64078_201013_224325/107217402	passes_read_count_and_length	
+canonical	marine	PRJEB52999	SAMEA14431099	ERR9769294	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR976/004/ERR9769294/ERR9769294.fastq.gz	3202	2000	@ERR9769294.1 m64078_200917_141349/19857728	passes_read_count_and_length	
+canonical	marine	PRJEB52999	SAMEA14431101	ERR9769296	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR976/006/ERR9769296/ERR9769296.fastq.gz	2270	2000	@ERR9769296.1 m64078_201015_044105/47	passes_read_count_and_length	
+canonical	marine	PRJEB52999	SAMEA14431098	ERR9769293	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR976/003/ERR9769293/ERR9769293.fastq.gz	7594	2000	@ERR9769293.1 m64078_201005_115706/12	passes_read_count_and_length	
+canonical	marine	PRJEB52999	SAMEA14431102	ERR9769297	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR976/007/ERR9769297/ERR9769297.fastq.gz	3327	2000	@ERR9769297.1 m64078_200921_092333/85132011	passes_read_count_and_length	
+canonical	marine	PRJEB52999	SAMEA14431105	ERR9769300	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR976/000/ERR9769300/ERR9769300.fastq.gz	2567	2000	@ERR9769300.1 m64078_200929_144357/3	passes_read_count_and_length	
+canonical	marine	PRJEB52999	SAMEA14431095	ERR9769290	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR976/000/ERR9769290/ERR9769290.fastq.gz	30627	2000	@ERR9769290.1 m64078_201006_181134/124651294	passes_read_count_and_length	
+canonical	marine	PRJEB52999	SAMEA14431106	ERR9769301	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR976/001/ERR9769301/ERR9769301.fastq.gz	2142	2000	@ERR9769301.1 m64078_200805_140007/29	passes_read_count_and_length	
+canonical	marine	PRJEB52999	SAMEA14431107	ERR9769302	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR976/002/ERR9769302/ERR9769302.fastq.gz	2137	2000	@ERR9769302.1 m64078_200804_074529/10	passes_read_count_and_length	
+canonical	marine	PRJEB52999	SAMEA14431108	ERR9769303	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR976/003/ERR9769303/ERR9769303.fastq.gz	2105	2000	@ERR9769303.1 m64078_200814_040824/129043072	passes_read_count_and_length	
+canonical	marine	PRJEB52999	SAMEA14431109	ERR9769304	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR976/004/ERR9769304/ERR9769304.fastq.gz	2815	2000	@ERR9769304.1 m64078_200830_050505/3	passes_read_count_and_length	
+canonical	marine	PRJEB66156	SAMEA114493751	ERR12120029	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/029/ERR12120029/ERR12120029.fastq.gz	3498	2000	@ERR12120029.1 m64253e_230306_213720/0	passes_read_count_and_length	
+canonical	marine	PRJEB52999	SAMEA14431104	ERR9769299	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR976/009/ERR9769299/ERR9769299.fastq.gz	2786	2000	@ERR9769299.1 m64078_201003_095456/8325392	passes_read_count_and_length	
+canonical	marine	PRJEB71397	SAMEA115359318	ERR12716959	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR127/059/ERR12716959/ERR12716959.fastq.gz	2281	2000	@ERR12716959.1 m64078_200703_144121/5	passes_read_count_and_length	
+canonical	marine	PRJNA1088973	SAMN40517305	SRR28395891	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR283/091/SRR28395891/SRR28395891_subreads.fastq.gz	4188	2000	@SRR28395891.1 MedOCT21-UP-CCS15-R1/1	passes_read_count_and_length	
+canonical	marine	PRJNA1088973	SAMN40517306	SRR28395889	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR283/089/SRR28395889/SRR28395889_subreads.fastq.gz	4654	2000	@SRR28395889.1 MedOCT21-LP-CCS15-R1/1	passes_read_count_and_length	
+canonical	marine	PRJNA1088973	SAMN40517307	SRR28395890	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR283/090/SRR28395890/SRR28395890_subreads.fastq.gz	3906	2000	@SRR28395890.1 MedDCM-SEP22-CCS15-R1/1	passes_read_count_and_length	
+canonical	marine	PRJNA1088973	SAMN40517308	SRR28395892	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR283/092/SRR28395892/SRR28395892_subreads.fastq.gz	4830	2000	@SRR28395892.1 MedFEB22-W-CCS15-R1/1	passes_read_count_and_length	
+canonical	marine	PRJEB52999	SAMEA14431103	ERR9769298	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR976/008/ERR9769298/ERR9769298.fastq.gz	3898	2000	@ERR9769298.1 m64078_201002_042642/1	passes_read_count_and_length	
+canonical	marine	PRJNA1201851	SAMN45945052	SRR31805822	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR318/022/SRR31805822/SRR31805822_subreads.fastq.gz	3259	2000	@SRR31805822.1 m64253e_230913_101017/19/ccs/1	passes_read_count_and_length	
+canonical	marine	PRJNA1201851	SAMN45945053	SRR31805821	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR318/021/SRR31805821/SRR31805821_subreads.fastq.gz	3832	2000	@SRR31805821.1 m64253e_230913_101017/33/ccs/1	passes_read_count_and_length	
+canonical	marine	PRJNA1201851	SAMN45945054	SRR31805820	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR318/020/SRR31805820/SRR31805820_subreads.fastq.gz	3697	2000	@SRR31805820.1 m64253e_230913_101017/4/ccs/1	passes_read_count_and_length	
+canonical	marine	PRJNA1201851	SAMN45945055	SRR31805819	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR318/019/SRR31805819/SRR31805819_subreads.fastq.gz	2997	2000	@SRR31805819.1 m64253e_230913_101017/0/ccs/1	passes_read_count_and_length	
+canonical	marine	PRJNA1201851	SAMN45945056	SRR31805818	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR318/018/SRR31805818/SRR31805818_subreads.fastq.gz	2620	2000	@SRR31805818.1 m64253e_230913_101017/2/ccs/1	passes_read_count_and_length	
+canonical	marine	PRJNA1201851	SAMN45945057	SRR31805817	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR318/017/SRR31805817/SRR31805817_subreads.fastq.gz	3461	2000	@SRR31805817.1 m64253e_230913_101017/17/ccs/1	passes_read_count_and_length	
+canonical	marine	PRJEB71397	SAMEA115359321	ERR12716960	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR127/060/ERR12716960/ERR12716960.fastq.gz	2230	2000	@ERR12716960.1 m64078_200704_205435/4	passes_read_count_and_length	
+canonical	marine	PRJNA1201851	SAMN45945058	SRR31805816	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR318/016/SRR31805816/SRR31805816_subreads.fastq.gz	3031	2000	@SRR31805816.1 m64253e_230913_101017/41/ccs/1	passes_read_count_and_length	
+canonical	marine	PRJNA1220797	SAMN46724772	SRR32280803	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR322/003/SRR32280803/SRR32280803_subreads.fastq.gz	2009	2000	@SRR32280803.1 m64021_210507_203416/7/ccs/1	passes_read_count_and_length	
+canonical	marine	PRJNA1220803	SAMN46724779	SRR32280806	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR322/006/SRR32280806/SRR32280806_subreads.fastq.gz	2007	2000	@SRR32280806.1 m54283U_210518_203035/8/ccs/1	passes_read_count_and_length	
+canonical	marine	PRJNA1220791	SAMN46724802	SRR32280804	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR322/004/SRR32280804/SRR32280804_subreads.fastq.gz	2001	2000	@SRR32280804.1 m54283U_210521_090947/7/ccs/1	passes_read_count_and_length	
+canonical	marine	PRJNA1220805	SAMN46724738	SRR32280801	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR322/001/SRR32280801/SRR32280801_subreads.fastq.gz	2006	2000	@SRR32280801.1 m54283U_210520_024350/2/ccs/1	passes_read_count_and_length	
+canonical	marine	PRJNA1220921	SAMN46724638	SRR32280797	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR322/097/SRR32280797/SRR32280797_subreads.fastq.gz	2003	2000	@SRR32280797.1 m64021_210514_194250/1/ccs/1	passes_read_count_and_length	
+canonical	marine	PRJNA1220941	SAMN46725100	SRR32280805	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR322/005/SRR32280805/SRR32280805_subreads.fastq.gz	2000	2000	@SRR32280805.1 m64021_210510_091352/8/ccs/1	passes_read_count_and_length	
+canonical	marine	PRJNA1263017	SAMN48507310	SRR33572886	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR335/086/SRR33572886/SRR33572886_subreads.fastq.gz	4023	2000	@SRR33572886.1 m64190e_240222_212510/311/ccs/1	passes_read_count_and_length	
+canonical	marine	PRJNA1275043	SAMN49011031	SRR34002084	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR340/084/SRR34002084/SRR34002084_subreads.fastq.gz	2004	2000	@SRR34002084.1 m54283Ue_230610_035701/2/ccs/1	passes_read_count_and_length	
+canonical	marine	PRJNA853328	SAMN29384512	SRR19888833	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR198/033/SRR19888833/SRR19888833_subreads.fastq.gz	2540	2000	@SRR19888833.1 1/1	passes_read_count_and_length	
+canonical	marine	PRJNA1220977	SAMN46724652	SRR32280800	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR322/000/SRR32280800/SRR32280800_subreads.fastq.gz	2000	2000	@SRR32280800.1 m64021_210511_154038/15/ccs/1	passes_read_count_and_length	
+canonical	marine	PRJNA853328	SAMN29384517	SRR19888800	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR198/000/SRR19888800/SRR19888800_subreads.fastq.gz	2852	2000	@SRR19888800.1 1/1	passes_read_count_and_length	
+canonical	marine	PRJNA853328	SAMN29384518	SRR19888799	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR198/099/SRR19888799/SRR19888799_subreads.fastq.gz	3322	2000	@SRR19888799.1 1/1	passes_read_count_and_length	
+canonical	marine	PRJNA853328	SAMN29384519	SRR19888798	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR198/098/SRR19888798/SRR19888798_subreads.fastq.gz	2227	2000	@SRR19888798.1 1/1	passes_read_count_and_length	
+canonical	marine	PRJNA853328	SAMN29384522	SRR19888831	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR198/031/SRR19888831/SRR19888831_subreads.fastq.gz	2978	2000	@SRR19888831.1 1/1	passes_read_count_and_length	
+canonical	marine	PRJNA853328	SAMN29384524	SRR19888829	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR198/029/SRR19888829/SRR19888829_subreads.fastq.gz	2325	2000	@SRR19888829.1 1/1	passes_read_count_and_length	
+canonical	marine	PRJNA853328	SAMN29384525	SRR19888828	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR198/028/SRR19888828/SRR19888828_subreads.fastq.gz	2373	2000	@SRR19888828.1 1/1	passes_read_count_and_length	
+canonical	marine	PRJNA1220790	SAMN46724718	SRR32280818	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR322/018/SRR32280818/SRR32280818_subreads.fastq.gz	2000	2000	@SRR32280818.1 m54283U_210522_153554/7/ccs/1	passes_read_count_and_length	
+canonical	marine	PRJNA853328	SAMN29384516	SRR19888801	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR198/001/SRR19888801/SRR19888801_subreads.fastq.gz	3982	2000	@SRR19888801.1 1/1	passes_read_count_and_length	
+canonical	soil	PRJEB108436	SAMEA122182859	ERR17228980	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR172/080/ERR17228980/ERR17228980.fastq.gz	2068	2000	@ERR17228980.1 m64204e_240229_144655/87	passes_read_count_and_length	
+canonical	soil	PRJEB108436	SAMEA122182860	ERR17228981	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR172/081/ERR17228981/ERR17228981.fastq.gz	2130	2000	@ERR17228981.1 m64204e_240229_144655/9	passes_read_count_and_length	
+canonical	soil	PRJEB97182	SAMEA120139550	ERR15660930	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR156/030/ERR15660930/ERR15660930.fastq.gz	2056	2000	@ERR15660930.1 m84087_241018_144102_s4/231806860	passes_read_count_and_length	
+canonical	soil	PRJEB88618	SAMEA118770165	ERR15289804	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR152/004/ERR15289804/ERR15289804.fastq.gz	2095	2000	@ERR15289804.1 m84049_240717_163102_s3/244520452	passes_read_count_and_length	
+canonical	soil	PRJNA1404836	SAMN54725527	SRR36881984	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR368/084/SRR36881984/SRR36881984_subreads.fastq.gz	2191	2000	@SRR36881984.1 m84050_240520_163102_s1/193332072/ccs/1	passes_read_count_and_length	
+canonical	soil	PRJEB50284	SAMEA120817894	ERR16025330	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR160/030/ERR16025330/ERR16025330.fastq.gz	2476	2000	@ERR16025330.1 m64068_220206_092828/6/ccs	passes_read_count_and_length	
+canonical	soil	PRJNA1315483	SAMN51145965	SRR35645277	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR356/077/SRR35645277/SRR35645277_subreads.fastq.gz	2034	2000	@SRR35645277.1 m64021e_221019_085233/3/ccs/1	passes_read_count_and_length	
+canonical	soil	PRJNA651859	SAMN15721495	SRR12918224	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR129/024/SRR12918224/SRR12918224_subreads.fastq.gz	2375	2000	@SRR12918224.1 1/1	passes_read_count_and_length	
+canonical	wastewater	PRJDB10427	SAMD00786916	DRR569829	https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR569/DRR569829/DRR569829_subreads.fastq.gz	2000	2000	@DRR569829.1 m64088_210902_183923/1/ccs/1	passes_read_count_and_length	
+canonical	wastewater	PRJDB10427	SAMD00786917	DRR569830	https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR569/DRR569830/DRR569830_subreads.fastq.gz	2000	2000	@DRR569830.1 m64088_210901_074502/2/ccs/1	passes_read_count_and_length	
+canonical	wastewater	PRJDB10427	SAMD00786918	DRR569831	https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR569/DRR569831/DRR569831_subreads.fastq.gz	2002	2000	@DRR569831.1 m64088_210904_040847/3/ccs/1	passes_read_count_and_length	
+canonical	wastewater	PRJDB13037	SAMD00442901	DRR350543	https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR350/DRR350543/DRR350543_subreads.fastq.gz	2519	2000	@DRR350543.1 1/1	passes_read_count_and_length	
+canonical	wastewater	PRJDB13037	SAMD00442903	DRR350545	https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR350/DRR350545/DRR350545_subreads.fastq.gz	3786	2000	@DRR350545.1 1/1	passes_read_count_and_length	
+canonical	soil	PRJNA364550	SAMN06265749	SRR10520897	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR105/097/SRR10520897/SRR10520897_subreads.fastq.gz	4698	2000	@SRR10520897.1 1/1	passes_read_count_and_length	
+canonical	wastewater	PRJEB111923	SAMEA122215015	ERR17057745	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR170/045/ERR17057745/ERR17057745.fastq.gz	2028	2000	@ERR17057745.1 m64241e_230705_130128/28	passes_read_count_and_length	
+canonical	wastewater	PRJEB111923	SAMEA122215016	ERR17057746	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR170/046/ERR17057746/ERR17057746.fastq.gz	2020	2000	@ERR17057746.1 m64241e_230705_130128/15	passes_read_count_and_length	
+canonical	wastewater	PRJEB111923	SAMEA122215017	ERR17057747	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR170/047/ERR17057747/ERR17057747.fastq.gz	2015	2000	@ERR17057747.1 m64241e_230705_130128/21	passes_read_count_and_length	
+canonical	wastewater	PRJDB13037	SAMD00442902	DRR350544	https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR350/DRR350544/DRR350544_subreads.fastq.gz	2058	2000	@DRR350544.1 1/1	passes_read_count_and_length	
+canonical	wastewater	PRJEB85938	SAMEA117748705	ERR14653889	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR146/089/ERR14653889/ERR14653889.fastq.gz	2087	2000	@ERR14653889.1 m64241e_240619_201834/13	passes_read_count_and_length	
+canonical	wastewater	PRJEB111923	SAMEA122215018	ERR17057748	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR170/048/ERR17057748/ERR17057748.fastq.gz	2010	2000	@ERR17057748.1 m64241e_230705_130128/10	passes_read_count_and_length	
+canonical	wastewater	PRJEB85938	SAMEA117748708	ERR14653892	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR146/092/ERR14653892/ERR14653892.fastq.gz	2159	2000	@ERR14653892.1 m64241e_240620_161733/0	passes_read_count_and_length	
+canonical	wastewater	PRJEB85938	SAMEA117748706	ERR14653890	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR146/090/ERR14653890/ERR14653890.fastq.gz	2074	2000	@ERR14653890.1 m64241e_240619_002045/157	passes_read_count_and_length	
+canonical	wastewater	PRJEB85938	SAMEA117748707	ERR14653891	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR146/091/ERR14653891/ERR14653891.fastq.gz	2055	2000	@ERR14653891.1 m64241e_240619_002045/3	passes_read_count_and_length	
+canonical	wastewater	PRJEB85938	SAMEA117748709	ERR14653893	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR146/093/ERR14653893/ERR14653893.fastq.gz	2100	2000	@ERR14653893.1 m64241e_240620_161733/39	passes_read_count_and_length	
+canonical	wastewater	PRJEB85938	SAMEA117748710	ERR14653894	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR146/094/ERR14653894/ERR14653894.fastq.gz	2119	2000	@ERR14653894.1 m64241e_240619_201834/0	passes_read_count_and_length	
+canonical	wastewater	PRJNA1029199	SAMN37864924	SRR26424858	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR264/058/SRR26424858/SRR26424858_subreads.fastq.gz	2001	2000	@SRR26424858.1 m54283Ue_220527_062539/1/ccs/1	passes_read_count_and_length	
+canonical	wastewater	PRJNA1029205	SAMN37864935	SRR26425191	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR264/091/SRR26425191/SRR26425191_subreads.fastq.gz	2000	2000	@SRR26425191.1 m54283Ue_220528_153949/3/ccs/1	passes_read_count_and_length	
+canonical	wastewater	PRJNA1029200	SAMN37864931	SRR26424707	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR264/007/SRR26424707/SRR26424707_subreads.fastq.gz	3663	2000	@SRR26424707.1 m54283Ue_220515_052730/34/ccs/1	passes_read_count_and_length	
+canonical	wastewater	PRJNA1029208	SAMN37864937	SRR26425193	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR264/093/SRR26425193/SRR26425193_subreads.fastq.gz	2007	2000	@SRR26425193.1 m54283Ue_220530_005047/0/ccs/1	passes_read_count_and_length	
+canonical	wastewater	PRJNA1029209	SAMN37864951	SRR26425195	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR264/095/SRR26425195/SRR26425195_subreads.fastq.gz	2000	2000	@SRR26425195.1 m64149e_220525_213041/4/ccs/1	passes_read_count_and_length	
+canonical	wastewater	PRJNA1029211	SAMN37864946	SRR26425194	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR264/094/SRR26425194/SRR26425194_subreads.fastq.gz	2000	2000	@SRR26425194.1 m64149e_220527_062953/0/ccs/1	passes_read_count_and_length	
+canonical	wastewater	PRJNA1029214	SAMN37864934	SRR26425197	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR264/097/SRR26425197/SRR26425197_subreads.fastq.gz	2002	2000	@SRR26425197.1 m64021e_220710_173359/10/ccs/1	passes_read_count_and_length	
+canonical	wastewater	PRJNA1029216	SAMN37864939	SRR26424693	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR264/093/SRR26424693/SRR26424693_subreads.fastq.gz	2003	2000	@SRR26424693.1 m64149e_220707_211851/0/ccs/1	passes_read_count_and_length	
+canonical	wastewater	PRJNA1029217	SAMN37864954	SRR26424692	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR264/092/SRR26424692/SRR26424692_subreads.fastq.gz	2000	2000	@SRR26424692.1 m64149e_220709_064226/12/ccs/1	passes_read_count_and_length	
+canonical	wastewater	PRJNA1029215	SAMN37864947	SRR26425196	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR264/096/SRR26425196/SRR26425196_subreads.fastq.gz	2000	2000	@SRR26425196.1 m64021e_220712_033540/0/ccs/1	passes_read_count_and_length	
+canonical	wastewater	PRJNA1029219	SAMN37864945	SRR26424591	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR264/091/SRR26424591/SRR26424591_subreads.fastq.gz	2001	2000	@SRR26424591.1 m64149e_220712_012534/0/ccs/1	passes_read_count_and_length	
+canonical	wastewater	PRJNA1029218	SAMN37864923	SRR26424593	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR264/093/SRR26424593/SRR26424593_subreads.fastq.gz	2003	2000	@SRR26424593.1 m64149e_220710_160214/0/ccs/1	passes_read_count_and_length	
+canonical	wastewater	PRJNA1029220	SAMN37864928	SRR26424561	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR264/061/SRR26424561/SRR26424561_subreads.fastq.gz	4129	2000	@SRR26424561.1 m54283Ue_220828_182352/5/ccs/1	passes_read_count_and_length	
+canonical	wastewater	PRJNA1029222	SAMN37864927	SRR26424592	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR264/092/SRR26424592/SRR26424592_subreads.fastq.gz	2002	2000	@SRR26424592.1 m64149e_220718_065750/0/ccs/1	passes_read_count_and_length	
+canonical	wastewater	PRJNA1122930	SAMN50550310	SRR34940144	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR349/044/SRR34940144/SRR34940144_subreads.fastq.gz	4032	2000	@SRR34940144.1 m64140_221217_173351/10/ccs/1	passes_read_count_and_length	
+canonical	wastewater	PRJNA1156690	SAMN43497299	SRR30545109	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR305/009/SRR30545109/SRR30545109_subreads.fastq.gz	2326	2000	@SRR30545109.1 m64120_230731_010928/2/ccs/1	passes_read_count_and_length	
+canonical	wastewater	PRJNA1029224	SAMN37864949	SRR26424594	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR264/094/SRR26424594/SRR26424594_subreads.fastq.gz	2002	2000	@SRR26424594.1 m64021e_220709_063741/0/ccs/1	passes_read_count_and_length	
+canonical	wastewater	PRJNA1122930	SAMN50550311	SRR34940143	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR349/043/SRR34940143/SRR34940143_subreads.fastq.gz	3025	2000	@SRR34940143.1 m64140_221219_043050/8/ccs/1	passes_read_count_and_length	
+canonical	wastewater	PRJNA1156690	SAMN43497300	SRR30545108	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR305/008/SRR30545108/SRR30545108_subreads.fastq.gz	2415	2000	@SRR30545108.1 m64120_230731_010928/34/ccs/1	passes_read_count_and_length	
+canonical	wastewater	PRJNA1156690	SAMN43497301	SRR30545107	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR305/007/SRR30545107/SRR30545107_subreads.fastq.gz	2366	2000	@SRR30545107.1 m64120_240504_020654/13/ccs/1	passes_read_count_and_length	
+canonical	wastewater	PRJNA1333415	SAMN51796249	SRR35571891	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR355/091/SRR35571891/SRR35571891_subreads.fastq.gz	2235	2000	@SRR35571891.1 m84081_241017_235400_s3/193270105/ccs/1	passes_read_count_and_length	
+canonical	wastewater	PRJNA1508251	SAMN62225098	SRR40028263		0	0		no_fastq_url	
+canonical	wastewater	PRJNA1508251	SAMN62225099	SRR40028261		0	0		no_fastq_url	
+canonical	wastewater	PRJNA1508251	SAMN62225100	SRR40028255		0	0		no_fastq_url	
+canonical	wastewater	PRJNA1508251	SAMN62225101	SRR40028253		0	0		no_fastq_url	
+canonical	wastewater	PRJNA1508251	SAMN62225102	SRR40028251		0	0		no_fastq_url	
+canonical	wastewater	PRJNA1508251	SAMN62225103	SRR40028249		0	0		no_fastq_url	
+canonical	wastewater	PRJNA1333415	SAMN51796246	SRR35571894	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR355/094/SRR35571894/SRR35571894_subreads.fastq.gz	2801	2000	@SRR35571894.1 m64120_230731_010928/3/ccs/1	passes_read_count_and_length	
+canonical	wastewater	PRJNA1333415	SAMN51796247	SRR35571893	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR355/093/SRR35571893/SRR35571893_subreads.fastq.gz	2606	2000	@SRR35571893.1 m64120_230731_010928/8/ccs/1	passes_read_count_and_length	
+canonical	wastewater	PRJNA1156690	SAMN43497302	SRR30545106	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR305/006/SRR30545106/SRR30545106_subreads.fastq.gz	2148	2000	@SRR30545106.1 m64120_240502_170331/1/ccs/1	passes_read_count_and_length	
+canonical	wastewater	PRJNA1333415	SAMN51796248	SRR35571892	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR355/092/SRR35571892/SRR35571892_subreads.fastq.gz	2551	2000	@SRR35571892.1 m64120_230731_010928/0/ccs/1	passes_read_count_and_length	
+canonical	wastewater	PRJNA1333415	SAMN51796250	SRR35571890	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR355/090/SRR35571890/SRR35571890_subreads.fastq.gz	2076	2000	@SRR35571890.1 m84081_241018_015319_s4/61280115/ccs/1	passes_read_count_and_length	
+challenging	freshwater	PRJNA1425911	SAMN55638432	SRR37290268	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR372/068/SRR37290268/SRR37290268_subreads.fastq.gz	2177	2000	@SRR37290268.1 m84194_250618_130030_s2/264245095/ccs/1	passes_read_count_and_length	
+challenging	freshwater	PRJNA1425911	SAMN55638433	SRR37290267	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR372/067/SRR37290267/SRR37290267_subreads.fastq.gz	2248	2000	@SRR37290267.1 m84194_250618_130030_s2/216271932/ccs/1	passes_read_count_and_length	
+challenging	freshwater	PRJNA1425911	SAMN55638435	SRR37290265	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR372/065/SRR37290265/SRR37290265_subreads.fastq.gz	2229	2000	@SRR37290265.1 m84194_250618_130030_s2/262606291/ccs/1	passes_read_count_and_length	
+challenging	freshwater	PRJNA1425911	SAMN55638434	SRR37290266	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR372/066/SRR37290266/SRR37290266_subreads.fastq.gz	2198	2000	@SRR37290266.1 m84194_250618_130030_s2/239080793/ccs/1	passes_read_count_and_length	
+challenging	freshwater	PRJNA1425911	SAMN55638436	SRR37290264	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR372/064/SRR37290264/SRR37290264_subreads.fastq.gz	2164	2000	@SRR37290264.1 m84194_250618_130030_s2/217256620/ccs/1	passes_read_count_and_length	
+challenging	gut	PRJDB39835	SAMD01783039	DRR844390	https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR844/DRR844390/DRR844390_subreads.fastq.gz	2822	2000	@DRR844390.1 m64075_250327_133531/324/ccs/1	passes_read_count_and_length	
+challenging	gut	PRJDB39835	SAMD01783040	DRR844391	https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR844/DRR844391/DRR844391_subreads.fastq.gz	2415	2000	@DRR844391.1 m64075_250330_081625/0/ccs/1	passes_read_count_and_length	
+challenging	gut	PRJDB39835	SAMD01783044	DRR844395	https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR844/DRR844395/DRR844395_subreads.fastq.gz	2072	2000	@DRR844395.1 m84142_250708_051358_s1/265948590/ccs/1	passes_read_count_and_length	
+challenging	gut	PRJDB39835	SAMD01783041	DRR844392	https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR844/DRR844392/DRR844392_subreads.fastq.gz	2026	2000	@DRR844392.1 m84142_250708_031106_s4/239474373/ccs/1	passes_read_count_and_length	
+challenging	gut	PRJDB39835	SAMD01783043	DRR844394	https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR844/DRR844394/DRR844394_subreads.fastq.gz	2057	2000	@DRR844394.1 m84142_250708_051358_s1/211292814/ccs/1	passes_read_count_and_length	
+challenging	gut	PRJDB39835	SAMD01783042	DRR844393	https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR844/DRR844393/DRR844393_subreads.fastq.gz	2042	2000	@DRR844393.1 m84142_250708_031106_s4/213585586/ccs/1	passes_read_count_and_length	
+challenging	gut	PRJDB39835	SAMD01783045	DRR844396	https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR844/DRR844396/DRR844396_subreads.fastq.gz	2191	2000	@DRR844396.1 m84142_250708_071651_s2/254808519/ccs/1	passes_read_count_and_length	
+challenging	gut	PRJDB39835	SAMD01783046	DRR844397	https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR844/DRR844397/DRR844397_subreads.fastq.gz	2166	2000	@DRR844397.1 m84142_250708_071651_s2/217714600/ccs/1	passes_read_count_and_length	
+challenging	gut	PRJEB60080	SAMEA113935626	ERR12087271	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR120/071/ERR12087271/ERR12087271.fastq.gz	4029	2000	@ERR12087271.1 m64122_220209_162048/0	passes_read_count_and_length	
+challenging	gut	PRJDB39835	SAMD01783048	DRR844399	https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR844/DRR844399/DRR844399_subreads.fastq.gz	2127	2000	@DRR844399.1 m84142_250708_091946_s3/253498336/ccs/1	passes_read_count_and_length	
+challenging	gut	PRJDB39835	SAMD01783047	DRR844398	https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR844/DRR844398/DRR844398_subreads.fastq.gz	2119	2000	@DRR844398.1 m84142_250708_091946_s3/243144129/ccs/1	passes_read_count_and_length	
+challenging	gut	PRJEB65885	SAMEA114332041	ERR12034916	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR120/016/ERR12034916/ERR12034916.fastq.gz	2247	2000	@ERR12034916.1 m64241e_211217_170900/0	passes_read_count_and_length	
+challenging	gut	PRJEB60080	SAMEA113935630	ERR12087274	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR120/074/ERR12087274/ERR12087274.fastq.gz	4649	2000	@ERR12087274.1 m64122_220225_200301/1	passes_read_count_and_length	
+challenging	gut	PRJEB60080	SAMEA113935634	ERR12087276	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR120/076/ERR12087276/ERR12087276.fastq.gz	4722	2000	@ERR12087276.1 m64244_220308_032843/1	passes_read_count_and_length	
+challenging	gut	PRJEB73981	SAMEA115428377	ERR12772334	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR127/034/ERR12772334/ERR12772334.fastq.gz	2496	2000	@ERR12772334.1 m190625_174250_42255_c101483892550000001823320709121930_s1_X0/9	passes_read_count_and_length	
+challenging	gut	PRJEB73981	SAMEA115428381	ERR12772215	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR127/015/ERR12772215/ERR12772215.fastq.gz	2512	2000	@ERR12772215.1 m190627_074112_42255_c101483892550000001823320709121936_s1_X0/9	passes_read_count_and_length	
+challenging	gut	PRJEB73981	SAMEA115428378	ERR12772242	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR127/042/ERR12772242/ERR12772242.fastq.gz	2349	2000	@ERR12772242.1 m190627_011855_42255_c101483892550000001823320709121935_s1_X0/10	passes_read_count_and_length	
+challenging	gut	PRJEB73981	SAMEA115428380	ERR12772232	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR127/032/ERR12772232/ERR12772232.fastq.gz	2426	2000	@ERR12772232.1 m190626_185942_42255_c101483892550000001823320709121934_s1_X0/8	passes_read_count_and_length	
+challenging	gut	PRJEB73981	SAMEA115428379	ERR12772237	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR127/037/ERR12772237/ERR12772237.fastq.gz	2393	2000	@ERR12772237.1 m190626_062116_42255_c101483892550000001823320709121932_s1_X0/8	passes_read_count_and_length	
+challenging	gut	PRJEB73981	SAMEA115428382	ERR12772208	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR127/008/ERR12772208/ERR12772208.fastq.gz	2467	2000	@ERR12772208.1 m190626_124029_42255_c101483892550000001823320709121933_s1_X0/8	passes_read_count_and_length	
+challenging	gut	PRJNA1314805	SAMN51168101	SRR35275447	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR352/047/SRR35275447/SRR35275447_subreads.fastq.gz	2416	2000	@SRR35275447.1 m84221_250618_205338_s3/251598764/ccs/1	passes_read_count_and_length	
+challenging	gut	PRJNA1314805	SAMN51168102	SRR35275446	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR352/046/SRR35275446/SRR35275446_subreads.fastq.gz	2350	2000	@SRR35275446.1 m84221_250618_205338_s3/262474836/ccs/1	passes_read_count_and_length	
+challenging	gut	PRJNA1073587	SAMN39834443	SRR27902277	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR279/077/SRR27902277/SRR27902277_subreads.fastq.gz	2020	2000	@SRR27902277.1 m84126_230804_114615_s1/251662774/ccs/1	passes_read_count_and_length	
+challenging	gut	PRJNA1073587	SAMN39834442	SRR27902278	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR279/078/SRR27902278/SRR27902278_subreads.fastq.gz	2007	2000	@SRR27902278.1 m84126_230804_114615_s1/251661469/ccs/1	passes_read_count_and_length	
+challenging	gut	PRJEB73981	SAMEA115428383	ERR12772202	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR127/002/ERR12772202/ERR12772202.fastq.gz	2429	2000	@ERR12772202.1 m190627_135735_42255_c101483892550000001823320709121937_s1_X0/8	passes_read_count_and_length	
+challenging	gut	PRJNA1340093	SAMN52639898	SRR35949448	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR359/048/SRR35949448/SRR35949448_subreads.fastq.gz	2714	2000	@SRR35949448.1 m54283Ue_220428_074112/10/ccs/1	passes_read_count_and_length	
+challenging	gut	PRJNA1340468	SAMN52640521	SRR35949446	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR359/046/SRR35949446/SRR35949446_subreads.fastq.gz	2517	2000	@SRR35949446.1 m54283Ue_220326_172957/59/ccs/1	passes_read_count_and_length	
+challenging	gut	PRJNA1365164	SAMN62969832	SRR40570704		0	0		no_fastq_url	
+challenging	gut	PRJNA1365164	SAMN62969833	SRR40570715		0	0		no_fastq_url	
+challenging	gut	PRJNA1365164	SAMN62969834	SRR40570700		0	0		no_fastq_url	
+challenging	gut	PRJNA1365164	SAMN62969835	SRR40570703		0	0		no_fastq_url	
+challenging	gut	PRJNA1365164	SAMN62969836	SRR40570693		0	0		no_fastq_url	
+challenging	gut	PRJNA1365164	SAMN62969837	SRR40570696		0	0		no_fastq_url	
+challenging	gut	PRJNA1365164	SAMN62969838	SRR40570692		0	0		no_fastq_url	
+challenging	gut	PRJNA1365164	SAMN62969839	SRR40570691		0	0		no_fastq_url	
+challenging	gut	PRJNA1365164	SAMN62969840	SRR40570690		0	0		no_fastq_url	
+challenging	gut	PRJNA1365164	SAMN62969841	SRR40570689		0	0		no_fastq_url	
+challenging	gut	PRJNA1365164	SAMN62969843	SRR40570688		0	0		no_fastq_url	
+challenging	gut	PRJNA1365164	SAMN62969844	SRR40570716		0	0		no_fastq_url	
+challenging	gut	PRJNA1365164	SAMN62969847	SRR40570712		0	0		no_fastq_url	
+challenging	gut	PRJNA1365164	SAMN62969850	SRR40570706		0	0		no_fastq_url	
+challenging	gut	PRJNA1365164	SAMN62969851	SRR40570707		0	0		no_fastq_url	
+challenging	gut	PRJNA1365164	SAMN62969853	SRR40570708		0	0		no_fastq_url	
+challenging	gut	PRJNA1365164	SAMN62969856	SRR40570695		0	0		no_fastq_url	
+challenging	gut	PRJNA1365164	SAMN62969857	SRR40570713		0	0		no_fastq_url	
+challenging	gut	PRJNA1365164	SAMN62969858	SRR40570698		0	0		no_fastq_url	
+challenging	gut	PRJNA1365164	SAMN62969861	SRR40570697		0	0		no_fastq_url	
+challenging	gut	PRJNA1365164	SAMN62969863	SRR40570699		0	0		no_fastq_url	
+challenging	gut	PRJNA1365164	SAMN62969864	SRR40570702		0	0		no_fastq_url	
+challenging	gut	PRJNA1365164	SAMN62969865	SRR40570701		0	0		no_fastq_url	
+challenging	gut	PRJNA1365164	SAMN62969870	SRR40570710		0	0		no_fastq_url	
+challenging	gut	PRJNA1365164	SAMN62969871	SRR40570711		0	0		no_fastq_url	
+challenging	gut	PRJNA1365164	SAMN62969872	SRR40570694		0	0		no_fastq_url	
+challenging	gut	PRJNA1365164	SAMN62969875	SRR40570709		0	0		no_fastq_url	
+challenging	gut	PRJNA1365164	SAMN62969876	SRR40570714		0	0		no_fastq_url	
+challenging	gut	PRJNA1365164	SAMN62969878	SRR40570705		0	0		no_fastq_url	
+challenging	gut	PRJNA1405957	SAMN54759632	SRR36927609		0	0		no_fastq_url	
+challenging	gut	PRJNA1405957	SAMN54759633	SRR36927608		0	0		no_fastq_url	
+challenging	gut	PRJNA1405957	SAMN54759634	SRR36927607		0	0		no_fastq_url	
+challenging	gut	PRJNA1405957	SAMN54759635	SRR36927606		0	0		no_fastq_url	
+challenging	gut	PRJNA1405957	SAMN54759636	SRR36927605		0	0		no_fastq_url	
+challenging	gut	PRJNA1405957	SAMN54759637	SRR36927604		0	0		no_fastq_url	
+challenging	gut	PRJNA1405957	SAMN54759638	SRR36927603		0	0		no_fastq_url	
+challenging	gut	PRJNA1405957	SAMN54759639	SRR36927602		0	0		no_fastq_url	
+challenging	gut	PRJNA1405957	SAMN54759640	SRR36927601		0	0		no_fastq_url	
+challenging	gut	PRJNA1340529	SAMN52639294	SRR35949624	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR359/024/SRR35949624/SRR35949624_subreads.fastq.gz	2945	2000	@SRR35949624.1 m54283Ue_220429_184109/20/ccs/1	passes_read_count_and_length	
+challenging	gut	PRJEB73981	SAMEA115428384	ERR12772197	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR127/097/ERR12772197/ERR12772197.fastq.gz	2422	2000	@ERR12772197.1 m190626_000203_42255_c101483892550000001823320709121931_s1_X0/8	passes_read_count_and_length	
+challenging	gut	PRJNA1343562	SAMN52640355	SRR35949447	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR359/047/SRR35949447/SRR35949447_subreads.fastq.gz	3154	2000	@SRR35949447.1 m54283Ue_220328_042619/2/ccs/1	passes_read_count_and_length	
+challenging	gut	PRJNA1343929	SAMN52638350	SRR35949619	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR359/019/SRR35949619/SRR35949619_subreads.fastq.gz	2583	2000	@SRR35949619.1 m54283Ue_220325_063326/0/ccs/1	passes_read_count_and_length	
+challenging	gut	PRJNA1343987	SAMN52639453	SRR35949622	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR359/022/SRR35949622/SRR35949622_subreads.fastq.gz	2035	2000	@SRR35949622.1 m54283Ue_220501_053720/13/ccs/1	passes_read_count_and_length	
+challenging	gut	PRJNA1425444	SAMN55414491	SRR37275308	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR372/008/SRR37275308/SRR37275308_subreads.fastq.gz	2372	2000	@SRR37275308.1 m84226_240913_062250_s1/256315873/ccs/1	passes_read_count_and_length	
+challenging	gut	PRJNA1425444	SAMN55414494	SRR37275305	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR372/005/SRR37275305/SRR37275305_subreads.fastq.gz	2308	2000	@SRR37275305.1 m84226_240913_062250_s1/250811368/ccs/1	passes_read_count_and_length	
+challenging	gut	PRJNA1425444	SAMN55414492	SRR37275307	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR372/007/SRR37275307/SRR37275307_subreads.fastq.gz	2130	2000	@SRR37275307.1 m84226_240913_062250_s1/249369766/ccs/1	passes_read_count_and_length	
+challenging	gut	PRJNA1425444	SAMN55414493	SRR37275306	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR372/006/SRR37275306/SRR37275306_subreads.fastq.gz	2117	2000	@SRR37275306.1 m84226_240913_062250_s1/251597298/ccs/1	passes_read_count_and_length	
+challenging	gut	PRJNA1425444	SAMN55414490	SRR37275309	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR372/009/SRR37275309/SRR37275309_subreads.fastq.gz	2131	2000	@SRR37275309.1 m84226_240913_062250_s1/244258449/ccs/1	passes_read_count_and_length	
+challenging	gut	PRJNA1445377	SAMN56788538	SRR37880802	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR378/002/SRR37880802/SRR37880802_subreads.fastq.gz	2088	2000	@SRR37880802.1 m84213_251205_105326_s4/243666837/ccs/1	passes_read_count_and_length	
+challenging	gut	PRJNA1445377	SAMN56788539	SRR37880799	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR378/099/SRR37880799/SRR37880799_subreads.fastq.gz	2056	2000	@SRR37880799.1 m84213_251205_105326_s4/246549686/ccs/1	passes_read_count_and_length	
+challenging	gut	PRJNA1425444	SAMN55414495	SRR37275304	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR372/004/SRR37275304/SRR37275304_subreads.fastq.gz	2086	2000	@SRR37275304.1 m84226_240913_062250_s1/251334251/ccs/1	passes_read_count_and_length	
+challenging	gut	PRJNA1480958	SAMN61046830	SRR39275275	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR392/075/SRR39275275/SRR39275275_subreads.fastq.gz	2000	2000	@SRR39275275.1 1/1	passes_read_count_and_length	
+challenging	gut	PRJNA1480958	SAMN61046827	SRR39275278	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR392/078/SRR39275278/SRR39275278_subreads.fastq.gz	2007	2000	@SRR39275278.1 1/1	passes_read_count_and_length	
+challenging	gut	PRJNA1480958	SAMN61046831	SRR39275274	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR392/074/SRR39275274/SRR39275274_subreads.fastq.gz	3016	2000	@SRR39275274.1 1/1	passes_read_count_and_length	
+challenging	gut	PRJNA1480958	SAMN61046829	SRR39275276	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR392/076/SRR39275276/SRR39275276_subreads.fastq.gz	2001	2000	@SRR39275276.1 1/1	passes_read_count_and_length	
+challenging	gut	PRJNA1480958	SAMN61046832	SRR39275273	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR392/073/SRR39275273/SRR39275273_subreads.fastq.gz	2015	2000	@SRR39275273.1 1/1	passes_read_count_and_length	
+challenging	gut	PRJNA595610	SAMN13561983	SRR10963010	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR109/010/SRR10963010/SRR10963010_subreads.fastq.gz	2006	2000	@SRR10963010.1 1/1	passes_read_count_and_length	
+challenging	gut	PRJNA748109	SAMN29146368	SRR19683891	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR196/091/SRR19683891/SRR19683891_subreads.fastq.gz	3000	2000	@SRR19683891.1 1/1	passes_read_count_and_length	
+challenging	gut	PRJNA1480958	SAMN61046828	SRR39275277	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR392/077/SRR39275277/SRR39275277_subreads.fastq.gz	2020	2000	@SRR39275277.1 1/1	passes_read_count_and_length	
+challenging	gut	PRJNA390542	SAMN07237672	SRR5683493	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR568/003/SRR5683493/SRR5683493_subreads.fastq.gz	2505	2000	@SRR5683493.1 /1	passes_read_count_and_length	
+challenging	gut	PRJNA748109	SAMN20308465	SRR20115229	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR201/029/SRR20115229/SRR20115229_subreads.fastq.gz	2267	2000	@SRR20115229.1 1/1	passes_read_count_and_length	
+challenging	marine	PRJEB41592	SAMEA7670921	ERR4920901	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR492/001/ERR4920901/ERR4920901.fastq.gz	2000	2000	@ERR4920901.1 m64078_200403_231739/5	passes_read_count_and_length	
+challenging	gut	PRJNA748109	SAMN29146369	SRR19732514	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR197/014/SRR19732514/SRR19732514_subreads.fastq.gz	2001	2000	@SRR19732514.1 1/1	passes_read_count_and_length	
+challenging	marine	PRJEB41592	SAMEA7670923	ERR4920903	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR492/003/ERR4920903/ERR4920903.fastq.gz	2000	2000	@ERR4920903.1 m64078_200403_231739/6	passes_read_count_and_length	
+challenging	marine	PRJEB41592	SAMEA7670922	ERR4920902	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR492/002/ERR4920902/ERR4920902.fastq.gz	2000	2000	@ERR4920902.1 m64078_200403_231739/0	passes_read_count_and_length	
+challenging	gut	PRJNA748109	SAMN29146370	SRR19736685	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR197/085/SRR19736685/SRR19736685_subreads.fastq.gz	2000	2000	@SRR19736685.1 1/1	passes_read_count_and_length	
+challenging	marine	PRJEB52171	SAMEA14026315	ERR9575726	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR957/006/ERR9575726/ERR9575726.fastq.gz	3853	2000	@ERR9575726.1 m64078_201213_153243/15	passes_read_count_and_length	
+challenging	marine	PRJEB52171	SAMEA14026317	ERR9575724	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR957/004/ERR9575724/ERR9575724.fastq.gz	4363	2000	@ERR9575724.1 m64078_201213_153243/28	passes_read_count_and_length	
+challenging	marine	PRJEB52171	SAMEA14026319	ERR9575722	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR957/002/ERR9575722/ERR9575722.fastq.gz	2583	2000	@ERR9575722.1 m64078e_210609_071245/13	passes_read_count_and_length	
+challenging	marine	PRJEB52171	SAMEA14026318	ERR9575723	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR957/003/ERR9575723/ERR9575723.fastq.gz	2526	2000	@ERR9575723.1 m64078e_210609_071245/60	passes_read_count_and_length	
+challenging	marine	PRJEB52171	SAMEA14026321	ERR9575720	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR957/000/ERR9575720/ERR9575720.fastq.gz	2212	2000	@ERR9575720.1 m64078e_210609_071245/75	passes_read_count_and_length	
+challenging	gut	PRJNA748109	SAMN29146372	SRR19683890	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR196/090/SRR19683890/SRR19683890_subreads.fastq.gz	2000	2000	@SRR19683890.1 1/1	passes_read_count_and_length	
+challenging	marine	PRJEB52171	SAMEA14026320	ERR9575721	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR957/001/ERR9575721/ERR9575721.fastq.gz	2544	2000	@ERR9575721.1 m64078e_210609_071245/20	passes_read_count_and_length	
+challenging	marine	PRJEB52171	SAMEA14026322	ERR9575719	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR957/009/ERR9575719/ERR9575719.fastq.gz	2186	2000	@ERR9575719.1 m64078e_210609_071245/3	passes_read_count_and_length	
+challenging	marine	PRJEB52171	SAMEA14026323	ERR9575718	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR957/008/ERR9575718/ERR9575718.fastq.gz	2589	2000	@ERR9575718.1 m64078e_210609_071245/0	passes_read_count_and_length	
+challenging	marine	PRJEB58071	SAMEA112246013	ERR10946520	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR109/020/ERR10946520/ERR10946520.fastq.gz	3533	2000	@ERR10946520.1 m64078_210220_211820/20	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492585	ERR12117671	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/071/ERR12117671/ERR12117671.fastq.gz	4103	2000	@ERR12117671.1 m64253e_220614_161347/21	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492587	ERR12117673	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/073/ERR12117673/ERR12117673.fastq.gz	4568	2000	@ERR12117673.1 m64253e_220614_161347/170	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492586	ERR12117672	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/072/ERR12117672/ERR12117672.fastq.gz	2087	2000	@ERR12117672.1 m64078e_220610_231653/112	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492588	ERR12117674	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/074/ERR12117674/ERR12117674.fastq.gz	2112	2000	@ERR12117674.1 m64078e_220610_231653/151	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492591	ERR12117677	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/077/ERR12117677/ERR12117677.fastq.gz	2834	2000	@ERR12117677.1 m64253e_220616_030900/0	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492590	ERR12117676	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/076/ERR12117676/ERR12117676.fastq.gz	4741	2000	@ERR12117676.1 m64078_201213_153243/3	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492592	ERR12117678	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/078/ERR12117678/ERR12117678.fastq.gz	4380	2000	@ERR12117678.1 m64253e_220614_161347/259	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492593	ERR12117679	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/079/ERR12117679/ERR12117679.fastq.gz	2147	2000	@ERR12117679.1 m64078e_220610_231653/29	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492594	ERR12117680	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/080/ERR12117680/ERR12117680.fastq.gz	2177	2000	@ERR12117680.1 m64078e_220610_231653/40	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492595	ERR12117681	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/081/ERR12117681/ERR12117681.fastq.gz	3499	2000	@ERR12117681.1 m64253e_220616_030900/91	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492596	ERR12117682	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/082/ERR12117682/ERR12117682.fastq.gz	2871	2000	@ERR12117682.1 m64078e_220609_122209/28	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492597	ERR12117683	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/083/ERR12117683/ERR12117683.fastq.gz	4010	2000	@ERR12117683.1 m64253e_220614_161347/10	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492598	ERR12117684	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/084/ERR12117684/ERR12117684.fastq.gz	5259	2000	@ERR12117684.1 m64253e_220614_161347/134	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492599	ERR12117685	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/085/ERR12117685/ERR12117685.fastq.gz	3588	2000	@ERR12117685.1 m64078e_220612_101251/53	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492600	ERR12117686	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/086/ERR12117686/ERR12117686.fastq.gz	2652	2000	@ERR12117686.1 m64078e_210610_131723/15	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492602	ERR12117688	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/088/ERR12117688/ERR12117688.fastq.gz	2452	2000	@ERR12117688.1 m64078e_220609_122209/81	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492601	ERR12117687	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/087/ERR12117687/ERR12117687.fastq.gz	3674	2000	@ERR12117687.1 m64253e_220616_030900/48	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492603	ERR12117689	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/089/ERR12117689/ERR12117689.fastq.gz	5443	2000	@ERR12117689.1 m64078e_220612_101251/42	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492610	ERR12117696		0	0		no_fastq_url	
+challenging	marine	PRJEB67368	SAMEA114492604	ERR12117690	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/090/ERR12117690/ERR12117690.fastq.gz	2598	2000	@ERR12117690.1 m64078e_210610_131723/56	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492605	ERR12117691	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/091/ERR12117691/ERR12117691.fastq.gz	3001	2000	@ERR12117691.1 m64078e_220609_122209/78	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492607	ERR12117693	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/093/ERR12117693/ERR12117693.fastq.gz	4906	2000	@ERR12117693.1 m64253e_220616_030900/59	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492608	ERR12117694	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/094/ERR12117694/ERR12117694.fastq.gz	4781	2000	@ERR12117694.1 m64253e_220614_161347/83	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492609	ERR12117695	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/095/ERR12117695/ERR12117695.fastq.gz	5375	2000	@ERR12117695.1 m64078e_220612_101251/63	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492613	ERR12117699	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/099/ERR12117699/ERR12117699.fastq.gz	2494	2000	@ERR12117699.1 m64078e_210610_131723/89	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492611	ERR12117697	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/097/ERR12117697/ERR12117697.fastq.gz	5272	2000	@ERR12117697.1 m64078e_220612_101251/30	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492616	ERR12117702	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/002/ERR12117702/ERR12117702.fastq.gz	2403	2000	@ERR12117702.1 m64078e_210610_131723/101	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492614	ERR12117700	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/000/ERR12117700/ERR12117700.fastq.gz	3704	2000	@ERR12117700.1 m64078_201213_153243/56	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492615	ERR12117701	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/001/ERR12117701/ERR12117701.fastq.gz	2572	2000	@ERR12117701.1 m64078e_210610_131723/84	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492617	ERR12117703	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/003/ERR12117703/ERR12117703.fastq.gz	2537	2000	@ERR12117703.1 m64078e_220609_122209/29	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492618	ERR12117704	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/004/ERR12117704/ERR12117704.fastq.gz	3714	2000	@ERR12117704.1 m64253e_220616_030900/4	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492619	ERR12117705	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/005/ERR12117705/ERR12117705.fastq.gz	2610	2000	@ERR12117705.1 m64078e_220609_122209/93	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492620	ERR12117706	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/006/ERR12117706/ERR12117706.fastq.gz	2860	2000	@ERR12117706.1 m64078e_220609_122209/35	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492622	ERR12117708	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/008/ERR12117708/ERR12117708.fastq.gz	3237	2000	@ERR12117708.1 m64253e_220616_030900/44	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492621	ERR12117707	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/007/ERR12117707/ERR12117707.fastq.gz	3665	2000	@ERR12117707.1 m64253e_220616_030900/5	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492623	ERR12117709	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/009/ERR12117709/ERR12117709.fastq.gz	5390	2000	@ERR12117709.1 m64078e_220612_101251/13	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492624	ERR12117710	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/010/ERR12117710/ERR12117710.fastq.gz	3825	2000	@ERR12117710.1 m64078_201213_153243/149	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492625	ERR12117711	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/011/ERR12117711/ERR12117711.fastq.gz	4130	2000	@ERR12117711.1 m64253e_220614_161347/17	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492626	ERR12117712	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/012/ERR12117712/ERR12117712.fastq.gz	2244	2000	@ERR12117712.1 m64078e_220610_231653/49	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492628	ERR12117714	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/014/ERR12117714/ERR12117714.fastq.gz	2560	2000	@ERR12117714.1 m64078e_210609_071245/18	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492627	ERR12117713	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/013/ERR12117713/ERR12117713.fastq.gz	2091	2000	@ERR12117713.1 m64078e_220610_231653/15	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492629	ERR12117715	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/015/ERR12117715/ERR12117715.fastq.gz	2856	2000	@ERR12117715.1 m64078e_210610_131723/105	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492630	ERR12117716	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/016/ERR12117716/ERR12117716.fastq.gz	2085	2000	@ERR12117716.1 m64078e_220610_231653/102	passes_read_count_and_length	
+challenging	soil	PRJEB108436	SAMEA122182858	ERR17228979	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR172/079/ERR17228979/ERR17228979.fastq.gz	2141	2000	@ERR17228979.1 m64204e_240229_144655/22	passes_read_count_and_length	
+challenging	marine	PRJEB67368	SAMEA114492631	ERR12117717	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR121/017/ERR12117717/ERR12117717.fastq.gz	4937	2000	@ERR12117717.1 m64078_201213_153243/32	passes_read_count_and_length	
+challenging	soil	PRJEB108436	SAMEA122182862	ERR17228983	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR172/083/ERR17228983/ERR17228983.fastq.gz	2242	2000	@ERR17228983.1 m64204e_240229_144655/19	passes_read_count_and_length	
+challenging	soil	PRJEB108436	SAMEA122182863	ERR17228984	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR172/084/ERR17228984/ERR17228984.fastq.gz	2311	2000	@ERR17228984.1 m64204e_240229_144655/1	passes_read_count_and_length	
+challenging	soil	PRJEB108436	SAMEA122182864	ERR17228985	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR172/085/ERR17228985/ERR17228985.fastq.gz	2396	2000	@ERR17228985.1 m64204e_240229_144655/46	passes_read_count_and_length	
+challenging	soil	PRJNA1148538	SAMN43207372	SRR30280131	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR302/031/SRR30280131/SRR30280131_subreads.fastq.gz	2052	2000	@SRR30280131.1 m54283Ue_210904_160013/13/ccs/1	passes_read_count_and_length	
+challenging	soil	PRJNA1148567	SAMN43207250	SRR30280143	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR302/043/SRR30280143/SRR30280143_subreads.fastq.gz	2069	2000	@SRR30280143.1 m54283Ue_210910_232451/1/ccs/1	passes_read_count_and_length	
+challenging	soil	PRJNA1148568	SAMN43207205	SRR30280145	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR302/045/SRR30280145/SRR30280145_subreads.fastq.gz	5183	2000	@SRR30280145.1 m64149e_220210_194607/0/ccs/1	passes_read_count_and_length	
+challenging	soil	PRJNA1126331	SAMN41942390	SRR29483437	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR294/037/SRR29483437/SRR29483437_subreads.fastq.gz	2000	2000	@SRR29483437.1 m64483e_221217_112653/12/ccs/1	passes_read_count_and_length	
+challenging	soil	PRJNA1148584	SAMN43207294	SRR30280140	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR302/040/SRR30280140/SRR30280140_subreads.fastq.gz	2119	2000	@SRR30280140.1 m54283Ue_210909_172523/12/ccs/1	passes_read_count_and_length	
+challenging	soil	PRJNA1126331	SAMN41942391	SRR29483436	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR294/036/SRR29483436/SRR29483436_subreads.fastq.gz	2000	2000	@SRR29483436.1 m64483e_221218_203354/0/ccs/1	passes_read_count_and_length	
+challenging	soil	PRJNA1148591	SAMN43207251	SRR30280138	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR302/038/SRR30280138/SRR30280138_subreads.fastq.gz	2060	2000	@SRR30280138.1 m54283Ue_210903_094824/13/ccs/1	passes_read_count_and_length	
+challenging	soil	PRJNA1148570	SAMN43207072	SRR30280117	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR302/017/SRR30280117/SRR30280117_subreads.fastq.gz	4593	2000	@SRR30280117.1 m54283Ue_210913_114834/24/ccs/1	passes_read_count_and_length	
+challenging	soil	PRJNA1148637	SAMN43208126	SRR30280120	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR302/020/SRR30280120/SRR30280120_subreads.fastq.gz	3707	2000	@SRR30280120.1 m54283Ue_210912_053637/10/ccs/1	passes_read_count_and_length	
+challenging	soil	PRJNA1315331	SAMN51146737	SRR35645147	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR356/047/SRR35645147/SRR35645147_subreads.fastq.gz	2205	2000	@SRR35645147.1 m54283Ue_221023_062912/22/ccs/1	passes_read_count_and_length	
+challenging	soil	PRJNA1315919	SAMN51145290	SRR35645345	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR356/045/SRR35645345/SRR35645345_subreads.fastq.gz	2100	2000	@SRR35645345.1 m54283Ue_220910_054620/28/ccs/1	passes_read_count_and_length	
+challenging	soil	PRJNA1316266	SAMN51145395	SRR35646134	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR356/034/SRR35646134/SRR35646134_subreads.fastq.gz	2011	2000	@SRR35646134.1 m54283Ue_220908_202456/39/ccs/1	passes_read_count_and_length	
+challenging	soil	PRJNA1324587	SAMN51270146	SRR35809332	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR358/032/SRR35809332/SRR35809332_subreads.fastq.gz	2001	2000	@SRR35809332.1 m64149e_220513_191315/1/ccs/1	passes_read_count_and_length	
+challenging	soil	PRJNA1315673	SAMN51146019	SRR35645550	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR356/050/SRR35645550/SRR35645550_subreads.fastq.gz	2000	2000	@SRR35645550.1 m64149e_221018_013359/75/ccs/1	passes_read_count_and_length	
+challenging	soil	PRJNA1315992	SAMN51147036	SRR35645538	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR356/038/SRR35645538/SRR35645538_subreads.fastq.gz	2002	2000	@SRR35645538.1 m64149e_221015_051841/296/ccs/1	passes_read_count_and_length	
+challenging	soil	PRJNA1324596	SAMN51270152	SRR35809155	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR358/055/SRR35809155/SRR35809155_subreads.fastq.gz	2000	2000	@SRR35809155.1 m54283Ue_220606_004532/1/ccs/1	passes_read_count_and_length	
+challenging	soil	PRJNA1316795	SAMN51146819	SRR35645539	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR356/039/SRR35645539/SRR35645539_subreads.fastq.gz	2002	2000	@SRR35645539.1 m54283Ue_220911_164238/181/ccs/1	passes_read_count_and_length	
+challenging	soil	PRJNA1324599	SAMN51269028	SRR35808553	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR358/053/SRR35808553/SRR35808553_subreads.fastq.gz	2000	2000	@SRR35808553.1 m54283Ue_220507_034623/0/ccs/1	passes_read_count_and_length	
+challenging	soil	PRJNA1324702	SAMN51269029	SRR35808900	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR358/000/SRR35808900/SRR35808900_subreads.fastq.gz	2000	2000	@SRR35808900.1 m54283Ue_220601_193424/0/ccs/1	passes_read_count_and_length	
+challenging	soil	PRJNA1324654	SAMN51270005	SRR35812310	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR358/010/SRR35812310/SRR35812310_subreads.fastq.gz	2000	2000	@SRR35812310.1 m64021e_220707_211656/1/ccs/1	passes_read_count_and_length	
+challenging	soil	PRJNA1324603	SAMN51270801	SRR35808779	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR358/079/SRR35808779/SRR35808779_subreads.fastq.gz	2000	2000	@SRR35808779.1 m64149e_220511_003541/7/ccs/1	passes_read_count_and_length	
+challenging	soil	PRJNA1324922	SAMN51270149	SRR35808611	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR358/011/SRR35808611/SRR35808611_subreads.fastq.gz	2001	2000	@SRR35808611.1 m64149e_220512_095633/9/ccs/1	passes_read_count_and_length	
+challenging	soil	PRJNA1324703	SAMN51270145	SRR35809336	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR358/036/SRR35809336/SRR35809336_subreads.fastq.gz	2000	2000	@SRR35809336.1 m54283Ue_220603_043729/2/ccs/1	passes_read_count_and_length	
+challenging	soil	PRJNA1324923	SAMN51270148	SRR35808621	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR358/021/SRR35808621/SRR35808621_subreads.fastq.gz	2002	2000	@SRR35808621.1 m54283Ue_220505_182636/1/ccs/1	passes_read_count_and_length	
+challenging	soil	PRJNA797241	SAMN26256348	SRR18214678	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR182/078/SRR18214678/SRR18214678_subreads.fastq.gz	2236	2000	@SRR18214678.1 1/1	passes_read_count_and_length	
+challenging	soil	PRJNA1456484	SAMN57408499	SRR38223762	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR382/062/SRR38223762/SRR38223762_subreads.fastq.gz	2070	2000	@SRR38223762.1 m84172_250630_085950_s1/236785526/ccs/1	passes_read_count_and_length	
+challenging	soil	PRJNA797241	SAMN26257891	SRR18214700	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR182/000/SRR18214700/SRR18214700_subreads.fastq.gz	2155	2000	@SRR18214700.1 1/1	passes_read_count_and_length	
+challenging	soil	PRJNA1325016	SAMN51271163	SRR35808874	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR358/074/SRR35808874/SRR35808874_subreads.fastq.gz	2000	2000	@SRR35808874.1 m54283Ue_220604_134840/2/ccs/1	passes_read_count_and_length	
+challenging	wastewater	PRJDB17171	SAMD00662589	DRR520373	https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR520/DRR520373/DRR520373_subreads.fastq.gz	2283	2000	@DRR520373.1 m64281e_220716_123141/27/ccs/1	passes_read_count_and_length	
+challenging	wastewater	PRJEB39861	SAMEA8950009	ERR10905742	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR109/042/ERR10905742/ERR10905742.fastq.gz	2013	2000	@ERR10905742.1 m54313U_200724_221921/16	passes_read_count_and_length	
+challenging	wastewater	PRJEB39861	SAMEA8950025	ERR10905743	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR109/043/ERR10905743/ERR10905743.fastq.gz	2060	2000	@ERR10905743.1 m54313U_200726_044706/7	passes_read_count_and_length	
+challenging	wastewater	PRJEB39861	SAMEA8949998	ERR10905741	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR109/041/ERR10905741/ERR10905741.fastq.gz	2031	2000	@ERR10905741.1 m54313U_200723_160434/14	passes_read_count_and_length	
+challenging	wastewater	PRJEB83306	SAMEA117491905	ERR14064710	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR140/010/ERR14064710/ERR14064710.fastq.gz	2085	2000	@ERR14064710.1 m64145_211210_031838/30	passes_read_count_and_length	
+challenging	wastewater	PRJEB83306	SAMEA117491906	ERR14064711	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR140/011/ERR14064711/ERR14064711.fastq.gz	2069	2000	@ERR14064711.1 m64145_211210_031838/35	passes_read_count_and_length	
+challenging	wastewater	PRJEB83306	SAMEA117491907	ERR14064712	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR140/012/ERR14064712/ERR14064712.fastq.gz	2072	2000	@ERR14064712.1 m64145_211210_031838/58	passes_read_count_and_length	
+challenging	wastewater	PRJEB83306	SAMEA117491909	ERR14064714	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR140/014/ERR14064714/ERR14064714.fastq.gz	2086	2000	@ERR14064714.1 m64145_211210_031838/68	passes_read_count_and_length	
+challenging	wastewater	PRJEB83306	SAMEA117491908	ERR14064713	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR140/013/ERR14064713/ERR14064713.fastq.gz	2063	2000	@ERR14064713.1 m64145_211210_031838/36	passes_read_count_and_length	
+challenging	wastewater	PRJEB83306	SAMEA117491910	ERR14064715	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR140/015/ERR14064715/ERR14064715.fastq.gz	2090	2000	@ERR14064715.1 m64145_211210_031838/21	passes_read_count_and_length	
+challenging	wastewater	PRJEB48021	SAMEA9994818	ERR7015089	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR701/009/ERR7015089/ERR7015089.fastq.gz	2000	2000	@ERR7015089.1 m54336U_200113_123557/9	passes_read_count_and_length	
+challenging	wastewater	PRJEB83306	SAMEA117491911	ERR14064716	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR140/016/ERR14064716/ERR14064716.fastq.gz	2054	2000	@ERR14064716.1 m64145_211210_031838/31	passes_read_count_and_length	
+challenging	wastewater	PRJEB83306	SAMEA117491912	ERR14064717	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR140/017/ERR14064717/ERR14064717.fastq.gz	2036	2000	@ERR14064717.1 m64145_211210_031838/44	passes_read_count_and_length	
+challenging	wastewater	PRJEB83306	SAMEA117491913	ERR14064718	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR140/018/ERR14064718/ERR14064718.fastq.gz	2049	2000	@ERR14064718.1 m64145_211210_031838/25	passes_read_count_and_length	
+challenging	wastewater	PRJNA1029226	SAMN37864941	SRR26424695	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR264/095/SRR26424695/SRR26424695_subreads.fastq.gz	4381	2000	@SRR26424695.1 m54283Ue_220426_224136/23/ccs/1	passes_read_count_and_length	
+challenging	wastewater	PRJNA1029228	SAMN37864944	SRR26424702	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR264/002/SRR26424702/SRR26424702_subreads.fastq.gz	3952	2000	@SRR26424702.1 m54283Ue_220510_222341/4/ccs/1	passes_read_count_and_length	
+challenging	wastewater	PRJNA1029229	SAMN37864953	SRR26424706	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR264/006/SRR26424706/SRR26424706_subreads.fastq.gz	2944	2000	@SRR26424706.1 m54283Ue_220512_073503/2/ccs/1	passes_read_count_and_length	
+challenging	wastewater	PRJNA1029230	SAMN37864921	SRR26424703	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR264/003/SRR26424703/SRR26424703_subreads.fastq.gz	2934	2000	@SRR26424703.1 m54283Ue_220513_183057/16/ccs/1	passes_read_count_and_length	
+challenging	wastewater	PRJNA1029233	SAMN37864919	SRR26424708	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR264/008/SRR26424708/SRR26424708_subreads.fastq.gz	2086	2000	@SRR26424708.1 m54283Ue_220525_212003/2/ccs/1	passes_read_count_and_length	
+challenging	wastewater	PRJNA1339901	SAMN52638230	SRR35984808	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR359/008/SRR35984808/SRR35984808_subreads.fastq.gz	2059	2000	@SRR35984808.1 m64021e_221020_180207/86/ccs/1	passes_read_count_and_length	
+challenging	wastewater	PRJNA1189308	SAMN44954920	SRR31440788	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR314/088/SRR31440788/SRR31440788_subreads.fastq.gz	2716	2000	@SRR31440788.1 m64253e_220817_162839/13/ccs/1	passes_read_count_and_length	
+challenging	wastewater	PRJNA1340259	SAMN52637742	SRR35985047	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR359/047/SRR35985047/SRR35985047_subreads.fastq.gz	2983	2000	@SRR35985047.1 m64021e_221105_044402/8/ccs/1	passes_read_count_and_length	
+challenging	wastewater	PRJNA1189308	SAMN44954921	SRR31440787	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR314/087/SRR31440787/SRR31440787_subreads.fastq.gz	2639	2000	@SRR31440787.1 m64253e_220817_162839/3/ccs/1	passes_read_count_and_length	
+challenging	wastewater	PRJNA768576	SAMN22064502	SRR19542532	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR195/032/SRR19542532/SRR19542532_subreads.fastq.gz	2006	2000	@SRR19542532.1 1/1	passes_read_count_and_length	
+challenging	wastewater	PRJNA768577	SAMN22064467	SRR19542534	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR195/034/SRR19542534/SRR19542534_subreads.fastq.gz	2000	2000	@SRR19542534.1 1/1	passes_read_count_and_length	

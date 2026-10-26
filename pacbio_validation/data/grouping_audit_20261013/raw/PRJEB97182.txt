@@ -1,0 +1,54 @@
+<PROJECT_SET>
+<PROJECT accession="PRJEB97182" alias="320503ec-1250-47c0-8cc3-ebb6ff73707d" center_name="inrae">
+  <IDENTIFIERS>
+    <PRIMARY_ID>PRJEB97182</PRIMARY_ID>
+    <SECONDARY_ID>ERP179775</SECONDARY_ID>
+    <SUBMITTER_ID namespace="inrae">320503ec-1250-47c0-8cc3-ebb6ff73707d</SUBMITTER_ID>
+  </IDENTIFIERS>
+  <NAME>Accurate MAG reconstruction from complex soil microbiome through combined short- and HiFi long-reads metagenomics</NAME>
+  <TITLE>HiFi long-read sequencing enables more complete microbial genome reconstruction than short-read sequencing, but its cost and low coverage can limit binning. The authors propose a novel hybrid approach: using high-depth short-read data to improve the binning of HiFi contigs rather than for assembly. Tested on tunnel-cultivated soil, this method substantially increases the number and quality of recovered genomes, showing that combining short- and long-read data remains valuable for complex microbiomes and maximizes the use of existing short-read datasets.</TITLE>
+  <DESCRIPTION>Background
+Advances in high-fidelity long-read (HiFi-LR) sequencing technologies offer unprecedented opportunities to uncover the microbial genomic diversity of complex environments, such as soil. While short-read (SR) sequencing has enabled broad insights at gene-level diversity, its inherently limited read length constrains the reconstruction of complete genomes. Conversely, HiFi-LR sequencing enhances the quality and completeness of metagenome-assembled genomes (MAGs), enabling higher-resolution taxonomic and functional annotation. However, the high cost and relatively low throughput of HiFi-LR sequencing can limit genome recovery, particularly at the binning stage, where coverage depth is critical.
+Results
+Here, we present a novel hybrid strategy that differs from classical hybrid assemblies, where SR and LR reads are jointly used at the assembly step. Instead, we use high-depth SR data to guide and improve the binning of HiFi-LR contigs. Using both SR and HiFi-LR metagenomic datasets generated from a tunnel-cultivated soil sample, we demonstrate that SR-derived coverage profiles significantly improve the binning of HiFi-LR assemblies. This results in a substantial increase in the number and quality of recovered MAGs compared to using HiFi-LR data alone.
+Conclusion
+Our findings highlight that, even in the context of HiFi reads, combining SR and LR remains beneficial in highly diverse environments, such as soil, not for hybrid assembly per se, but to enhance the downstream binning process. Our findings demonstrate that, even with the advent of high-quality HiFi long reads, integrating SR data remains highly valuable in complex and diverse environments such as soil. The combination of SR and LR data substantially improves the downstream binning process and overall genome recovery. Importantly, this approach underscores the potential of leveraging the vast amount of publicly available Illumina metagenomic datasets. By completing existing SR resources with additional PacBio HiFi sequencing can maximise assembly contiguity and binning accuracy using data already generated. This highlights a practical and forward-looking strategy for microbiome research, where new LR technologies amplify rather than replace the value of previous short-read efforts.</DESCRIPTION>
+  <SUBMISSION_PROJECT>
+    <SEQUENCING_PROJECT/>
+  </SUBMISSION_PROJECT>
+  <PROJECT_LINKS>
+    <PROJECT_LINK>
+      <XREF_LINK>
+        <DB>ENA-SUBMISSION</DB>
+        <ID>ERA34896382</ID>
+      </XREF_LINK>
+    </PROJECT_LINK>
+    <PROJECT_LINK>
+      <XREF_LINK>
+        <DB>ENA-FASTQ-FILES</DB>
+        <ID><![CDATA[https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJEB97182&result=read_run&fields=run_accession,fastq_ftp,fastq_md5,fastq_bytes]]></ID>
+      </XREF_LINK>
+    </PROJECT_LINK>
+    <PROJECT_LINK>
+      <XREF_LINK>
+        <DB>ENA-SUBMITTED-FILES</DB>
+        <ID><![CDATA[https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJEB97182&result=read_run&fields=run_accession,submitted_ftp,submitted_md5,submitted_bytes,submitted_format]]></ID>
+      </XREF_LINK>
+    </PROJECT_LINK>
+  </PROJECT_LINKS>
+  <PROJECT_ATTRIBUTES>
+    <PROJECT_ATTRIBUTE>
+      <TAG>ENA-STATUS</TAG>
+      <VALUE>PUBLIC</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>ENA-FIRST-PUBLIC</TAG>
+      <VALUE>2025-10-18</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>ENA-LAST-UPDATE</TAG>
+      <VALUE>2025-10-18</VALUE>
+    </PROJECT_ATTRIBUTE>
+  </PROJECT_ATTRIBUTES>
+</PROJECT>
+</PROJECT_SET>

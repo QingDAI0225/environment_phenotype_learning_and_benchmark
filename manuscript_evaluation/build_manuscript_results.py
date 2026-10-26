@@ -19,7 +19,7 @@ import numpy as np
 from sklearn.metrics import accuracy_score, f1_score, precision_score, roc_auc_score
 
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[3])))
 ANALYSES = ROOT / "embedding_results/method_benchmark_data_20260503/analyses"
 CLASSES = ("Freshwater", "Gut", "Marine", "Soil", "Wastewater")
 DEPTHS = (5, 10, 20, 50, 100, 300, 500, 1000, 1500, 2000)
@@ -48,8 +48,7 @@ def write_latex(path: Path, rows: list[dict]) -> None:
          r"accuracy, and AUROC are pooled outer-fold metrics; fold F1 is the "
          r"six-fold mean $\pm$ standard error. Evo2 K-means--LDA entries average "
          r"nine separately scored protocol models. Evo2 ABMIL (10 seeds) is an "
-         r"ensemble-size sensitivity analysis. Fusion policies were selected "
-         r"on inner folds and could choose taxonomy alone or Evo2 alone.}" ),
+         r"ensemble-size sensitivity analysis.}" ),
         r"\label{tab:core_current}",
         r"\fontsize{6.5}{7.5}\selectfont",
         r"\setlength{\tabcolsep}{4pt}",
@@ -58,7 +57,7 @@ def write_latex(path: Path, rows: list[dict]) -> None:
         r"Method & Macro F1 & Fold F1 $\pm$ SE & Macro precision & Accuracy & Macro AUROC\\",
         r"\midrule",
     ]
-    for group in ("Taxonomy", "Evo2", "Fusion"):
+    for group in ("Taxonomy", "Evo2"):
         lines.append(r"\multicolumn{6}{@{}l}{\textbf{" + group + r"}}\\[-1pt]")
         for row in rows:
             if row["group"] != group:
@@ -71,7 +70,7 @@ def write_latex(path: Path, rows: list[dict]) -> None:
                 f"{float(row['macro_precision']):.2f} & {float(row['accuracy']):.2f} & "
                 f"{float(row['macro_auroc']):.2f}" + r"\\"
             )
-        if group != "Fusion":
+        if group != "Evo2":
             lines.append(r"\addlinespace[2pt]")
     lines += [r"\bottomrule", r"\end{tabular*}", r"\end{table*}"]
     path.write_text("\n".join(lines) + "\n")
@@ -199,12 +198,6 @@ def build_table(reference: dict) -> tuple[list[dict], dict[str, dict]]:
         raise ValueError("Expected nine LDA protocol models")
     loaded["Evo2 K-means + LDA"] = ("Evo2", [load_predictions([p], sample="biosample_accession", truth="environment", prefix="probability_") for p in lda_paths])
     provenance["Evo2 K-means + LDA"] = lda_paths
-    fusion_path = a / "final_fusion_2000_v1/genus/outer_predictions_2000.tsv"
-    for model in ("xgb", "abmil"):
-        for mode in ("feature", "probability"):
-            label = f"{model.upper() if model == 'xgb' else 'ABMIL'} {mode} fusion"
-            loaded[label] = ("Fusion", [load_predictions([fusion_path], filters={"model": model, "policy": mode})])
-            provenance[label] = [fusion_path]
     rows = []
     metric_lookup = {}
     for label, (group, realizations) in loaded.items():
@@ -231,10 +224,6 @@ def build_table(reference: dict) -> tuple[list[dict], dict[str, dict]]:
             observed = metric_lookup[f"Taxonomy {rank} + {name}"]["macro_f1"]
             if abs(observed - expected_tax[(model, rank)]) > 5e-7:
                 raise ValueError(f"Taxonomy F1 disagreement: {model}, {rank}")
-    for item in read_tsv(a / "final_fusion_2000_v1/genus/main_table_fusion_2000.tsv"):
-        label = f"{item['model'].upper() if item['model'] == 'xgb' else 'ABMIL'} {item['fusion']} fusion"
-        if abs(metric_lookup[label]["macro_f1"] - float(item["macro_f1"])) > 1e-10:
-            raise ValueError(f"Fusion F1 disagreement: {label}")
     accepted = {"Evo2 ABMIL (3 seeds)": 0.9269194564879968,
                 "Evo2 ABMIL (10 seeds)": 0.9669398398211957,
                 "Evo2 GMM anchors": 0.9263650757515686,
@@ -352,9 +341,12 @@ def plot_depth(rows: list[dict], prefix: Path) -> None:
 
 
 def plot_main_table(rows: list[dict], prefix: Path) -> None:
-    colors = {"Taxonomy": "#9A6040", "Evo2": "#246B9B", "Fusion": "#693F8C"}
+    colors = {"Taxonomy": "#9A6040", "Evo2": "#246B9B"}
     fig, ax = plt.subplots(figsize=(9.4, 8.2))
-    ordered = list(reversed(rows))
+    # Main figures display genus taxonomy ABMIL; keep all ranks in result tables.
+    plotted = [row for row in rows if row["method"] not in {
+        "Taxonomy family + ABMIL", "Taxonomy species + ABMIL"}]
+    ordered = list(reversed(plotted))
     y = np.arange(len(ordered))
     values = [float(row["macro_f1"]) for row in ordered]
     ax.barh(y, values, color=[colors[row["group"]] for row in ordered], height=0.73)
@@ -397,10 +389,10 @@ def main() -> None:
     for depth_label, table_label in paired.items():
         if abs(endpoints[depth_label] - main_f1[table_label]) > 1e-10:
             raise ValueError(f"Depth-2000/main-table disagreement: {depth_label}")
-    table_path = ROOT / "manuscript/tables/core_main_table_current.tsv"
-    latex_path = ROOT / "manuscript/tables/core_main_table_current.tex"
-    bar_prefix = ROOT / "manuscript/figures/core_main_macro_f1_current"
-    depth_prefix = ROOT / "manuscript/figures/matched_retraining_fragment_depth_saturation_current"
+    table_path = Path(__file__).resolve().parents[1] / "manuscript_outputs/tables/core_main_table_current.tsv"
+    latex_path = Path(__file__).resolve().parents[1] / "manuscript_outputs/tables/core_main_table_current.tex"
+    bar_prefix = Path(__file__).resolve().parents[1] / "manuscript_outputs/figures/core_main_macro_f1_current"
+    depth_prefix = Path(__file__).resolve().parents[1] / "manuscript_outputs/figures/matched_retraining_fragment_depth_saturation_current"
     write_tsv(table_path, table)
     write_latex(latex_path, table)
     plot_main_table(table, bar_prefix)
@@ -421,7 +413,7 @@ def main() -> None:
                 "n_table_methods": len(table), "n_depth_methods": 9,
                 "metric_note": "OOF pooled 150-sample scores. LDA metrics are the mean of nine separately scored models. Depth<2000: ten trained models each on ten test subsets; depth 2000: one accepted model and one test set."
                 }
-    (ROOT / "manuscript/tables/core_main_table_current.provenance.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+    (Path(__file__).resolve().parents[1] / "manuscript_outputs/tables/core_main_table_current.provenance.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
     print(f"Wrote {len(table)}-row main table and {len(depth)}-point depth figure")
 
 

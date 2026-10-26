@@ -1,0 +1,57 @@
+# PacBio external evaluation candidate register; NOT a frozen/download-ready manifest.
+# Target: 25 canonical + 25 label-challenging BioSamples, five per environment in each panel.
+# metadata_pass: SRA reports PACBIO_SMRT + WGS + METAGENOMIC and mean read length >=4 kb.
+# context_review: run metadata pass, but label/CCS identity or source sample needs review.
+# unfilled: no eligible source BioSample selected. Do not invent an accession.
+# All rows still need HiFi/CCS confirmation and >=2,000 actual reads >=4,000 nt.
+panel	label	bioproject	biosample	run	sample_context	status	action_notes
+canonical	freshwater	PRJNA924152	SAMN32747378	SRR31412735	Lake Baikal 1600 m water	context_review	Deep lake boundary; replace with surface water if available
+canonical	freshwater	UNFILLED	UNFILLED	UNFILLED	Natural freshwater water sample 2	unfilled	Need uncultured PacBio HiFi shotgun source
+canonical	freshwater	UNFILLED	UNFILLED	UNFILLED	Natural freshwater water sample 3	unfilled	Need uncultured PacBio HiFi shotgun source
+canonical	freshwater	UNFILLED	UNFILLED	UNFILLED	Natural freshwater water sample 4	unfilled	Need uncultured PacBio HiFi shotgun source
+canonical	freshwater	UNFILLED	UNFILLED	UNFILLED	Natural freshwater water sample 5	unfilled	Need uncultured PacBio HiFi shotgun source
+canonical	gut	PRJNA754443	SAMN20775158	SRR15489020	Human stool baseline 1	metadata_pass	Choose baseline rather than paired treatment sample
+canonical	gut	PRJNA754443	SAMN20775160	SRR15489018	Human stool baseline 2	metadata_pass	Same project as baseline 1
+canonical	gut	PRJNA754443	SAMN20775162	SRR15489016	Human stool baseline 3	metadata_pass	Mean read length 5.0 kb; check actual qualifying count
+canonical	gut	PRJNA798244	SAMN25050908	SRR17687125	Human feces KR001	metadata_pass	Independent source project
+canonical	gut	PRJEB50473	SAMEA12616356	ERR8157883	Human fecal metagenome min17	metadata_pass	Source sample, not derived MAG
+canonical	marine	PRJDB11069	SAMD00271742	DRR267102	Pacific Ocean seawater CM1	metadata_pass	Same project as next three samples
+canonical	marine	PRJDB11069	SAMD00271743	DRR267105	Pacific Ocean seawater CM2	metadata_pass	Check water depth and site metadata
+canonical	marine	PRJDB11069	SAMD00271744	DRR267107	Pacific Ocean seawater CM3	metadata_pass	Check water depth and site metadata
+canonical	marine	PRJDB11069	SAMD00271745	DRR267109	Pacific Ocean seawater CM4	metadata_pass	Check water depth and site metadata
+canonical	marine	PRJEB41592	SAMEA7670923	ERR4920903	Atlantic seawater	metadata_pass	Prefer this over Arctic runs for canonical panel
+canonical	soil	PRJNA1456484	SAMN57408499	SRR38223762	Canadian Arctic active-layer soil CBB05	metadata_pass	Large download; 37.8 GB SRA size reported
+canonical	soil	PRJNA651859	SAMN15721495	SRR12918224	Nachusa Grasslands soil metagenome	metadata_pass	Confirm source material and HiFi/CCS record
+canonical	soil	PRJEB88618	SAMEA118770165	ERR15289804	Natural soil shotgun metagenome SPK-2.0	metadata_pass	Published soil HiFi/ONT comparison; large download (~79.8 GB SRA); confirm source BioSample and qualifying reads
+canonical	soil	PRJEB108436	SAMEA122182859	ERR17228980	Swedish coniferous forest organic soil layer	metadata_pass	Source BioSample title: Organic sample shotgun genomics; same project as mineral layer and challenging litter
+canonical	soil	PRJEB108436	SAMEA122182860	ERR17228981	Swedish coniferous forest mineral soil layer	metadata_pass	Source BioSample title: Mineral1 sample shotgun genomics; same project as organic layer and challenging litter
+canonical	wastewater	PRJNA1333415	SAMN51796246	SRR35571894	LACSD nutrient-removal pilot sludge HDO1	metadata_pass	High dissolved oxygen condition
+canonical	wastewater	PRJNA1333415	SAMN51796247	SRR35571893	LACSD nutrient-removal pilot sludge HDO2	metadata_pass	Same project as HDO1
+canonical	wastewater	PRJNA1333415	SAMN51796248	SRR35571892	LACSD nutrient-removal pilot sludge HDO3	metadata_pass	Same project as HDO1
+canonical	wastewater	PRJEB48021	SAMEA9994818	ERR7015089	Activated sludge	metadata_pass	Source sample, not MAG
+canonical	wastewater	PRJNA1508251	SAMN62225103	SRR40028249	A2O plant waste activated sludge	metadata_pass	CI sample, not culture-dependent SG enrichment
+label_challenging	freshwater	PRJNA1425911	SAMN55638432	SRR37290268	Pollution-impacted South African freshwater wetland SP1	metadata_pass	One project cluster for SP1-SP5; water rather than soil
+label_challenging	freshwater	PRJNA1425911	SAMN55638433	SRR37290267	Pollution-impacted South African freshwater wetland SP2	metadata_pass	One project cluster for SP1-SP5
+label_challenging	freshwater	PRJNA1425911	SAMN55638434	SRR37290266	Pollution-impacted South African freshwater wetland SP3	metadata_pass	49k total spots; check actual >=4 kb reads
+label_challenging	freshwater	PRJNA1425911	SAMN55638435	SRR37290265	Pollution-impacted South African freshwater wetland SP4	metadata_pass	One project cluster for SP1-SP5
+label_challenging	freshwater	PRJNA1425911	SAMN55638436	SRR37290264	Pollution-impacted South African freshwater wetland SP5	metadata_pass	One project cluster for SP1-SP5
+label_challenging	gut	PRJNA595610	SAMN13561983	SRR14289618	Sheep gut microbiome	metadata_pass	Host shift; HiFi rather than raw subreads
+label_challenging	gut	PRJNA748109	SAMN20308465	SRR15214153	Chicken cecum microbiome	metadata_pass	Chicken sites clustered within one project
+label_challenging	gut	PRJNA748109	SAMN29146370	SRR19736685	Chicken ileum microbiome	metadata_pass	Host and intestinal-site shift
+label_challenging	gut	PRJNA748109	SAMN29146368	SRR19683891	Chicken duodenum microbiome	metadata_pass	Source BioSample confirmed by SRA run metadata
+label_challenging	gut	PRJNA748109	SAMN29146372	SRR19683890	Chicken colorectum microbiome	metadata_pass	Source BioSample confirmed by SRA run metadata
+label_challenging	marine	PRJEB67368	SAMEA114492586	ERR12117672	Eastern Fram Strait seawater F4-01	metadata_pass	Polar/seasonal shift; shared project cluster
+label_challenging	marine	PRJEB67368	SAMEA114492588	ERR12117674	Eastern Fram Strait seawater F4-02	metadata_pass	Polar/seasonal shift
+label_challenging	marine	PRJEB67368	SAMEA114492590	ERR12117676	Eastern Fram Strait seawater F4-03	metadata_pass	Polar/seasonal shift
+label_challenging	marine	PRJEB67368	SAMEA114492591	ERR12117677	Eastern Fram Strait seawater F4-04	metadata_pass	Polar/seasonal shift
+label_challenging	marine	PRJEB67368	SAMEA114492593	ERR12117679	Eastern Fram Strait seawater F4-04 another year	metadata_pass	Potential correlated site; project-level cluster
+label_challenging	soil	PRJNA1126331	SAMN41942390	SRR29483437	Antarctic geothermal soil Mt Melbourne	metadata_pass	Extreme-temperature and geographic shift
+label_challenging	soil	PRJNA1126331	SAMN41942391	SRR29483436	Antarctic geothermal soil Mt Rittmann	metadata_pass	Same project as Mt Melbourne
+label_challenging	soil	PRJNA1368358	SAMN53362138	SRR36143431	Oil-contaminated soil consortium control	context_review	Confirm direct soil versus incubated enrichment
+label_challenging	soil	PRJNA1368358	SAMN53362134	SRR36143435	Oil-contaminated soil under rhamnolipid treatment	context_review	Potential experimental microcosm; not natural soil
+label_challenging	soil	PRJEB108436	SAMEA122182858	ERR17228979	Swedish coniferous forest litter	context_review	Litter rather than mineral bulk soil; boundary only
+label_challenging	wastewater	PRJEB83306	SAMEA117491905	ERR14064710	Wastewater sludge sul4 study sample 1	context_review	Check source material; do not use enriched isolate
+label_challenging	wastewater	PRJEB83306	SAMEA117491906	ERR14064711	Wastewater sludge sul4 study sample 2	context_review	Check source material
+label_challenging	wastewater	PRJEB83306	SAMEA117491907	ERR14064712	Wastewater sludge sul4 study sample 3	context_review	Check source material
+label_challenging	wastewater	PRJDB17171	SAMD00662589	DRR520373	Anaerobic digestion sludge	metadata_pass	Engineered anaerobic-digester shift
+label_challenging	wastewater	PRJNA1174818	SAMN44348674	SRR31065934	Biogas-plant anaerobic digester fluid	context_review	Wastewater-versus-biogas label boundary

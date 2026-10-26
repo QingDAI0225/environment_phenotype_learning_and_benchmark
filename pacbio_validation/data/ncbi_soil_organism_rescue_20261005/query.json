@@ -1,0 +1,10 @@
+{
+  "query": "PACBIO_SMRT[Platform] AND WGS[Strategy] AND \"soil metagenome\"[Organism] NOT METAGENOMIC[Source]",
+  "experiment_count": 211,
+  "retrieved_utc": "2026-10-05T18:10:30.933039+00:00",
+  "endpoints": [
+    "ESearch",
+    "EFetch runinfo",
+    "EFetch XML"
+  ]
+}

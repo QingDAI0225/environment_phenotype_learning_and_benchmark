@@ -11,11 +11,11 @@ from pathlib import Path
 from build_evaluation_groups import classify_wastewater
 from summarize import CLASSES, METHODS, lda_replications, read, to_predictions, write
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[4])))
 OUT = Path(__file__).resolve().parent
 SELECTED = ROOT / "pacbio_validation/data/panel_20_per_environment/selected_biosamples.tsv"
-CORE = ROOT / "git_export/metagenomic_environment_benchmark_release/metadata/core_samples.tsv"
-ONT_CHALLENGE = ROOT / "git_export/metagenomic_environment_benchmark_release/metadata/outer_panel_project_descriptions.tsv"
+CORE = ROOT / "git_export/metagenomic_environment_benchmark/metadata/core_samples.tsv"
+ONT_CHALLENGE = ROOT / "git_export/metagenomic_environment_benchmark/metadata/outer_panel_project_descriptions.tsv"
 CANDIDATES = ROOT / "pacbio_validation/data/screen_20261005/final_all_sample_decisions.tsv"
 GROUPS = OUT / "evaluation_groups.tsv"
 

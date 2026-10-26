@@ -12,9 +12,9 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[3]
-CODE = ROOT / "git_export/metagenomic_environment_benchmark_release"
-sys.path[:0] = [str(CODE / "challenging_panel"), str(CODE / "taxonomy/shared"),
+ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[5])))
+CODE = Path(__file__).resolve().parents[3]
+sys.path[:0] = [str(CODE / "fullcore_refit"), str(CODE / "taxonomy/shared"),
                 str(CODE / "taxonomy/taxonomy_attention_mil")]
 from common import ENVIRONMENTS, read_tsv, sha256_file, write_json, write_tsv  # noqa: E402
 from run_fullcore_outer50 import ENV_ORDER, apply_transform  # noqa: E402

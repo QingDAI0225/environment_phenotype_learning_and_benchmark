@@ -1,7 +1,36 @@
-# Frozen-model PacBio transfer
+# PacBio external benchmark
 
-`prepare.py` validates the 148-sample source selection and writes the input manifest. `build_evaluation_groups.py` applies the specimen-based formal grouping and retains all 148 source records; the formal All, canonical and challenging scores use 131 BioSamples. No PacBio label is supplied to model fitting or selection.
+The evaluation includes 133 BioSamples: 48 canonical and 85 challenging. Each sample contributes 2,000 sampled 4-kb fragments.
 
-Classify the 2,000 sampled fragments per BioSample with `kraken2_array.slurm` and `summarize_kraken.slurm`. Extract official Evo2 7B layer `blocks.20.mlp.l3` embeddings with `embed_array.slurm`; `pack_embeddings.py` applies the core per-read L2 normalization and `transform_pca.py` uses training-only PCA transforms. The `infer_*.py` programs and their Slurm wrappers apply the stored full-core ONT models. `aggregate_method.slurm` averages the designated members, and `summarize.py` plus `project_table.py` produce the overall and metadata-rich BioProject tables. `wastewater_subtype_audit.py` supplies the specimen-stage check used to interpret wastewater transfer.
+## Reproduce the saturation figures
 
-The report files `pacbio_external_performance.tsv`, `pacbio_external_by_bioproject_wide.tsv` and `evaluation_groups.tsv` are included. `RUN_CONDITIONS.json`, `SCRIPTS_SHA256.tsv` and `DEPENDENCIES_SHA256.tsv` record the first completed panel run. The later genus ABMIL members record their implementation hash in each `COMPLETE.json`; the current package hashes are in the root `CODE_SHA256.tsv`. The embedding wrapper invokes the included, byte-identical embedding source from this package. Large sequence, taxonomy and embedding arrays are archived separately. See `test_time_saturation/README.md` for the shared read-index depth study.
+From the repository root, using the attention/reporting environment:
+
+```bash
+python pacbio_validation/scripts/external_benchmark/run.py
+```
+
+The command recalculates metrics from saved class probabilities, checks them against the reference results and writes both A/B figures under `reports/`.
+
+- [Evaluation manifest](metadata/evaluation_groups.tsv)
+- [Sample accessions](metadata/samples_publication.tsv)
+- [Matched-depth results](results/matched_depth/)
+- [Fixed-model test-time results](results/test_time/)
+
+## Evaluation panel
+
+| Environment | Canonical samples / projects | Challenging samples / projects |
+| --- | ---: | ---: |
+| Gut | 21 / 12 | 20 / 16 |
+| Marine | 19 / 17 | 21 / 5 |
+| Soil | 5 / 3 | 20 / 19 |
+| Wastewater | 3 / 1 | 19 / 14 |
+| Freshwater | 0 / 0 | 5 / 1 |
+
+Projects represented in multiple environments contribute to more than one row. Use `evaluation_panel` in the evaluation manifest to select each panel. Canonical macro-F1 averages its four observed classes; challenging macro-F1 averages all five classes. Both retain five-class model predictions.
+
+## Evaluation protocol
+
+Matched-depth evaluation applies ONT models trained at the corresponding PacBio fragment budget. Fixed-model evaluation uses models refitted on all 150 ONT core samples at 2,000 fragments and varies only the PacBio test input. Model fitting and preprocessing use ONT data.
+
+Figures show canonical as A and challenging as B. BioProject bootstrap intervals and paired-method comparisons are in `results/matched_depth/`.

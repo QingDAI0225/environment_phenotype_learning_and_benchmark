@@ -14,7 +14,7 @@
   "schema_version": 1,
   "synchronized_manuscript_and_fusion_sha256": {
     "embedding_results/method_benchmark_data_20260503/analyses/final_fusion_2000_v1/MAIN_TABLE_FUSION_COMPLETE.json": "ff8327986fcbbd92640bff44603d2db8f7de3dbb9ce050dcb6c6ff6afbb89d24",
-    "git_export/metagenomic_environment_benchmark_release/manuscript_outputs/tables/core_main_table_overleaf.tex": "fba9ae825b69ee349c92e53dc6f2658aebbfc8ba37dca548d601e1242468d01c",
+    "git_export/metagenomic_environment_benchmark_clean/manuscript_outputs/tables/core_main_table_overleaf.tex": "fba9ae825b69ee349c92e53dc6f2658aebbfc8ba37dca548d601e1242468d01c",
     "manuscript/figures/core_oof_confusion_matrices_current.tsv": "f9fc61228bcd500ce333550012baef7d7edadbc88d457d39ff5f4e6e5a388761",
     "manuscript/tables/core_main_table_current.tsv": "097a177c8d9fc1234c5ba29029ea76e8f2806962ac1fb838e9b2cbb2f4e9da58"
   },
@@ -51,15 +51,15 @@
     "shared_read_subset_sha256": "4d3400958de909a4044c270137d4524aa2d8c9d677a3bc6a8c61429d4b9022a5",
     "slurm_array_job_id": 58057357,
     "source_sha256": {
-      "git_export/metagenomic_environment_benchmark_release/manuscript_evaluation/test_time_saturation/aggregate.py": "a62dea7d260d4df5b069ea5a0d7cf022195fee7d08416e1adcf632410d036b14",
-      "git_export/metagenomic_environment_benchmark_release/manuscript_evaluation/test_time_saturation/run_taxonomy.py": "315a2f72b72a8cfc5c45b120e78e83dd7079c67b1ea0711ae92c20bb9ef5abe6"
+      "git_export/metagenomic_environment_benchmark_clean/manuscript_evaluation/test_time_saturation/aggregate.py": "a62dea7d260d4df5b069ea5a0d7cf022195fee7d08416e1adcf632410d036b14",
+      "git_export/metagenomic_environment_benchmark_clean/manuscript_evaluation/test_time_saturation/run_taxonomy.py": "315a2f72b72a8cfc5c45b120e78e83dd7079c67b1ea0711ae92c20bb9ef5abe6"
     }
   },
   "xgb_refit": {
     "accepted_old_f1": 0.9122897530658459,
     "corrected_saved_model_f1": 0.9057010785824346,
     "environment_lock": {
-      "path": "git_export/metagenomic_environment_benchmark_release/locks/taxonomy_ml_conda_explicit.txt",
+      "path": "git_export/metagenomic_environment_benchmark_clean/locks/taxonomy_ml_conda_explicit.txt",
       "sha256": "cf3c3b4f339af1eddaee2ec95f787ccbb87da67fa13ec85deaa1f5f1e0139c53"
     },
     "folds": {

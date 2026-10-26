@@ -1,0 +1,6 @@
+environment	canonical_biosamples	canonical_bioprojects	canonical_previous_biosamples	canonical_previous_bioprojects	challenging_biosamples	challenging_bioprojects	challenging_previous_biosamples	challenging_previous_bioprojects
+gut	21	12	20	11	20	16	20	17
+marine	19	17	20	18	21	5	20	4
+soil	5	3	4	3	20	19	20	20
+wastewater	3	1	3	1	19	14	19	14
+freshwater	0	0	0	0	5	1	5	1

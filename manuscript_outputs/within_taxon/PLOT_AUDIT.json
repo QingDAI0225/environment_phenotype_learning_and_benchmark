@@ -1,0 +1,18 @@
+{
+  "complete": true,
+  "script_sha256": "4b2542b2812a5cb68ad327b2788ca9e174a3eaa68487dfc846aba8b0062b38a6",
+  "table_sha256": {
+    "coverage_summary.tsv": "fa8bc917d4abfcefdd94ce573268b3747b20ab7e16dc33dd30ee335a7c6acba5",
+    "global_null.tsv": "7cfd9d4b05e734c63e64351b2fab90ca5a971eb1bee167313cda6174a19e051a",
+    "global_test.tsv": "0b884ec99a5b999e26bbe1199ce77d65082ca5ade1ab19d383fcabb6f8907e1c",
+    "group_metadata.tsv": "bcdcdb1c32fbe9d804192b75a43ffc2a9bb10fc38c3817f052073e57c73f56ff",
+    "per_map_plan_coverage.tsv": "5d48345b828da2a31de6de1e7c4f4cf07e246647ca121503d83699c24b41d9b3",
+    "per_taxon_results.tsv": "dacaf8fc5e82241d4164d34d8e3de14c1b46cecda53b615b0d49ad4985f77030",
+    "summary_statistics.tsv": "f8c38f1bdd46c002af8fbaf939dec35a679a44d48914fecd8828df6a18fc1b22"
+  },
+  "figure_sha256": {
+    "within_taxon_accuracy_abc_current.png": "9f31adab7312972d2180278493188c542da7ca1d7e772bca3ceee0b8bfc28487",
+    "within_taxon_accuracy_abc_current.pdf": "2c98a0f085c393b6ad1ba8da2a1a0505513513470f073490dd8822763f5ad9eb",
+    "within_taxon_accuracy_abc_current.svg": "4b16aa6b5bd2f4fadfb0d5d7f37cea98d30a33189d029e64ce256a13d5b60b32"
+  }
+}

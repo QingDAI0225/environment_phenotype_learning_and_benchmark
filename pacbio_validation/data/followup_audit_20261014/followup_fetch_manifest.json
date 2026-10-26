@@ -1,0 +1,39 @@
+[
+  {
+    "name": "SAMN41942391",
+    "url": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN41942391",
+    "status": 200,
+    "bytes": 3575,
+    "path": "SAMN41942391.xml",
+    "sha256": "96bd39bc88182db82e228002bf0ea231525cee3d96faea86362d1bf1079eb468"
+  },
+  {
+    "name": "copper_supplement",
+    "url": "https://www.frontiersin.org/articles/10.3389/fmars.2025.1661535/supplementary-material/10.3389_fmars.2025.1661535.s001.docx",
+    "error": "404 Client Error: Path not found for url: https://www.frontiersin.org/articles/10.3389/fmars.2025.1661535/supplementary-material/10.3389_fmars.2025.1661535.s001.docx"
+  },
+  {
+    "name": "SAMN48507310",
+    "url": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN48507310",
+    "status": 200,
+    "bytes": 3099,
+    "path": "SAMN48507310.xml",
+    "sha256": "25ff2403cb66e13c88f37bc166c593c459b580f6aa6efdf2af15f4d18dd6337d"
+  },
+  {
+    "name": "SAMN39834442",
+    "url": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN39834442",
+    "status": 200,
+    "bytes": 2973,
+    "path": "SAMN39834442.xml",
+    "sha256": "039d20944e315927e61b8750471f5bb3f02df61974360050fc06d5b4606d2950"
+  },
+  {
+    "name": "copper_jats",
+    "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2025.1661535/xml/nlm",
+    "status": 200,
+    "bytes": 89252,
+    "path": "copper_jats.xml",
+    "sha256": "5531126b7617cce8b0466311a7e6b2e8d0f1a8a0931adcd265bb1a7ab04e5a00"
+  }
+]

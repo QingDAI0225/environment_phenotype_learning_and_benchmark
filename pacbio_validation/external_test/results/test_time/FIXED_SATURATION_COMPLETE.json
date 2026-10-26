@@ -1,0 +1,39 @@
+{
+  "status": "complete",
+  "analysis": "fixed full-core ONT models; test-time read-depth saturation",
+  "methods": [
+    "xgb_family",
+    "enet_species",
+    "taxonomy_abmil_species",
+    "taxonomy_abmil_genus",
+    "evo2_abmil_3seed",
+    "evo2_abmil_10seed",
+    "gmm_anchor"
+  ],
+  "canonical_samples": 48,
+  "challenging_samples": 85,
+  "n_new_samples": 2,
+  "new_model_fits": 0,
+  "new_embeddings": 0,
+  "old_samples_reused": 148,
+  "old_prediction_rows_reused_exactly": 94276,
+  "source_old_predictions_sha256": "16ab6403ad7401d89daa605851034e72dc9510e52a31df2f9a78f4d05d5b30e5",
+  "predictions_sha256": "2ea55e3d59988f6b023308776ec4a4ae4822ffb442e9b2403358393ff2e422d0",
+  "summary_sha256": "69f5250906d683de5b0b11748513a23dbe07f6b8a1fb1c2c7dd301e960744a9c",
+  "evaluation_groups_sha256": "688ee8ee90168b5edeb9da64777281fd979214b557f9f36e0d450d9cdedf234e",
+  "png_sha256": "12fc915fb70597883e716ba9c9a1f8cf52198683ece2369191a50688aee5ce12",
+  "max_compatibility_error": 2.384185791015625e-06,
+  "display": "point-and-line A/B; no CI or SE shown",
+  "test_subsets_per_low_depth": 10,
+  "full_depth_subsets": 1,
+  "pdf_sha256": "f73ca2aae39881860f045fe6314c87f4bf289c867359c089a00382c6a2bfcce8",
+  "plotted_methods": [
+    "xgb_family",
+    "enet_species",
+    "taxonomy_abmil_genus",
+    "evo2_abmil_3seed",
+    "evo2_abmil_10seed",
+    "gmm_anchor"
+  ],
+  "figure_update": "genus is the sole taxonomy ABMIL rank; evaluated methods and scores retained"
+}

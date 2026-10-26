@@ -1,15 +1,16 @@
-\begin{table*}[htbp]
-\centering
-\caption{Observed and joint-permutation null performance of the within-taxon sequence probes. Each value weights the 29 taxon groups equally. Null intervals are the central 95\% of 5,000 complete-pipeline BioProject-label permutations, not confidence intervals. Held-out reads are balanced across environments within each fold, so accuracy equals BA here. The number of eligible environments and hence the chance rate can change under permutation. Evo2 was the prespecified primary test; TNF is a post hoc sequence control.}
-\label{tab:within_taxon_null}
-\fontsize{7}{8}\selectfont
-\setlength{\tabcolsep}{4pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
-\toprule
-Representation & Observed BA & Observed chance & Observed $\Delta$BA & Null BA, mean [95\%] & Null $\Delta$BA, mean [95\%] & One-sided $p$\\
-\midrule
-Evo2 embedding & 0.387 & 0.309 & 0.079 & 0.294 [0.219, 0.396] & 0.000 [-0.072, 0.097] & 0.058\\
-TNF (post hoc) & 0.451 & 0.309 & 0.142 & 0.293 [0.245, 0.349] & -0.002 [-0.042, 0.047] & 0.000\\
-\bottomrule
-\end{tabular*}
-\end{table*}
+\begin{tabular}{llrrr}
+\hline
+Representation & Summary & Observed & Null mean & One-sided $P$ \\
+\hline
+Evo2 & mean\_ba\_improvement & 0.1467 & 0.0036 & 0.0022 \\
+Evo2 & fraction\_taxa\_above\_chance & 1.0000 & 0.4743 & 0.0174 \\
+Evo2 & mean\_normalized\_improvement & 0.2159 & 0.0053 & 0.002 \\
+Evo2 & median\_normalized\_improvement & 0.2333 & 0.0015 & 0.0016 \\
+Evo2 & mean\_macro\_f1\_improvement & 0.1127 & -0.0240 & 0.0022 \\
+TNF & mean\_ba\_improvement & 0.1449 & 0.0025 & 0.0002 \\
+TNF & fraction\_taxa\_above\_chance & 0.8889 & 0.4708 & 0.0216 \\
+TNF & mean\_normalized\_improvement & 0.2109 & 0.0035 & 0.0002 \\
+TNF & median\_normalized\_improvement & 0.1778 & 0.0002 & 0.0002 \\
+TNF & mean\_macro\_f1\_improvement & 0.1141 & -0.0234 & 0.0002 \\
+\hline
+\end{tabular}

@@ -1,0 +1,33 @@
+{
+  "audit_date": "2026-10-13",
+  "frozen_labels_modified": false,
+  "predictions_used": false,
+  "targeted_user_samples": 10,
+  "additional_selected_samples": 3,
+  "selected_metadata_scan": 148,
+  "selected_not_individually_readjudicated": 135,
+  "source_hashes": {
+    "pacbio_validation/data/panel_20_per_environment/selected_biosamples.tsv": "e40db18df59ab6487fe8cd5c4605f5af83173885f1a75e06ff1cf8b329035639",
+    "pacbio_validation/external_test/evaluation_groups.tsv": "8e1fa6583f544f9adab1fb0bbd31cd391390a84fd2371f76feea2aa17028e3e7",
+    "pacbio_validation/data/screen_20261005/download_sample_metadata.tsv": "eb313c6c1946272f0f23040f1aa3ff13d97d740c3bb599cfe18dbfdac7e2b0ab",
+    "pacbio_validation/data/screen_20261005/final_confirmed_samples.tsv": "b0193d00bd660e651f417bea0162e4a3ae09bdbdf1b2d26bb0f1c9576681a0df",
+    "pacbio_validation/build_candidate_tables.py": "1c905ad77c79c1a4ac03e92247dec9bc98134e53aa4f5daf46c585568b6d0070",
+    "pacbio_validation/build_final_confirmed_register.py": "9294fda486e7298d34e5c90eb0da6ae829bd4b8ab49c88bbdbaeb09aa334cf7b",
+    "pacbio_validation/external_test/build_evaluation_groups.py": "ea7fd31bb40f250d41ddcdbbd5b42d21e3e6f78e63f69fc20c4af3c7ef21a845"
+  },
+  "outputs": {
+    "targeted_grouping_review.tsv": "5bccee9a17d7ecbd36d78dcc2cbdf0a9d2b62de46be6f390a1e2977ff2d98294",
+    "selected_148_metadata_scan.tsv": "1ff07c43377c6aa8e9fa24cd833718153f7ec727f1cb86417d3db654e0e79a39",
+    "human_host_typo_affected_register.tsv": "6147e7085a485673d6526dd82ca2c11285789bca2efd7d86b46713970ee73c0c",
+    "fresh_ena_metadata.tsv": "0354d615c7e92645affd2fb3a4ed628820d35e7422320a7d63730cad7628893e",
+    "audit_report.txt": "2ae3c3f5c57e535e3d00c5c4d84b39221d7be604ffeca9149b36df182a28bda9"
+  },
+  "target_status_counts": {
+    "confirmed_rule_conflict": 3,
+    "rule_definition_required": 2,
+    "insufficient_grouping_evidence": 3,
+    "confirmed_classifier_error": 1,
+    "composite_specimen_evidence_supported": 1
+  },
+  "remaining_uncertainty": "Water-layer definition, forest-soil treatment history, intervention criteria and treatment mapping, and copper-associated seawater collection context remain unresolved. No unresolved sample is automatically relabeled challenging."
+}

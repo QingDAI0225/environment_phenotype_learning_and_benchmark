@@ -12,7 +12,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-PROJECT = Path(__file__).resolve().parents[3]
+PROJECT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[3])))
 ANALYSIS = PROJECT / "embedding_results/method_benchmark_data_20260503/analyses/taxonomy_pinned_kraken_reproduction_v1/classified_fraction/nested_coverage"
 SOURCE = ANALYSIS / "new_corrected/kraken2_rank_classified_fraction_by_environment.tsv"
 AUDIT = ANALYSIS / "NESTED_COVERAGE_AUDIT.json"

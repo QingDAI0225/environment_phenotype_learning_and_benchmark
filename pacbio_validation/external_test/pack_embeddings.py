@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[4])))
 OUT = ROOT / "pacbio_validation/external_test"
 MANIFEST = OUT / "taxonomy/kraken2_frag4000_biosample_manifest.tsv"
 EMBEDDINGS = OUT / "embedding/blocks20_mlp_l3/frag4000_pacbio2000/output_batch32"

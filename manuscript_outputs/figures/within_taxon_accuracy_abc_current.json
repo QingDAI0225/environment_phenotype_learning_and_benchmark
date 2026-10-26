@@ -1,27 +1,7 @@
 {
-  "accuracy_equals_balanced_accuracy": true,
-  "common_script_sha256": "023120e47f68b6b1d3e95da130879ab8a231bb961548845f1bb36a2fe6759738",
-  "group_order": [
-    "Family ancestor",
-    "Genus ancestor",
-    "Exact genus taxid",
-    "Exact species taxid"
-  ],
-  "input_sha256": {
-    "embedding_results/method_benchmark_data_20260503/analyses/within_kraken_taxon_project_nested_v1/c_grid_decade_11pt_v1/joint_project_permutation/tnf_joint_null_5000/FINAL_AUDIT.json": "fb9a207de135fcf06bb8da429b53abe1a9201a5e92c3e86eb9ecdf16b0f70e4d",
-    "embedding_results/method_benchmark_data_20260503/analyses/within_kraken_taxon_project_nested_v1/c_grid_decade_11pt_v1/joint_project_permutation/tnf_joint_null_5000/global_null.tsv": "5ec45aa7fcf652904d1422d3b95b68c4de4564cb40e06f68a9c4ba4c68c63422",
-    "embedding_results/method_benchmark_data_20260503/analyses/within_kraken_taxon_project_nested_v1/c_grid_decade_11pt_v1/joint_project_permutation/tnf_joint_null_5000/global_test.tsv": "e5e9f171ea99899e7e5e909be42171cffd1bca1c0b5cbd901e72f7a93f31fce0",
-    "embedding_results/method_benchmark_data_20260503/analyses/within_kraken_taxon_project_nested_v1/c_grid_decade_11pt_v1/outer_fold_performance.tsv": "338f1d8b94f07e30965b77842ae380c287154d84036c5f2f3d69f2c7fef3bbe1",
-    "embedding_results/method_benchmark_data_20260503/analyses/within_kraken_taxon_project_nested_v1/summary.tsv": "4747fab6b8c79ed5af8a701788a17113099e01349842b55feb11446c7a8ca959",
-    "git_export/metagenomic_environment_benchmark_release/manuscript_outputs/within_taxon/permutation_5000_global_null.tsv": "531079123d342fe2ddc7f8775c725772587ffc7cfa3a9cba1990817d092de779",
-    "git_export/metagenomic_environment_benchmark_release/manuscript_outputs/within_taxon/permutation_5000_global_test.tsv": "f89edc8252d95fa2b0fc3e90f4b31d9b2c23dee8877c9b2eeeb26b12c116723a",
-    "manuscript/tables/within_taxon_null_per_taxon_current.tsv": "e1bd5e6b0d1e4e6c02aafb49ec7a79c9ff72e9455214d91951c8082dad30c294",
-    "manuscript/tables/within_taxon_null_performance_current.json": "0eb5a08e8eb63c56a177c4bb240719e7a9f3db3e164a1c5b2a45790872841bc6",
-    "reference/kraken2/k2_pluspfp_full_20260226/ktaxonomy.tsv": "741efad4c1f6a57e191de17e5312c2b7cfaed795437581f54bc0485826c4509b"
-  },
-  "metric": "accuracy",
-  "n_taxa": 29,
-  "null_point": "Separate Evo2 and TNF per-taxon mean BA minus permutation-specific 1/K",
-  "order_within_group": "descending Evo2 metric minus 1/K",
-  "script_sha256": "df7037e6d26b951fb192f3cde5917197c4727b1c0f8ea49167374d977858b710"
+  "complete": true,
+  "n_groups": 9,
+  "n_permutations": 5000,
+  "data_sha256": "dacaf8fc5e82241d4164d34d8e3de14c1b46cecda53b615b0d49ad4985f77030",
+  "global_test_sha256": "0b884ec99a5b999e26bbe1199ce77d65082ca5ade1ab19d383fcabb6f8907e1c"
 }

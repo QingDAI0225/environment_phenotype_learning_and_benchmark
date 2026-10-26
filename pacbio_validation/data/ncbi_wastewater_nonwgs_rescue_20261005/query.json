@@ -1,0 +1,10 @@
+{
+  "query": "PACBIO_SMRT[Platform] AND METAGENOMIC[Source] AND (wastewater[Title] OR sludge[Title] OR digester[Title]) NOT WGS[Strategy]",
+  "experiment_count": 755,
+  "retrieved_utc": "2026-10-05T18:11:29.693644+00:00",
+  "endpoints": [
+    "ESearch",
+    "EFetch runinfo",
+    "EFetch XML"
+  ]
+}

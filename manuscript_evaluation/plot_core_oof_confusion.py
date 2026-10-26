@@ -18,7 +18,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[3])))
 ANALYSES = ROOT / 'embedding_results/method_benchmark_data_20260503/analyses'
 CLASSES = ('Freshwater', 'Gut', 'Marine', 'Soil', 'Wastewater')
 SHORT = ('F', 'G', 'M', 'S', 'W')
@@ -101,7 +101,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--analyses-root', type=Path, default=ANALYSES)
     parser.add_argument('--output-prefix', type=Path,
-                        default=ROOT / 'manuscript/figures/core_oof_confusion_matrices_current')
+                        default=Path(__file__).resolve().parents[1] / 'manuscript_outputs/figures/core_oof_confusion_matrices_current')
     args = parser.parse_args()
     a = args.analyses_root
     tax = a / 'taxonomy_pinned_kraken_reproduction_v1/performance'
@@ -119,18 +119,6 @@ def main():
         ('Evo2 K-means + XGBoost', predictions([a / 'kmeans_xgb_reproduction_v1/results/predictions.tsv'],
                                                sample='biosample_accession')),
     ]
-    fusion = a / 'final_fusion_2000_v1/genus/xgb'
-    fusion_paths = sorted(fusion.glob('outer_fold_*/outer_predictions.tsv'))
-    if len(fusion_paths) == 6 and all((p.parent / 'COMPLETE.json').is_file() for p in fusion_paths):
-        for policy, name in (('feature', 'XGBoost feature fusion'),
-                             ('probability', 'XGBoost probability fusion')):
-            panels.append((name, predictions(fusion_paths, fold='fold', policy=policy)))
-    abmil_fusion = a / 'final_fusion_2000_v1/genus/abmil'
-    abmil_paths = sorted(abmil_fusion.glob('outer_fold_*/outer_predictions.tsv'))
-    if len(abmil_paths) == 6 and all((p.parent / 'COMPLETE.json').is_file() for p in abmil_paths):
-        for policy, name in (('feature', 'ABMIL feature fusion'),
-                             ('probability', 'ABMIL probability fusion')):
-            panels.append((name, predictions(abmil_paths, policy=policy)))
     reference = None
     matrices = []
     for name, values in panels:
@@ -155,11 +143,11 @@ def main():
 
     expected = {
         'Family XGBoost': float(next(row['macro_f1'] for row in
-                                   tsv(ROOT / 'manuscript/tables/core_main_table_current.tsv')
+                                   tsv(Path(__file__).resolve().parents[1] / 'manuscript_outputs/tables/core_main_table_current.tsv')
                                    if row['method'] == 'Taxonomy family + XGBoost')),
         'Species elastic net': 0.973319,
         'Genus ABMIL (3 seeds)': float(next(row['macro_f1'] for row in
-                                         tsv(ROOT / 'manuscript/tables/core_main_table_current.tsv')
+                                         tsv(Path(__file__).resolve().parents[1] / 'manuscript_outputs/tables/core_main_table_current.tsv')
                                          if row['method'] == 'Taxonomy genus + ABMIL')),
         'Evo2 ABMIL (3 seeds)': 0.9269194564879968,
         'Evo2 ABMIL (10 seeds)': 0.9669398398211957,
@@ -169,21 +157,6 @@ def main():
     for name, matrix in matrices:
         if name in expected and abs(macro_f1(matrix) - expected[name]) > 1e-5:
             raise ValueError(f'Main-table macro F1 mismatch: {name}: {macro_f1(matrix)} vs {expected[name]}')
-    fusion_table = a / 'final_fusion_2000_v1/genus/main_table_fusion_2000.tsv'
-    fusion_complete = a / 'final_fusion_2000_v1/genus/MAIN_TABLE_FUSION_COMPLETE.json'
-    if fusion_complete.is_file():
-        if not fusion_table.is_file():
-            raise ValueError('Fusion completion exists without the main table')
-        names = {('xgb', 'feature'): 'XGBoost feature fusion',
-                 ('xgb', 'probability'): 'XGBoost probability fusion',
-                 ('abmil', 'feature'): 'ABMIL feature fusion',
-                 ('abmil', 'probability'): 'ABMIL probability fusion'}
-        matrix_f1 = {name: macro_f1(matrix) for name, matrix in matrices}
-        for row in tsv(fusion_table):
-            name = names[(row['model'], row['fusion'])]
-            if name not in matrix_f1 or abs(matrix_f1[name] - float(row['macro_f1'])) > 1e-10:
-                raise ValueError(f'Fusion matrix/main-table macro F1 mismatch: {name}')
-
     for name, matrix in matrices:
         if not np.allclose(matrix.sum(axis=1), 30):
             raise ValueError(f'Each true-class row must sum to 30: {name}')
@@ -233,7 +206,7 @@ def main():
     audit = {'definition': 'Six-fold pooled OOF counts, 30 BioSamples per true class; LDA averages nine protocol model matrices',
              'models': {name: macro_f1(matrix) for name, matrix in matrices},
              'lda_mean_model_f1': lda_model_mean_f1,
-             'fusion_main_table_checked': fusion_complete.is_file()}
+             'scope': 'current non-fusion manuscript'}
     out.with_suffix('.json').write_text(json.dumps(audit, indent=2) + '\n')
     print(json.dumps(audit, indent=2))
 

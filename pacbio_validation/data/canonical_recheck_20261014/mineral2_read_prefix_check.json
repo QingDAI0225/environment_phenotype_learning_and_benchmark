@@ -1,0 +1,14 @@
+{
+  "panel": "canonical_candidate",
+  "environment": "soil",
+  "bioproject": "PRJEB108436",
+  "biosample": "SAMEA122182861",
+  "run": "ERR17228982",
+  "url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR172/082/ERR17228982/ERR17228982.fastq.gz",
+  "tested_reads": 6484,
+  "qualifying_reads": 2000,
+  "first_header": "@ERR17228982.1 m64204e_240229_144655/67",
+  "result": "passes_read_count_and_length",
+  "error": "",
+  "checker_source_sha256": "1bf8b36348b7c04264b9468d21fff84c4a68428b23439fb69f846e74497521fc"
+}

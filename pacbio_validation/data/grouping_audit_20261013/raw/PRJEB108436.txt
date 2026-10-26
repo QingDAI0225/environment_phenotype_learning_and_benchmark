@@ -1,0 +1,51 @@
+<PROJECT_SET>
+<PROJECT accession="PRJEB108436" alias="e449522d-46fb-41ce-99ea-d06c7b21be72" center_name="Uppsala University">
+  <IDENTIFIERS>
+    <PRIMARY_ID>PRJEB108436</PRIMARY_ID>
+    <SECONDARY_ID>ERP189270</SECONDARY_ID>
+    <SUBMITTER_ID namespace="Uppsala University">e449522d-46fb-41ce-99ea-d06c7b21be72</SUBMITTER_ID>
+  </IDENTIFIERS>
+  <NAME>Metabarcoding vs Metagenokmics</NAME>
+  <TITLE>Fungal species communities detected from eDNA are highly dependent on primer choice and sequencing approach </TITLE>
+  <DESCRIPTION>This dataset contains high-throughput sequencing data generated to compare fungal community composition in soil environmental DNA (eDNA) using two metabarcoding primer pairs (ITS1ngs-LR5 and ITS9MUNngs-TW14ngs) and a shot gun sequencing approach. The purpose of this ENA dataset is to provide raw sequence data supporting a methodological comparison of metabarcoding and metagenomics for fungal diversity assessment, with a focus on ITS2-based taxonomic annotation.
+
+The dataset enables evaluation of how sequencing strategy and primer choice influence recovered fungal diversity, taxonomic composition, and species hypotheses detection. It includes raw reads from all approaches applied to the same soil samples, allowing reproducibility of analyses and future methodological benchmarking. These data can be reused for comparative studies, primer evaluation, bioinformatic pipeline testing, and broader investigations of soil fungal diversity.</DESCRIPTION>
+  <SUBMISSION_PROJECT>
+    <SEQUENCING_PROJECT/>
+  </SUBMISSION_PROJECT>
+  <PROJECT_LINKS>
+    <PROJECT_LINK>
+      <XREF_LINK>
+        <DB>ENA-SUBMISSION</DB>
+        <ID>ERA35762370</ID>
+      </XREF_LINK>
+    </PROJECT_LINK>
+    <PROJECT_LINK>
+      <XREF_LINK>
+        <DB>ENA-FASTQ-FILES</DB>
+        <ID><![CDATA[https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJEB108436&result=read_run&fields=run_accession,fastq_ftp,fastq_md5,fastq_bytes]]></ID>
+      </XREF_LINK>
+    </PROJECT_LINK>
+    <PROJECT_LINK>
+      <XREF_LINK>
+        <DB>ENA-SUBMITTED-FILES</DB>
+        <ID><![CDATA[https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJEB108436&result=read_run&fields=run_accession,submitted_ftp,submitted_md5,submitted_bytes,submitted_format]]></ID>
+      </XREF_LINK>
+    </PROJECT_LINK>
+  </PROJECT_LINKS>
+  <PROJECT_ATTRIBUTES>
+    <PROJECT_ATTRIBUTE>
+      <TAG>ENA-STATUS</TAG>
+      <VALUE>PUBLIC</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>ENA-FIRST-PUBLIC</TAG>
+      <VALUE>2026-09-01</VALUE>
+    </PROJECT_ATTRIBUTE>
+    <PROJECT_ATTRIBUTE>
+      <TAG>ENA-LAST-UPDATE</TAG>
+      <VALUE>2026-09-01</VALUE>
+    </PROJECT_ATTRIBUTE>
+  </PROJECT_ATTRIBUTES>
+</PROJECT>
+</PROJECT_SET>

@@ -1,0 +1,22 @@
+{
+  "n_groups": 9,
+  "n_unique_candidate_reads": 17318,
+  "n_candidate_biosamples": 147,
+  "n_candidate_projects": 40,
+  "group_pairs": 36,
+  "pairs_sharing_reads": 0,
+  "pairs_sharing_biosamples": 36,
+  "pairs_sharing_projects": 36,
+  "n_accepted_maps": 5000,
+  "n_rejected_maps": 36781,
+  "n_distinct_proposals": 41781,
+  "acceptance_fraction": 0.11967162107177903,
+  "convergence_warnings": {
+    "evo2": 0,
+    "tnf": 0
+  },
+  "read_budgets": {
+    "10/5": 5,
+    "35/15": 4
+  }
+}

@@ -1,0 +1,10 @@
+taxid	taxon_name	rank	cohort	n_exact_reads	n_biosamples	n_projects	environments	n_environments	train_reads_per_environment	test_reads_per_environment	n_outer_splits	train_reads_per_outer_split	train_biosamples_min	train_biosamples_max	train_bioprojects_min	train_bioprojects_max	test_reads_per_outer_split	test_biosamples_min	test_biosamples_max	test_bioprojects_min	test_bioprojects_max
+237	Flavobacterium	G	panel	280	86	32	Freshwater,Marine,Soil,Wastewater	4	10	5	3	40	27	31	12	12	20	11	12	4	4
+239	Flavobacterium sp.	S	broad	218	49	20	Freshwater,Marine,Wastewater	3	10	5	3	30	18	22	9	9	15	6	8	3	3
+286	Pseudomonas	G	panel	1999	124	39	Freshwater,Marine,Soil,Wastewater	4	35	15	4	140	50	54	12	12	60	17	20	4	4
+374	Bradyrhizobium	G	broad	418	72	28	Freshwater,Soil,Wastewater	3	10	5	3	30	18	19	9	9	15	6	9	3	3
+543	Enterobacteriaceae	F	broad	311	73	31	Freshwater,Marine,Wastewater	3	10	5	3	30	18	19	9	9	15	7	8	3	3
+562	Escherichia coli	S	broad	8263	100	33	Freshwater,Gut,Wastewater	3	35	15	3	105	19	24	9	9	45	5	10	3	3
+573	Klebsiella pneumoniae	S	panel	3763	78	24	Freshwater,Gut,Wastewater	3	35	15	4	105	19	23	9	9	45	8	11	3	3
+1883	Streptomyces	G	panel	1618	123	37	Freshwater,Marine,Soil,Wastewater	4	35	15	4	140	47	50	12	12	60	12	18	4	4
+80864	Comamonadaceae	F	panel	448	84	28	Freshwater,Soil,Wastewater	3	10	5	5	30	19	22	9	9	15	6	10	3	3

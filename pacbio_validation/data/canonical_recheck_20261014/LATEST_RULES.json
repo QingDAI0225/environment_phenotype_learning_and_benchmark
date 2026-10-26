@@ -1,0 +1,10 @@
+{
+  "date": "2026-10-14",
+  "status": "recommendations_only_not_applied",
+  "scope": "13 selected flagged/reviewed samples plus 2 addition/replacement candidates; not a completed independent re-audit of all 148 samples",
+  "marine_depth_required": false,
+  "agricultural_soil_allowed": true,
+  "human_gut_rule": "host identity; do not selectively use FMT as a challenge criterion",
+  "forest_pool_recommendation": "Allow ordinary within-site horizon compositing; confirm it was not a foreign-material mixture or other manipulation. User pooling preference has not been explicitly answered.",
+  "frozen_grouping_or_predictions_modified": false
+}

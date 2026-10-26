@@ -1,0 +1,11 @@
+run_accession	study_accession	fastq_ftp	submitted_ftp	submitted_format	submitted_file_role	bam_ftp	read_count	base_count
+DRR844396	PRJDB39835	ftp.sra.ebi.ac.uk/vol1/fastq/DRR844/DRR844396/DRR844396_subreads.fastq.gz					4000357	25735125261
+DRR844398	PRJDB39835	ftp.sra.ebi.ac.uk/vol1/fastq/DRR844/DRR844398/DRR844398_subreads.fastq.gz					3691392	26776788977
+DRR844399	PRJDB39835	ftp.sra.ebi.ac.uk/vol1/fastq/DRR844/DRR844399/DRR844399_subreads.fastq.gz					4228598	29091725896
+DRR844391	PRJDB39835	ftp.sra.ebi.ac.uk/vol1/fastq/DRR844/DRR844391/DRR844391_subreads.fastq.gz					2498852	20541531146
+DRR844393	PRJDB39835	ftp.sra.ebi.ac.uk/vol1/fastq/DRR844/DRR844393/DRR844393_subreads.fastq.gz					2468425	23145099885
+DRR844397	PRJDB39835	ftp.sra.ebi.ac.uk/vol1/fastq/DRR844/DRR844397/DRR844397_subreads.fastq.gz					4248822	26817703626
+DRR844390	PRJDB39835	ftp.sra.ebi.ac.uk/vol1/fastq/DRR844/DRR844390/DRR844390_subreads.fastq.gz					4129328	28537696224
+DRR844392	PRJDB39835	ftp.sra.ebi.ac.uk/vol1/fastq/DRR844/DRR844392/DRR844392_subreads.fastq.gz					2255656	22189802701
+DRR844394	PRJDB39835	ftp.sra.ebi.ac.uk/vol1/fastq/DRR844/DRR844394/DRR844394_subreads.fastq.gz					2986297	23252464457
+DRR844395	PRJDB39835	ftp.sra.ebi.ac.uk/vol1/fastq/DRR844/DRR844395/DRR844395_subreads.fastq.gz					2815587	20934931805

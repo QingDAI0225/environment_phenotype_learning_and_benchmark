@@ -1,0 +1,38 @@
+Bootstrap: docker
+From: nvidia/cuda:12.9.1-cudnn-devel-ubuntu22.04
+
+%post
+    set -eux
+
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update
+    apt-get install -y --no-install-recommends \
+        python3.11 python3.11-venv python3.11-dev python3.11-distutils \
+        build-essential cmake ninja-build git wget curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+    ln -sf /usr/bin/python3.11 /usr/local/bin/python3
+    ln -sf /usr/bin/python3.11 /usr/bin/python
+
+    wget https://bootstrap.pypa.io/get-pip.py -O /tmp/get-pip.py
+    python3 /tmp/get-pip.py
+    rm /tmp/get-pip.py
+
+    export PIP_NO_CACHE_DIR=1
+    export TMPDIR=/tmp
+    python3 -m pip install --no-cache-dir --upgrade pip setuptools wheel packaging
+    python3 -m pip install --no-cache-dir torch==2.7.1 torchvision==0.22.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cu128
+    MAX_JOBS=4 python3 -m pip install --no-cache-dir flash-attn==2.8.0.post2 --no-build-isolation
+    python3 -m pip install --no-cache-dir evo2 biopython pandas numpy
+
+%environment
+    export CUDA_HOME=/usr/local/cuda
+    export PATH="$CUDA_HOME/bin:/usr/local/bin:$PATH"
+    export LD_LIBRARY_PATH="$CUDA_HOME/lib64:/usr/local/lib:$LD_LIBRARY_PATH"
+    export PYTHONUNBUFFERED=1
+
+%labels
+    Description "Evo2 7B light container without Transformer Engine"
+
+%runscript
+    exec "$@"

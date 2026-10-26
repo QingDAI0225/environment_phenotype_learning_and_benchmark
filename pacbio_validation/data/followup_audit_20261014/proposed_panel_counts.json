@@ -1,0 +1,71 @@
+{
+  "status": "planned_not_applied",
+  "moves": {
+    "SAMEA114493751": "challenging",
+    "SAMN61046828": "canonical",
+    "SAMEA122182863": "canonical"
+  },
+  "add_challenging": [
+    "SAMN39834442",
+    "SAMN41942391"
+  ],
+  "copper": "retain_canonical",
+  "mineral2": "not_in_primary_counts; if added canonical soil increases to 6 samples / 3 projects",
+  "rows": [
+    {
+      "environment": "gut",
+      "canonical_biosamples": 21,
+      "canonical_bioprojects": 12,
+      "canonical_previous_biosamples": 20,
+      "canonical_previous_bioprojects": 11,
+      "challenging_biosamples": 20,
+      "challenging_bioprojects": 16,
+      "challenging_previous_biosamples": 20,
+      "challenging_previous_bioprojects": 17
+    },
+    {
+      "environment": "marine",
+      "canonical_biosamples": 19,
+      "canonical_bioprojects": 17,
+      "canonical_previous_biosamples": 20,
+      "canonical_previous_bioprojects": 18,
+      "challenging_biosamples": 21,
+      "challenging_bioprojects": 5,
+      "challenging_previous_biosamples": 20,
+      "challenging_previous_bioprojects": 4
+    },
+    {
+      "environment": "soil",
+      "canonical_biosamples": 5,
+      "canonical_bioprojects": 3,
+      "canonical_previous_biosamples": 4,
+      "canonical_previous_bioprojects": 3,
+      "challenging_biosamples": 20,
+      "challenging_bioprojects": 19,
+      "challenging_previous_biosamples": 20,
+      "challenging_previous_bioprojects": 20
+    },
+    {
+      "environment": "wastewater",
+      "canonical_biosamples": 3,
+      "canonical_bioprojects": 1,
+      "canonical_previous_biosamples": 3,
+      "canonical_previous_bioprojects": 1,
+      "challenging_biosamples": 19,
+      "challenging_bioprojects": 14,
+      "challenging_previous_biosamples": 19,
+      "challenging_previous_bioprojects": 14
+    },
+    {
+      "environment": "freshwater",
+      "canonical_biosamples": 0,
+      "canonical_bioprojects": 0,
+      "canonical_previous_biosamples": 0,
+      "canonical_previous_bioprojects": 0,
+      "challenging_biosamples": 5,
+      "challenging_bioprojects": 1,
+      "challenging_previous_biosamples": 5,
+      "challenging_previous_bioprojects": 1
+    }
+  ]
+}

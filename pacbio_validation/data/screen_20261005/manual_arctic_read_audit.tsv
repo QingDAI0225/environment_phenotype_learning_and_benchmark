@@ -1,0 +1,2 @@
+bioproject	biosample	run	original_filename	fastq_url	first_header	tested_reads	qualifying_reads	result
+PRJNA1456484	SAMN57408499	SRR38223762	CBB05All.HiFi_reads.fastq.gz	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR382/062/SRR38223762/SRR38223762_subreads.fastq.gz	@SRR38223762.1 m84172_250630_085950_s1/236785526/ccs/1	2070	2000	passes_read_count_and_length

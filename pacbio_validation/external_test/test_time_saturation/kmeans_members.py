@@ -10,8 +10,8 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[3]
-CODE = ROOT / "git_export/metagenomic_environment_benchmark_release/challenging_panel"
+ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[5])))
+CODE = Path(__file__).resolve().parents[3] / 'fullcore_refit'
 sys.path.insert(0, str(CODE))
 from common import ENVIRONMENTS, read_tsv, sha256_file, write_json, write_tsv  # noqa: E402
 from embedding_baseline_member import kmeans_features  # noqa: E402

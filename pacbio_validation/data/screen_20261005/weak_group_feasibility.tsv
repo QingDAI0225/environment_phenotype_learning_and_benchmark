@@ -1,0 +1,4 @@
+panel	environment	initial_biosamples	initial_bioprojects	metadata_supported_biosamples	metadata_supported_bioprojects	needs_review_biosamples	needs_review_bioprojects	excluded_biosamples	excluded_bioprojects	optimistic_remaining_biosamples	optimistic_remaining_bioprojects	target_biosamples	target_bioprojects	assessment
+canonical	soil	15	10	4	3	5	5	6	2	9	8	14	9	current_pool_below_target_even_if_all_review_rows_pass
+challenging	marine	56	4	56	4	0	0	0	0	56	4	30	4	metadata_feasible_pending_actual_read_counts
+challenging	wastewater	33	21	19	11	6	3	8	7	25	14	30	4	current_pool_below_target_under_wwtp_source_definition
