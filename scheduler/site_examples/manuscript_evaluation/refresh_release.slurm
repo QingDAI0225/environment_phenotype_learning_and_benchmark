@@ -19,6 +19,7 @@ export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 MKL_N
 
 "$PYTHON" "$EVALUATION/build_manuscript_results.py"
 "$PYTHON" "$EVALUATION/summarize_core_oof_confusion.py"
+"$PYTHON" "$EVALUATION/plot_core_oof_confusion.py"
 "$PYTHON" "$EVALUATION/export_overleaf_core_table.py"
 "$PYTHON" "$EVALUATION/test_time_saturation/aggregate.py"
 "$PYTHON" "$EVALUATION/collect_manuscript_outputs.py"

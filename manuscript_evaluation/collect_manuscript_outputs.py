@@ -87,6 +87,7 @@ def main() -> None:
         copy_result(source, Path("tables") / source.name, records, "within_taxon")
     for name in (
         "core_main_macro_f1_current.pdf", "core_main_macro_f1_current.png",
+        "core_oof_confusion_matrices_current.pdf", "core_oof_confusion_matrices_current.png",
         "matched_retraining_fragment_depth_saturation_current.pdf",
         "matched_retraining_fragment_depth_saturation_current.png",
         "matched_retraining_fragment_depth_saturation_current.tsv",
