@@ -4,6 +4,6 @@
 
 `summarize_core_oof_confusion.py` tabulates pooled held-out counts in `manuscript_outputs/tables/core_oof_confusion_matrices_current.tsv`. `test_time_saturation/aggregate.py` scores the ONT fixed-model test-time series. Outputs are confined to this repository's `manuscript_outputs/`.
 
-Run `python manuscript_evaluation/plot_core_oof_confusion.py` from the repository root to regenerate the confusion matrix figure in PDF and PNG from the packaged TSV.
+From the repository root, run `python manuscript_evaluation/plot_core_oof_confusion.py --output-prefix ../core_oof_confusion/core_oof_confusion_matrices_current` to render the PDF and PNG from the packaged TSV.
 
 Use `reproduce.py core` followed by `reproduce.py ont-test-time`. Raw prediction assets are located through `BENCHMARK_WORKSPACE`. Existing frozen outputs can be inspected without those assets. Within-taxon plotting scripts reuse the frozen probe and joint-null results.

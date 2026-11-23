@@ -71,7 +71,8 @@ def plot(table, prefix):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=TABLE)
-    parser.add_argument("--output-prefix", type=Path, default=OUTPUTS / "figures" / STEM)
+    parser.add_argument("--output-prefix", type=Path, required=True,
+                        help="Destination path without an extension")
     args = parser.parse_args()
     plot(args.input, args.output_prefix)
 
