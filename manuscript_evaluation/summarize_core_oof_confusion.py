@@ -1,27 +1,22 @@
 #!/usr/bin/env python3
-"""Plot accepted 2,000-read six-fold OOF confusion matrices.
+"""Tabulate six-fold out-of-fold confusion counts at 2,000 reads.
 
 Cells show pooled held-out BioSample counts across six folds; each true-class
 row sums to 30. LDA cells average the nine protocol model matrices.
-Macro F1 for each single model is calculated from the displayed matrix.
+Macro F1 for each single model is calculated from its confusion matrix.
 """
 from __future__ import annotations
 
 import argparse
 import csv
-import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt
 import numpy as np
 
 ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[3])))
 ANALYSES = ROOT / 'embedding_results/method_benchmark_data_20260503/analyses'
 CLASSES = ('Freshwater', 'Gut', 'Marine', 'Soil', 'Wastewater')
-SHORT = ('F', 'G', 'M', 'S', 'W')
 
 
 def tsv(path):
@@ -101,13 +96,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--analyses-root', type=Path, default=ANALYSES)
     parser.add_argument('--output-prefix', type=Path,
-                        default=Path(__file__).resolve().parents[1] / 'manuscript_outputs/figures/core_oof_confusion_matrices_current')
+                        default=Path(__file__).resolve().parents[1] / 'manuscript_outputs/tables/core_oof_confusion_matrices_current')
     args = parser.parse_args()
     a = args.analyses_root
     tax = a / 'taxonomy_pinned_kraken_reproduction_v1/performance'
     xgb_current = a / 'final_test_time_saturation_v1/xgb'
     seed10 = a / 'environment_attention_optuna_expanded56_v2/embedding_seed10_saturation/saturation_units'
-    panels = [
+    models = [
         ('Family XGBoost', predictions(sorted(xgb_current.glob('outer_fold_*/predictions.tsv')),
                                        depth=2000, replicate=1)),
         ('Species elastic net', predictions([tax / 'elastic_net_species_oof_predictions.tsv'],
@@ -121,7 +116,7 @@ def main():
     ]
     reference = None
     matrices = []
-    for name, values in panels:
+    for name, values in models:
         matrix, identity = confusion(values, reference)
         if reference is None:
             reference = identity
@@ -173,42 +168,7 @@ def main():
                     writer.writerow((name, truth, predicted, f'{matrix[i, j]:.12g}',
                                      matrix[i, j] / 30, macro_f1(matrix),
                                      lda_model_mean_f1 if name == 'Evo2 K-means + LDA' else macro_f1(matrix)))
-    n_cols = 5 if len(matrices) > 12 else 4
-    n_rows = int(np.ceil(len(matrices) / n_cols))
-    fig, axes = plt.subplots(n_rows, n_cols, figsize=(4 * n_cols, 4.05 * n_rows), constrained_layout=True)
-    fig.set_constrained_layout_pads(w_pad=0.035, h_pad=0.035, wspace=0.04, hspace=0.08)
-    for ax, (name, matrix) in zip(axes.flat, matrices):
-        ax.imshow(matrix / 30, cmap='Blues', vmin=0, vmax=1, interpolation='nearest')
-        label = (f'mean F1 {lda_model_mean_f1:.4f}; matrix F1 {macro_f1(matrix):.4f}'
-                 if name == 'Evo2 K-means + LDA' else f'macro F1 = {macro_f1(matrix):.4f}')
-        ax.set_title(f'{name}\n{label}', fontsize=11, pad=8)
-        ax.set_xticks(range(5), SHORT, fontsize=9)
-        ax.set_yticks(range(5), SHORT, fontsize=9)
-        ax.set_xlabel('Predicted', fontsize=9)
-        ax.set_ylabel('True', fontsize=9)
-        for i in range(5):
-            for j in range(5):
-                cell_text = (f'{matrix[i, j]:.2f}'.rstrip('0').rstrip('.')
-                             if name == 'Evo2 K-means + LDA' else str(int(matrix[i, j])))
-                ax.text(j, i, cell_text, ha='center', va='center', fontsize=10,
-                        color='white' if matrix[i, j] >= 17 else '#243449')
-        ax.tick_params(length=0)
-        ax.set_xticks(np.arange(-0.5, 5, 1), minor=True)
-        ax.set_yticks(np.arange(-0.5, 5, 1), minor=True)
-        ax.grid(which='minor', color='white', linewidth=1)
-        ax.tick_params(which='minor', bottom=False, left=False)
-    for ax in axes.flat[len(matrices):]:
-        ax.axis('off')
-    fig.suptitle('Six-fold held-out confusion matrices (2,000 reads; each true-class row = 30 BioSamples)', fontsize=14)
-    for suffix in ('.png', '.pdf'):
-        fig.savefig(out.with_suffix(suffix), dpi=220, facecolor='white')
-    plt.close(fig)
-    audit = {'definition': 'Six-fold pooled OOF counts, 30 BioSamples per true class; LDA averages nine protocol model matrices',
-             'models': {name: macro_f1(matrix) for name, matrix in matrices},
-             'lda_mean_model_f1': lda_model_mean_f1,
-             'scope': 'current non-fusion manuscript'}
-    out.with_suffix('.json').write_text(json.dumps(audit, indent=2) + '\n')
-    print(json.dumps(audit, indent=2))
+    print(out.with_suffix('.tsv'))
 
 
 if __name__ == '__main__':

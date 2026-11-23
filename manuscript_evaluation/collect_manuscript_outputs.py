@@ -64,6 +64,7 @@ def main() -> None:
     for name in (
         "core_main_table_current.tsv", "core_main_table_current.tex",
         "core_main_table_current.provenance.json",
+        "core_oof_confusion_matrices_current.tsv",
     ):
         copy_result(PACKAGE / "manuscript_outputs/tables" / name, Path("tables") / name, records, "table")
     for name in ("core_main_table_overleaf.tsv", "core_main_table_overleaf.tex"):
@@ -92,8 +93,6 @@ def main() -> None:
         "test_time_fragment_depth_saturation_current.pdf",
         "test_time_fragment_depth_saturation_current.png",
         "test_time_fragment_depth_saturation_current.tsv",
-        "core_oof_confusion_matrices_current.pdf", "core_oof_confusion_matrices_current.png",
-        "core_oof_confusion_matrices_current.tsv", "core_oof_confusion_matrices_current.json",
         "kraken2_rank_classified_fraction_by_environment.pdf",
         "kraken2_rank_classified_fraction_by_environment.png",
         "kraken2_rank_classified_fraction_by_environment.svg",

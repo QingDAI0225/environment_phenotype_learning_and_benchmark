@@ -17,7 +17,7 @@ def run(relative, *args):
 if a.analysis == "core":
     if rest: p.error("core takes no extra arguments")
     run("manuscript_evaluation/build_manuscript_results.py")
-    run("manuscript_evaluation/plot_core_oof_confusion.py")
+    run("manuscript_evaluation/summarize_core_oof_confusion.py")
     run("manuscript_evaluation/export_overleaf_core_table.py")
 elif a.analysis == "ont-test-time": run("manuscript_evaluation/test_time_saturation/aggregate.py", *rest)
 elif a.analysis == "pacbio": run("pacbio_validation/scripts/external_benchmark/run.py", *rest)

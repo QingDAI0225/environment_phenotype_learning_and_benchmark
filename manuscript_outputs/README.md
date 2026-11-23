@@ -1,6 +1,6 @@
 # Manuscript outputs
 
-- `tables/`: the full taxonomy rank comparison, selected main-table methods and within-taxon summaries.
+- `tables/`: the full taxonomy rank comparison, selected main-table methods, out-of-fold confusion counts and within-taxon summaries.
 - `figures/`: core benchmark, ONT saturation and within-taxon figures.
 - `matched_retraining/`: per-depth score aggregates.
 - `model_results/`: out-of-fold predictions and model records.

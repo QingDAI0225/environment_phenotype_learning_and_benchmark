@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export the selected core table from frozen OOF probabilities and audit the figure."""
+"""Export the selected core table and verify pooled OOF confusion counts."""
 from __future__ import annotations
 
 import csv
@@ -83,14 +83,13 @@ def main():
                  for row in read_tsv(split) if row["split_role"] == "outer_test"}
     main_rows, _ = build_table(reference)
     main_by_key = {row["method"]: row for row in main_rows}
-    figure_path = Path(__file__).resolve().parents[1] / "manuscript_outputs/figures/core_oof_confusion_matrices_current.tsv"
-    figure = {}
-    for row in read_tsv(figure_path):
+    reference_matrices = {}
+    for row in read_tsv(output / "core_oof_confusion_matrices_current.tsv"):
         key = row["method"]
-        figure.setdefault(key, np.zeros((5, 5)))
-        figure[key][CLASSES.index(row["true_environment"]), CLASSES.index(row["predicted_environment"])] = float(row["equivalent_biosamples"])
+        reference_matrices.setdefault(key, np.zeros((5, 5)))
+        reference_matrices[key][CLASSES.index(row["true_environment"]), CLASSES.index(row["predicted_environment"])] = float(row["equivalent_biosamples"])
     records = []
-    for group, label, key, figure_label, models in source_models():
+    for group, label, key, confusion_label, models in source_models():
         matrices = []
         fold_metrics = []
         pooled = []
@@ -106,7 +105,7 @@ def main():
             fold_metrics.append([metrics(model, [s for s in all_samples if model[s][0] == fold])[0]
                                  for fold in range(1, 7)])
         average_matrix = np.mean(matrices, axis=0)
-        if figure_label not in figure or not np.allclose(average_matrix, figure[figure_label], rtol=0, atol=1e-9):
+        if confusion_label not in reference_matrices or not np.allclose(average_matrix, reference_matrices[confusion_label], rtol=0, atol=1e-9):
             raise ValueError(f"Confusion matrix disagrees: {key}")
         overall = float(np.mean(pooled))
         if abs(overall - float(main_by_key[key]["macro_f1"])) > 1e-9:

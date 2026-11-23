@@ -2,6 +2,6 @@
 
 `build_manuscript_results.py` scores original frozen OOF probabilities and checks all 14 retained full-depth rows against accepted values. It also validates nine matched-depth method series (including rank sensitivity). Main plots display genus taxonomy ABMIL. `export_overleaf_core_table.py` selects the eight manuscript rows. K-means LDA scores average nine separately scored models.
 
-`plot_core_oof_confusion.py` uses the same identities and probabilities. `test_time_saturation/aggregate.py` scores the ONT fixed-model test-time series. Outputs are confined to this repository's `manuscript_outputs/`.
+`summarize_core_oof_confusion.py` tabulates pooled held-out counts in `manuscript_outputs/tables/core_oof_confusion_matrices_current.tsv`. `test_time_saturation/aggregate.py` scores the ONT fixed-model test-time series. Outputs are confined to this repository's `manuscript_outputs/`.
 
 Use `reproduce.py core` followed by `reproduce.py ont-test-time`. Raw prediction assets are located through `BENCHMARK_WORKSPACE`. Existing frozen outputs can be inspected without those assets. Within-taxon plotting scripts reuse the frozen probe and joint-null results.
