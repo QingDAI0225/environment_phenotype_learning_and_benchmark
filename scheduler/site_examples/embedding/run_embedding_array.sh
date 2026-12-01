@@ -12,8 +12,8 @@
 
 set -euo pipefail
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-source "${SCRIPT_DIR}/../shared/path_config.sh"
+BENCHMARK_REPO="${BENCHMARK_REPO:-${SLURM_SUBMIT_DIR:-$PWD}}"
+source "${BENCHMARK_REPO}/scheduler/site_examples/shared/path_config.sh"
 
 GROUP_INDEX="${GROUP_INDEX:?GROUP_INDEX must point to group_index.tsv from build_embedding_groups.py}"
 EMBEDDING_ROOT="${EMBEDDING_ROOT:?EMBEDDING_ROOT must be the embedding analysis output root}"
@@ -48,11 +48,11 @@ echo "[INFO] out_root=${OUT_ROOT}"
 nvidia-smi || true
 
 apptainer exec --nv \
-  --bind "${DNA_LM_ROOT},${EVO2_CACHE_ROOT}" \
+  --bind "${BENCHMARK_REPO},${DNA_LM_ROOT},${EVO2_CACHE_ROOT}" \
   --env HF_HOME="${HF_HOME}" \
   --env TRITON_CACHE_DIR="${TRITON_CACHE_DIR}" \
   "${EVO2_CONTAINER}" \
-  python3 "${SCRIPT_DIR}/embed_group.py" \
+  python3 "${BENCHMARK_REPO}/embedding/embed_group.py" \
     --selected-runs "${GROUP_MANIFEST}" \
     --input-dir "${INPUT_DIR}" \
     --out-root "${OUT_ROOT}" \

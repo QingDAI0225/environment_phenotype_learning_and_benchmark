@@ -5,20 +5,20 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from common import FIXED_SEEDS, sha256_file, write_json, write_tsv
+from common import fullcore_root, FIXED_SEEDS, sha256_file, write_json, write_tsv
 
 PROJECT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[3])))
 DATA = PROJECT / "embedding_results/method_benchmark_data_20260503/analyses"
-OUT = DATA / "challenging_panel_current_v1/inputs"
+OUT = fullcore_root(PROJECT) / "inputs"
 
 
 def freeze(method: str, rank: str, n_seeds: int) -> list[dict[str, object]]:
     rows = []
     for fold in range(1, 7):
         if method == "evo2_abmil":
-            path = DATA / "abmil_reconstructed_index_parity_v1/units/depth_2000" / f"outer_fold_{fold:02d}/selected_candidate.json"
+            path = DATA / "ont_evo2_depth/units/depth_2000" / f"outer_fold_{fold:02d}/selected_candidate.json"
         else:
-            path = DATA / "taxonomy_pinned_kraken_reproduction_v1/abmil" / rank / f"outer_fold_{fold:02d}/selected_candidate.json"
+            path = DATA / "ont_taxonomy_full_depth/abmil" / rank / f"outer_fold_{fold:02d}/selected_candidate.json"
         selected = json.loads(path.read_text())
         candidate = selected["candidate"] if method == "evo2_abmil" else json.loads(selected["candidate_json"])
         for seed_index, seed in enumerate(FIXED_SEEDS[:n_seeds], 1):
@@ -37,6 +37,7 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for rank in ("family", "genus", "species"):
         write_tsv(OUT / f"taxonomy_abmil_{rank}_members.tsv", freeze("taxonomy_abmil", rank, 3))
+    write_tsv(OUT / "evo2_abmil_3seed_members.tsv", freeze("evo2_abmil", "none", 3))
     write_tsv(OUT / "evo2_abmil_10seed_members.tsv", freeze("evo2_abmil", "none", 10))
     write_json(OUT / "attention_selections.json", {"n_taxonomy_members": 54,
                  "n_evo2_members": 60, "fixed_seeds": list(FIXED_SEEDS),

@@ -1,7 +1,16 @@
 # GMM soft assignment
 
-**Input:** packed frozen Evo2 read embeddings, run index, split, PCA cache and frozen read-ID subsets. `anchor_allocation/` contains the nested model code; `gmm_anchor_reproduction/run.py` is the fixed 2,000-fragment runner.
+Build the ONT matrix from the Evo2 read embeddings using the GMM environment. Run from the repository root and set `BENCHMARK_WORKSPACE` to the base directory for the embedding paths in the index.
 
-**Output:** six-fold held-out probabilities and predictions from the GMM soft-assignment classifier, plus lower-depth retrained models and 10 × 10 test-subset summaries. Outputs are written under `embedding_results/method_benchmark_data_20260503/analyses/gmm_anchor_training_ten_model_v3/` and its matched aggregate.
+```bash
+python reproduce.py gmm-pack \
+  --run-index metadata/core_run_index_subset.tsv --out-dir work/packed
+python reproduce.py gmm \
+  --packed-dir work/packed --run-index metadata/core_run_index_subset.tsv \
+  --depth 5 --outer-fold 1 --train-replicate 1 \
+  --subset-manifest work/subsets_nine.tsv --out-dir work/matched
+```
 
-**Run:** the full-depth source is `gmm_anchor_reproduction/run.py`. For lower depths, `scheduler/site_examples/matched_10_train/fit.slurm` maps `DEPTH_SET=low9` and array tasks 1–540 to depth, outer fold and training replicate. After all units finish, aggregate the saved results under `analyses/matched_training_ten_model_v1/gmm_anchor`. For a single unit, `gmm_anchor_reproduction/run_matched.py` accepts `--depth`, `--outer-fold`, `--train-replicate`, `--packed-dir`, `--run-index`, `--subset-manifest`, `--reference-root`, `--pca-cache-dir` and `--out-dir`; `--validate-only` checks inputs. Restore the paths and environment named by the Slurm wrapper before scheduling on a login node.
+Use the read-ID table produced by [the subset builder](../shared/README.md) for `--subset-manifest`. At 2,000 reads, omit this argument. The runner fits PCA on the training reads in each inner fold and again on the outer training fold. Use `--validate-only` to check the reads and BioProject splits before fitting.
+
+For the full-depth models used by ONT test-time evaluation, run [run_nested_cv.py](anchor_allocation/run_nested_cv.py) with `--model unsupervised` and the same packed directory. For each outer fold, run `--phase prewarm`, then `--phase inner --task-index N` for each task reported by `--print-task-count`, then `--phase refit`. Use a separate `--out-dir` ending in `outer_fold_01` through `outer_fold_06`, and a shared `--pca-cache-dir`. The final step writes the fitted GMM members and held-out predictions. The matched runner also accepts these local PCA caches at full depth.

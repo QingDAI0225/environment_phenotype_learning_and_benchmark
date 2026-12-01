@@ -1,9 +1,12 @@
-# Core sample metadata
+# ONT samples and BioProject splits
 
-- `core_samples.tsv`: 150 ONT BioSamples and embedding paths relative to `PROJECT_ROOT`.
-- `core_samples_publication.tsv`: sample accessions with groups named `Group 1`–`Group 6` within each environment.
-- `core_groups.tsv`: group numbers, outer folds and source BioProjects.
-- `core_run_index_subset.tsv`: BioSample-to-run mapping.
-- `core_project_nested_splits.tsv`: six outer and five inner BioProject-disjoint folds.
+Each environment has six groups of five BioSamples. In outer fold 1, Group 1 from each environment is held out. Folds 2–6 follow the same rule. The five remaining groups rotate through the inner validation folds. Each source BioProject stays in one group.
 
-Model workflows read these files directly. Input checksums are listed in `BENCHMARK_INPUTS.json`.
+| Table | Contents |
+| --- | --- |
+| [Group membership](core_groups.tsv) | Source BioProjects and sample count for each group |
+| [Sample accessions](core_samples_publication.tsv) | Environment, group, BioProject, BioSample and sequencing run |
+| [Nested splits](core_project_nested_splits.tsv) | Training, validation and test assignments for each BioSample |
+| [Model inputs](core_samples.tsv) and [run index](core_run_index_subset.tsv) | Sample metadata and paths to the read embeddings |
+
+In model inputs and predictions, `benchmark_project_id` includes the environment, for example `Marine / Group 1`. The NCBI accession is in `source_bioproject_accession`.

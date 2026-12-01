@@ -12,19 +12,19 @@ import os
 INPUT_DIR = Path(
     os.environ.get(
         "KRAKEN2_INPUT_DIR",
-        str(Path(os.environ["PROJECT_ROOT"]) / 'embedding_results/method_benchmark_data_20260503/benchmark_chunk_fastas_20260506/frag4000_by_biosample'),
+        str(Path(os.environ.get("PROJECT_ROOT", os.environ.get("BENCHMARK_WORKSPACE", "."))) / 'embedding_results/method_benchmark_data_20260503/benchmark_chunk_fastas_20260506/frag4000_by_biosample'),
     )
 )
 OUTPUT_DIR = Path(
     os.environ.get(
         "KRAKEN2_ANALYSIS_ROOT",
-        str(Path(os.environ["PROJECT_ROOT"]) / 'embedding_results/method_benchmark_data_20260503/analyses/kraken2_frag4000_by_biosample_20260506'),
+        str(Path(os.environ.get("PROJECT_ROOT", os.environ.get("BENCHMARK_WORKSPACE", "."))) / 'embedding_results/method_benchmark_data_20260503/analyses/kraken2_frag4000_by_biosample_20260506'),
     )
 )
 RUN_INDEX = Path(
     os.environ.get(
         "KRAKEN2_RUN_INDEX",
-        str(Path(os.environ["PROJECT_ROOT"]) / 'embedding_results/method_benchmark_data_20260503/method_benchmark_run_index.tsv'),
+        str(Path(os.environ.get("PROJECT_ROOT", os.environ.get("BENCHMARK_WORKSPACE", "."))) / 'embedding_results/method_benchmark_data_20260503/method_benchmark_run_index.tsv'),
     )
 )
 MANIFEST = OUTPUT_DIR / "kraken2_frag4000_biosample_manifest.tsv"

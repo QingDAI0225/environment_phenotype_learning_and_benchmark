@@ -17,7 +17,7 @@ The 150 ONT core BioSamples each contribute the same 2,000 4-kb parent fragments
 
 `evaluate.py` uses the six BioProject-disjoint outer folds in `metadata/core_project_nested_splits.tsv`, with 125 training and 25 test BioSamples per fold. Every representation and length uses training-only `StandardScaler` and L2 logistic regression (`C=1`, `solver="lbfgs"`, `class_weight="balanced"`, `max_iter=10000`). Performance is pooled out-of-fold five-class macro-F1.
 
-Uncertainty uses 2,000 paired bootstrap draws with seed 1729, resampling the 30 benchmark project groups. The same draws are used for all contrasts. Interactions compare each representation's change from a shorter length to 4 kb. Their two-sided P values use the centered bootstrap distribution with an add-one correction.
+Uncertainty uses 2,000 paired bootstrap draws with seed 1729, resampling the 30 environment-specific groups in [bootstrap draw order](bootstrap_groups.tsv). The same draws are used for all contrasts. Interactions compare each representation's change from a shorter length to 4 kb. Their two-sided P values use the centered bootstrap distribution with an add-one correction.
 
 ## Reproduce the figure
 
@@ -25,7 +25,7 @@ Uncertainty uses 2,000 paired bootstrap draws with seed 1729, resampling the 30 
 python reproduce.py read-length-figure
 ```
 
-`results/evaluation/` contains the scores, out-of-fold predictions, paired comparisons and interaction effects. `plot_main_figure.py` produces the fragmentation schematic, macro-F1 curves and interaction confidence intervals.
+`results/evaluation/` contains the scores, out-of-fold predictions, paired comparisons and interaction effects for Methods 4.7 and Fig. 3.
 
 ## Run from sequence inputs
 
@@ -44,7 +44,7 @@ After embedding completes:
 ```bash
 python read_length_ablation/aggregate_parents.py --method evo2
 python read_length_ablation/evaluate.py
-python read_length_ablation/plot_main_figure.py
+python reproduce.py read-length-figure
 ```
 
 Use the Evo2 GPU environment for embedding and the benchmark ML environment for feature aggregation and evaluation. The embedding array has 450 tasks (three lengths by 150 BioSamples). Adapt the Slurm account, partition and environment paths to your cluster. Packed shorter-fragment embeddings require approximately 108 GB.

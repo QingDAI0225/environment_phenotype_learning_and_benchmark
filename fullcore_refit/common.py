@@ -3,6 +3,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import os
 from pathlib import Path
 from typing import Iterable
 
@@ -12,6 +13,10 @@ import numpy as np
 ENVIRONMENTS = ("Freshwater", "Gut", "Marine", "Soil", "Wastewater")
 ENV_TO_INDEX = {name: index for index, name in enumerate(ENVIRONMENTS)}
 FIXED_SEEDS = (1729, 2718, 3141, 5772, 8119, 104729, 130363, 155921, 196613, 262147)
+
+
+def fullcore_root(workspace: Path) -> Path:
+    return Path(os.environ.get("BENCHMARK_FULLCORE", workspace / "fullcore_models"))
 
 
 def stable_seed(*parts: object) -> int:

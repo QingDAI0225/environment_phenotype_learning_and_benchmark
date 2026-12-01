@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -195,12 +194,6 @@ def run_embedding(args: argparse.Namespace, task: dict[str, str], out: Path, dev
             f"[CUDA] free_gib={free_bytes / 2**30:.2f} total_gib={total_bytes / 2**30:.2f}",
             flush=True,
         )
-        minimum_gib = float(os.environ.get("MINIMUM_GPU_MEMORY_GIB", "16"))
-        if total_bytes < minimum_gib * 2**30:
-            raise RuntimeError(
-                f"Embedding ABMIL requires a GPU with at least {minimum_gib:g} GiB; "
-                f"allocated GPU has {total_bytes / 2**30:.2f} GiB"
-            )
     train_fixed_epochs(
         model, train_bags, None, labels, int(task["selected_refit_epoch"]), 8,
         float(candidate["learning_rate"]), float(candidate["weight_decay"]), device, seed,

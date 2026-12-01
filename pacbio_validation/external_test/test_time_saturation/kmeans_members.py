@@ -13,12 +13,12 @@ import numpy as np
 ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[5])))
 CODE = Path(__file__).resolve().parents[3] / 'fullcore_refit'
 sys.path.insert(0, str(CODE))
-from common import ENVIRONMENTS, read_tsv, sha256_file, write_json, write_tsv  # noqa: E402
+from common import fullcore_root, ENVIRONMENTS, read_tsv, sha256_file, write_json, write_tsv  # noqa: E402
 from embedding_baseline_member import kmeans_features  # noqa: E402
 
 PANEL = ROOT / "pacbio_validation/external_test"
-OUT = Path(__file__).resolve().parent
-OLD = ROOT / "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_current_v1"
+OUT = ROOT / "pacbio_validation/external_test/test_time_saturation"
+MODELS = fullcore_root(ROOT)
 
 
 def features(assignments, distances, selected, k, family, p95):
@@ -47,7 +47,7 @@ def main():
         raise ValueError(args.task_id)
     fold, seed = divmod(args.task_id - 1, n_seeds)
     member = f"member_fold{fold + 1:02d}_seed{seed + 1:02d}"
-    source = OLD / args.method / "members" / member
+    source = MODELS / args.method / "members" / member
     model_path = source / "model.pkl"
     if sha256_file(model_path) != json.loads((source / "COMPLETE.json").read_text())["model_sha256"]:
         raise RuntimeError("Frozen K-means model changed")
@@ -55,7 +55,7 @@ def main():
         fitted = pickle.load(handle)
     matrix = np.load(PANEL / "packed_panel/embeddings.npy", mmap_mode="r")
     samples = read_tsv(PANEL / "packed_panel/samples.tsv")
-    if matrix.shape != (148, 2000, 4096) or len(samples) != 148:
+    if matrix.shape != (len(samples), 2000, 4096):
         raise RuntimeError("Unexpected PacBio packed panel")
     alignment = json.loads((OUT / "READ_ALIGNMENT.json").read_text())
     if alignment["packed_complete_sha256"] != sha256_file(PANEL / "packed_panel/COMPLETE.json") or \
@@ -92,10 +92,10 @@ def main():
     for condition, (depth, replicate) in enumerate(zip(depths, replicates, strict=True)):
         if args.method == "kmeans_xgb":
             x = np.vstack([features(assignments[index], distances[index], indices[condition, index, :depth].astype(int),
-                                    codebook.n_clusters, family, p95) for index in range(148)])
+                                    codebook.n_clusters, family, p95) for index in range(len(samples))])
         else:
             counts = np.vstack([np.bincount(assignments[index][indices[condition, index, :depth].astype(int)],
-                                            minlength=codebook.n_clusters) for index in range(148)])
+                                            minlength=codebook.n_clusters) for index in range(len(samples))])
             x = fitted["lda"].transform(counts)
         probabilities = fitted["classifier"].predict_proba(fitted["feature_scaler"].transform(x))
         for sample, prob in zip(samples, probabilities, strict=True):

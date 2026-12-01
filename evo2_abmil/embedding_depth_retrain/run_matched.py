@@ -17,7 +17,7 @@ import torch
 from sklearn.metrics import accuracy_score, f1_score, log_loss, roc_auc_score
 
 ROOT = Path(__file__).resolve().parent.parent
-REFERENCE_ROOT = Path(os.environ.get("ABMIL_REFERENCE_ROOT", ROOT)).resolve()
+REFERENCE_ROOT = Path(os.environ.get("ABMIL_REFERENCE_ROOT", ROOT / "reference_source")).resolve()
 sys.path[:0] = [str(REFERENCE_ROOT), str(REFERENCE_ROOT / "environment_attention_optuna"),
                 str(REFERENCE_ROOT / "attention_mil"), str(REFERENCE_ROOT / "shared"), str(ROOT)]
 
@@ -57,7 +57,9 @@ class DepthPcaTrial:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source-root", type=Path, required=True)
+    parser.add_argument("--source-root", type=Path, help="Fold manifests from the upstream embedding analysis")
+    parser.add_argument("--run-index", type=Path, help="Core sample and embedding index")
+    parser.add_argument("--asset-manifest", type=Path, help="Read embedding paths and content hashes")
     parser.add_argument("--subset-manifest", type=Path, required=True)
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--outer-fold", type=int, choices=range(1, 7), required=True)
@@ -210,29 +212,23 @@ def candidate_key(row: dict[str, object]) -> tuple[object, ...]:
 
 
 def load_bound_inputs(args: argparse.Namespace):
-    source = args.source_root / f"outer_fold_{args.outer_fold:02d}"
-    run_manifest = source / "run_manifest.json"
-    source_run = json.loads(run_manifest.read_text())
-    run_index = Path(source_run["embedding"]["run_index"])
-    asset_manifest = Path(source_run["embedding"]["asset_manifest"])
-    expected_index_sha = os.environ.get("EXPECTED_RUN_INDEX_SHA256")
-    if expected_index_sha and sha256_file(run_index) != expected_index_sha:
-        raise RuntimeError("Run index differs from the frozen replay identity")
-    split_manifest = (REFERENCE_ROOT / "metadata" / "core_project_nested_splits.tsv"
-                      if args.align_main else Path(source_run["split_manifest"]))
-    if args.align_main:
-        if REFERENCE_ROOT == ROOT:
-            raise RuntimeError("Main-aligned training requires ABMIL_REFERENCE_ROOT")
-        original_export_root = Path(
-            source_run["implementation"]["workflow.py"]["path"]
-        ).parent.parent
-        for identity in source_run["implementation"].values():
-            original = Path(identity["path"])
-            relative = original.relative_to(original_export_root)
-            if sha256_file(REFERENCE_ROOT / relative) != identity["sha256"]:
-                raise RuntimeError(f"Historical implementation mismatch: {relative}")
-        if sha256_file(split_manifest) != source_run["inputs"]["core_project_nested_splits.tsv"]["sha256"]:
-            raise RuntimeError("Historical split file does not match the source run")
+    split_manifest = ROOT.parent / "metadata/core_project_nested_splits.tsv"
+    if getattr(args, "asset_manifest", None) is not None:
+        run_index = args.run_index or ROOT.parent / "metadata/core_run_index_subset.tsv"
+        asset_manifest = args.asset_manifest
+        source_run = {"embedding": {"run_index": str(run_index), "asset_manifest": str(asset_manifest)},
+                      "split_manifest": str(split_manifest)}
+        source_files = []
+    else:
+        if args.source_root is None or getattr(args, "run_index", None) is not None:
+            raise ValueError("Provide --asset-manifest with the run index, or --source-root")
+        run_manifest = args.source_root / f"outer_fold_{args.outer_fold:02d}" / "run_manifest.json"
+        source_run = json.loads(run_manifest.read_text())
+        run_index = Path(source_run["embedding"]["run_index"])
+        asset_manifest = Path(source_run["embedding"]["asset_manifest"])
+        if not args.align_main:
+            split_manifest = Path(source_run["split_manifest"])
+        source_files = [run_manifest]
     core_rows = load_core_rows(run_index)
     split_rows = read_tsv(split_manifest)
     validate_sample_mapping(core_rows, split_rows)
@@ -269,7 +265,7 @@ def load_bound_inputs(args: argparse.Namespace):
             "optuna": optuna.__version__,
         },
         "inputs": {str(path.resolve()): sha256_file(path) for path in (
-            run_manifest, run_index, asset_manifest, split_manifest, args.subset_manifest,
+            *source_files, run_index, asset_manifest, split_manifest, args.subset_manifest,
         )},
         "implementation": {str(path.resolve()): sha256_file(path) for path in (
             Path(__file__), Path(__file__).with_name("dataset.py"),

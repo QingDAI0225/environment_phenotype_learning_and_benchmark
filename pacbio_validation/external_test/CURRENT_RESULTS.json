@@ -1,8 +1,0 @@
-{
-  "metadata": "metadata/evaluation_groups.tsv",
-  "matched_depth": "results/matched_depth",
-  "test_time": "results/test_time",
-  "n_evaluation_samples": 133,
-  "canonical_samples": 48,
-  "challenging_samples": 85
-}

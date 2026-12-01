@@ -11,7 +11,7 @@ import numpy as np
 
 ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[5])))
 PANEL = ROOT / "pacbio_validation/external_test"
-OUT = Path(__file__).resolve().parent
+OUT = ROOT / "pacbio_validation/external_test/test_time_saturation"
 
 
 def sha(path: Path) -> str:
@@ -33,7 +33,7 @@ def main():
     packed = read(PANEL / "packed_panel/samples.tsv")
     with np.load(OUT / "subset_indices.npz", allow_pickle=False) as handle:
         subset_samples = handle["sample_ids"].astype(str).tolist()
-    if len(packed) != 148 or subset_samples != [row["biosample_accession"] for row in packed]:
+    if len(panel) != len(by_sample) or set(by_sample) != set(subset_samples) or subset_samples != [row["biosample_accession"] for row in packed]:
         raise RuntimeError("Packed/subset sample order differs")
     sources = {}
     for row in packed:

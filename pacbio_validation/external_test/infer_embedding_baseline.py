@@ -13,7 +13,7 @@ import numpy as np
 ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[4])))
 CODE = Path(__file__).resolve().parents[2] / 'fullcore_refit'
 sys.path.insert(0, str(CODE))
-from common import prediction_rows, read_tsv, sha256_file, write_json, write_tsv  # noqa: E402
+from common import fullcore_root, prediction_rows, read_tsv, sha256_file, write_json, write_tsv  # noqa: E402
 from embedding_baseline_member import kmeans_features  # noqa: E402
 
 
@@ -27,9 +27,9 @@ def main() -> None:
         raise ValueError(args.task_id)
     fold, seed = divmod(args.task_id - 1, n_seeds)
     member = f"member_fold{fold + 1:02d}_seed{seed + 1:02d}"
-    old = ROOT / "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_current_v1" / args.method / "members" / member
-    source = old / "model.pkl"
-    prior = json.loads((old / "COMPLETE.json").read_text())
+    member_dir = fullcore_root(ROOT) / args.method / "members" / member
+    source = member_dir / "model.pkl"
+    prior = json.loads((member_dir / "COMPLETE.json").read_text())
     if sha256_file(source) != prior["model_sha256"]:
         raise RuntimeError(f"Frozen model changed: {source}")
     with source.open("rb") as handle:
@@ -39,7 +39,7 @@ def main() -> None:
     packed = ROOT / "pacbio_validation/external_test/packed_panel"
     values = np.load(packed / "embeddings.npy", mmap_mode="r")
     rows = read_tsv(packed / "samples.tsv")
-    if values.shape != (148, 2000, 4096) or len(rows) != 148:
+    if values.shape != (len(rows), 2000, 4096):
         raise RuntimeError("PacBio packed panel has unexpected dimensions")
     if args.method == "kmeans_xgb":
         family = fitted["candidate"]["candidate_family"]

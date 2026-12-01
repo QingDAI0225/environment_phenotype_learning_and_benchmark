@@ -14,12 +14,12 @@ ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file_
 CODE = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(CODE / "fullcore_refit"))
 from attention_member import embedding_model  # noqa: E402
-from common import ENVIRONMENTS, ENV_TO_INDEX, read_tsv, sha256_file, write_json, write_tsv  # noqa: E402
+from common import fullcore_root, ENVIRONMENTS, ENV_TO_INDEX, read_tsv, sha256_file, write_json, write_tsv  # noqa: E402
 from run_read_level_inference import evaluate_bags  # noqa: E402
 
 PANEL = ROOT / "pacbio_validation/external_test"
-OUT = Path(__file__).resolve().parent
-OLD = ROOT / "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_current_v1"
+OUT = ROOT / "pacbio_validation/external_test/test_time_saturation"
+MODELS = fullcore_root(ROOT)
 
 
 def main() -> None:
@@ -28,18 +28,13 @@ def main() -> None:
     args = parser.parse_args()
     if not 1 <= args.task_id <= 60:
         raise ValueError(args.task_id)
-    task = read_tsv(OLD / "inputs/evo2_abmil_10seed_members.tsv")[args.task_id - 1]
+    task = read_tsv(MODELS / "inputs/evo2_abmil_10seed_members.tsv")[args.task_id - 1]
     if int(task["task_id"]) != args.task_id:
         raise RuntimeError("Member task manifest mismatch")
     member = f"member_{task['member_id']}"
-    archive = OLD / "evo2_abmil_10seed/members" / member
+    archive = MODELS / "evo2_abmil_10seed/members" / member
     model_path = archive / "model.pt"
-    if model_path.exists():
-        expected = json.loads((archive / "COMPLETE.json").read_text())["model_sha256"]
-    else:
-        adopted = json.loads((archive / "ADOPTED.json").read_text())
-        model_path = Path(adopted["source_model"])
-        expected = adopted["source_model_sha256"]
+    expected = json.loads((archive / "COMPLETE.json").read_text())["model_sha256"]
     if sha256_file(model_path) != expected:
         raise RuntimeError(f"Frozen Evo2 checkpoint changed: {model_path}")
     checkpoint = torch.load(model_path, map_location="cpu", weights_only=False)
@@ -49,7 +44,7 @@ def main() -> None:
     pca = PANEL / "pca" / f"abmil_{candidate['pca_dim']}"
     values = np.load(pca / "panel.npy", mmap_mode="r")
     samples = read_tsv(pca / "panel_samples.tsv")
-    if values.shape != (148, 2000, int(candidate["pca_dim"])) or len(samples) != 148:
+    if values.shape != (len(samples), 2000, int(candidate["pca_dim"])):
         raise RuntimeError("Unexpected PacBio PCA panel")
     alignment = json.loads((OUT / "READ_ALIGNMENT.json").read_text())
     if alignment["packed_complete_sha256"] != sha256_file(PANEL / "packed_panel/COMPLETE.json") or \

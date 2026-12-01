@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
+BENCHMARK_REPO="${BENCHMARK_REPO:-${SLURM_SUBMIT_DIR:-$PWD}}"
 PROJECT_ROOT="${PROJECT_ROOT:-${SLURM_SUBMIT_DIR:-$PWD}}"
 export PROJECT_ROOT
 
 ROOT=${PROJECT_ROOT}
 RUN_ROOT="$ROOT/embedding_results/method_benchmark_data_20260503/analyses/kmeans_lda_reproduction_v1"
-CODE="$ROOT/git_export/metagenomic_environment_benchmark_release/kmeans_lda"
+CODE="${BENCHMARK_REPO}/kmeans_lda"
 PY="$ROOT/conda_envs/method_benchmark_ml_v2/bin/python"
 PACKED="$ROOT/embedding_results/method_benchmark_data_20260503/feature_cache/anchor_allocation_shift0_l20_4kb_l2_seed20260819_schema2"
 export PYTHONPATH="$CODE/shared${PYTHONPATH:+:$PYTHONPATH}"

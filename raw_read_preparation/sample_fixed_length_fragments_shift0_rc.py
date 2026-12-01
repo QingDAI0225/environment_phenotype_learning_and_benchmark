@@ -79,6 +79,7 @@ def emit_fragments(handle, run: str, label: str, read_no: int, read_len: int, se
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--selected-runs", required=True)
+    parser.add_argument("--sra-path", type=Path, help="Local SRA file for this run")
     parser.add_argument("--task-id", type=int, required=True)
     parser.add_argument("--fragment-len", type=int, required=True)
     parser.add_argument("--reads-per-run", type=int, required=True)
@@ -88,7 +89,7 @@ def main() -> None:
 
     row = load_run(Path(args.selected_runs), args.task_id)
     run = row["run_accession"]
-    sra_path = Path(row["sra_path"])
+    sra_path = args.sra_path or Path(row["sra_path"])
     if not sra_path.exists():
         raise FileNotFoundError(sra_path)
 
@@ -154,7 +155,7 @@ def main() -> None:
         writer.writerow(
             [
                 run,
-                row["environment_primary"],
+                (row.get("environment_primary") or row.get("environment", "")),
                 args.fragment_len,
                 min_read_len,
                 selected,

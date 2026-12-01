@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import os
 import hashlib
 import io
 from pathlib import Path
@@ -29,7 +30,7 @@ def read_subsets(path: Path, depth: int, samples: set[str]) -> dict[tuple[int, s
 def file_map(core_rows: dict[str, dict[str, str]], required: dict[str, set[str]]) -> dict[str, dict[str, Path]]:
     output = {}
     for sample, read_ids in required.items():
-        run_dir = Path(core_rows[sample]["embedding_path_l20_frag4000"]).resolve()
+        run_dir = (Path(os.environ.get("BENCHMARK_WORKSPACE", ".")) / core_rows[sample]["embedding_path_l20_frag4000"]).resolve()
         files = shift0_files(run_dir, "L20")
         if len(files) != 2000:
             raise RuntimeError(f"Expected 2000 embeddings for {sample}, observed {len(files)}")

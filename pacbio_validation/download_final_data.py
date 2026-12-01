@@ -84,22 +84,15 @@ def download_one(item, root, known_size=None):
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument('--manifest', type=Path, default=SOURCE)
     parser.add_argument('--output', type=Path, default=BASE / 'downloads')
     parser.add_argument('--workers', type=int, default=3)
     parser.add_argument('--environment', help='Optional environment to download first/alone')
     args = parser.parse_args()
-    with SOURCE.open(newline='') as handle:
+    with args.manifest.open(newline='') as handle:
         rows = list(csv.DictReader(handle, delimiter='\t'))
-    sizes = {}
-    for source in ('post_screen_canonical_remaining.tsv', 'post_screen_challenging_remaining.tsv'):
-        with (SCREEN / source).open(newline='') as handle:
-            sizes.update({r['run']: float(r['size_mb'] or 'inf') for r in csv.DictReader(handle, delimiter='\t')})
     if args.environment:
-        rows = [r for r in rows if r['environment'] == args.environment]
-    else:
-        priority = {'freshwater': 0, 'marine': 1, 'soil': 2, 'wastewater': 3, 'gut': 4}
-        rows.sort(key=lambda r: (priority[r['environment']], sizes.get(r['run'], float('inf')),
-                                 r['panel'], r['bioproject'], r['biosample']))
+        rows = [r for r in rows if r["environment"] == args.environment]
     assert rows and all(r['public_fastq_url'].startswith('https://') for r in rows)
     args.output.mkdir(parents=True, exist_ok=True)
     known_sizes = {}
@@ -128,17 +121,9 @@ def main():
                     os.fsync(handle.fileno())
                     print(f"{index}/{len(rows)} {result['status']} {result['run']} "
                           f"{result['actual_bytes']}/{result['expected_bytes']} {result['error']}", flush=True)
-    if not args.environment and len(rows) == 305:
-        success = all(r['status'] in ('downloaded', 'already_complete') for r in completed_results)
-        if success:
-            touched_at = stamp()
-            for result in completed_results:
-                (args.output / result['relative_path']).touch()
-            (args.output / 'touch_complete.txt').write_text(
-                f'{touched_at}\t305 FASTQ files touched after complete download\n')
-            print(f'Touched all 305 completed FASTQ files at {touched_at}', flush=True)
-        else:
-            print('At least one download failed; final touch deferred until a complete rerun.', flush=True)
+    failures = [r["run"] for r in completed_results if r["status"] not in ("downloaded", "already_complete")]
+    if failures:
+        raise SystemExit("Incomplete downloads: " + ", ".join(failures))
 
 
 if __name__ == '__main__':

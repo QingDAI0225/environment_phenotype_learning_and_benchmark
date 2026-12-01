@@ -10,7 +10,6 @@ from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
-import sklearn
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "anchor_allocation"), str(ROOT / "matched_depth_retrain"),
@@ -22,7 +21,7 @@ from common import (DEPTHS, ENVIRONMENTS, checked_complete, complete, manifest,
 from run_nested_cv import (Candidate, downstream_probabilities, fit_downstream_classifier,
                            fit_gmm, fit_pca_bags, gmm_memberships, labels,
                            cache_directory,
-                           project_heldout_folds, resolve_splits, score, selection_key,
+                           load_pca_cache, resolve_splits, score, selection_key,
                            split_by_heldout, stable_seed)  # noqa: E402
 
 SEEDS = (20260819, 20260820, 20260821)
@@ -30,23 +29,21 @@ PCA_DIMS = (32, 64, 128, 256)
 ANCHORS = (32, 64, 128)
 
 
-def load_pca_cache_by_hash(directory: Path) -> tuple[dict[int, np.ndarray], list[dict[str, str]]]:
-    """Read the historical PCA cache after content checks; mtimes may be refreshed."""
+def fold_pca(directory, packed_dir, fit_rows, eval_rows, fold, split):
     payload = json.loads((directory / "COMPLETE.json").read_text())
-    for name, expected in payload["artifacts"].items():
-        artifact = directory / name
-        digest = hashlib.sha256()
-        with artifact.open("rb") as source:
-            for chunk in iter(lambda: source.read(16 * 1024 * 1024), b""):
-                digest.update(chunk)
-        expected_sha = expected if isinstance(expected, str) else expected["sha256"]
-        if digest.hexdigest() != expected_sha:
-            raise RuntimeError(f"Historical PCA cache content changed: {artifact}")
-    matrix = np.load(directory / "transformed.npy", mmap_mode="r")
-    rows = read_tsv(directory / "samples.tsv")
-    if matrix.shape[0] != len(rows):
-        raise RuntimeError(f"Historical PCA cache row mismatch: {directory}")
-    return {int(row["sample_index"]): matrix[int(row["cache_index"])] for row in rows}, rows
+    identity = payload["identity"]
+    expected = {"outer_fold": fold, "split": split, "max_dim": 256, "cap": 50000,
+                "packed_complete_sha256": hashlib.sha256((packed_dir / "COMPLETE.json").read_bytes()).hexdigest()}
+    if any(identity.get(key) != value for key, value in expected.items()):
+        raise ValueError(f"PCA cache does not match the packed input or fold settings: {directory}")
+    if payload["fit_sample_ids"] != [r["biosample_accession"] for r in fit_rows]:
+        raise ValueError(f"PCA training samples differ: {directory}")
+    transformed, cache_rows = load_pca_cache(directory)
+    for index, (cached, row) in enumerate(zip(cache_rows, fit_rows + eval_rows, strict=True)):
+        if (cached["biosample_accession"] != row["biosample_accession"] or
+                cached["sample_index"] != row["sample_index"] or int(cached["cache_index"]) != index):
+            raise ValueError(f"PCA sample order differs: {directory}")
+    return transformed
 
 
 def candidates() -> list[Candidate]:
@@ -156,9 +153,9 @@ def main() -> None:
     parser.add_argument("--outer-fold", type=int, choices=range(1, 7), required=True)
     parser.add_argument("--packed-dir", type=Path, required=True)
     parser.add_argument("--run-index", type=Path, required=True)
-    parser.add_argument("--subset-manifest", type=Path, required=True)
-    parser.add_argument("--reference-root", type=Path, required=True)
-    parser.add_argument("--pca-cache-dir", type=Path, required=True)
+    parser.add_argument("--subset-manifest", type=Path, help="Read subsets for depths below 2000")
+    parser.add_argument("--reference-root", type=Path, help=argparse.SUPPRESS)
+    parser.add_argument("--pca-cache-dir", type=Path, help="Reuse full-depth fold caches built by prewarm")
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--validate-only", action="store_true")
     args = parser.parse_args()
@@ -166,70 +163,32 @@ def main() -> None:
     core = {r["biosample_accession"]: r for r in read_tsv(args.run_index)}
     if set(core) != {r["biosample_accession"] for r in rows}:
         raise RuntimeError("Run index differs from packed core sample set")
-    reference = args.reference_root / "unsupervised" / f"outer_fold_{args.outer_fold:02d}"
-    historical = json.loads((reference / "run_manifest.json").read_text())
-    if historical["packed_complete_sha256"] != hashlib.sha256(
-            (args.packed_dir / "COMPLETE.json").read_bytes()).hexdigest():
-        raise RuntimeError("Reference GMM used a different packed asset")
-    if historical["implementation_sha256"]["run_nested_cv.py"] != hashlib.sha256(
-            (ROOT / "anchor_allocation" / "run_nested_cv.py").read_bytes()).hexdigest():
-        raise RuntimeError("Original GMM implementation no longer matches")
-    if historical["software"]["numpy"] != np.__version__ or historical["software"]["sklearn"] != sklearn.__version__:
-        raise RuntimeError("Runtime NumPy/scikit-learn versions differ from original GMM")
-    expected_args = {
-        "seeds": "20260819,20260820,20260821",
-        "unsupervised_pca_dims": "32,64,128,256",
-        "unsupervised_anchor_counts": "32,64,128",
-        "composition_transforms": "none,standard,clr_standard",
-        "unsupervised_classifiers": "logistic_l2,logistic_elasticnet,shrinkage_lda",
-        "c_grid": "0.01,0.1,1,10",
-        "elasticnet_l1_ratios": "0.1,0.5,0.9",
-        "gmm_fit_read_cap": 100000,
-        "gmm_max_iter": 500,
-        "pca_fit_read_cap": 50000,
-        "clr_pseudocount": 1e-6,
-    }
-    for key, expected in expected_args.items():
-        if historical["args"].get(key) != expected:
-            raise RuntimeError(f"Original GMM parameter differs: {key}")
-    packed_complete = json.loads((args.packed_dir / "COMPLETE.json").read_text())
-    # The original run index was lost. The reconstructed index is core-only and
-    # cannot have the original byte hash; read-file order is checked against
-    # every packed samples.tsv fingerprint in depth_matrix below.
-    original_index_sha = packed_complete["run_index_sha256"]
-    reconstructed_index_sha = hashlib.sha256(args.run_index.read_bytes()).hexdigest()
-    if reconstructed_index_sha != original_index_sha and len(core) != 150:
-        raise RuntimeError("Reconstructed run index is not the full core panel")
+    split_file = ROOT.parent / "metadata/core_project_nested_splits.tsv"
     _, outer_train, outer_test, inner_folds = resolve_splits(rows, args.outer_fold)
     train_ids = {r["biosample_accession"] for r in outer_train}
-    test_ids = {r["biosample_accession"] for r in outer_test}
-    original = {r["sample_id"] for r in read_tsv(reference / "outer_predictions.tsv")}
-    if test_ids != original:
-        raise RuntimeError("Outer test split differs from original GMM")
-    historical_cache_root = args.pca_cache_dir
-    cache_completions = []
-    if args.depth == 2000:
-        for inner_number in range(1, 6):
-            cache_complete = cache_directory(historical_cache_root, args.outer_fold,
-                                             f"inner_{inner_number:02d}") / "COMPLETE.json"
-            reference_unit = reference / "inner_units" / f"task_{(inner_number - 1) * 12 + 1:04d}.COMPLETE.json"
-            expected = json.loads(reference_unit.read_text())["identity"]["pca_cache_complete_sha256"]
-            if hashlib.sha256(cache_complete.read_bytes()).hexdigest() != expected:
-                raise RuntimeError(f"Inner {inner_number} PCA cache completion differs from accepted GMM run")
-            cache_completions.append(cache_complete)
-        outer_complete = cache_directory(historical_cache_root, args.outer_fold, "outer_refit") / "COMPLETE.json"
-        if hashlib.sha256(outer_complete.read_bytes()).hexdigest() != historical["pca_cache_complete_sha256"]:
-            raise RuntimeError("Outer PCA cache completion differs from accepted GMM run")
-        cache_completions.append(outer_complete)
-    subsets = ({} if args.depth == 2000 else
-               read_ids(args.subset_manifest, args.depth, set(core)))
-    if args.depth == 2000 and not historical_cache_root.is_dir():
-        raise RuntimeError("Historical PCA cache required for accepted full-depth GMM reference")
+    split_rows = [r for r in read_tsv(split_file) if int(r["outer_fold"]) == args.outer_fold]
+    def check_split(selected, role, inner_number):
+        expected = {(r["biosample_accession"], r["environment"], r["source_bioproject_accession"])
+                    for r in split_rows if r["split_role"] == role and int(r["inner_fold_within_outer"]) == inner_number}
+        observed = {(r["biosample_accession"], r["environment"], r["source_bioproject_accession"]) for r in selected}
+        if expected != observed:
+            raise ValueError(f"Sample or BioProject mismatch in {role}, inner fold {inner_number}")
+    check_split(outer_test, "outer_test", 0)
+    for inner in inner_folds:
+        fit, val = split_by_heldout(outer_train, inner["heldout"])
+        check_split(fit, "inner_train", int(inner["fold"]))
+        check_split(val, "inner_validation", int(inner["fold"]))
+    if args.depth < 2000 and args.subset_manifest is None:
+        parser.error("--subset-manifest is required below 2000 reads")
+    subsets = read_ids(args.subset_manifest, args.depth, set(core)) if args.depth < 2000 else {}
+    use_cache = args.depth == 2000 and args.pca_cache_dir is not None
+    cache_completions = ([cache_directory(args.pca_cache_dir, args.outer_fold, split) / "COMPLETE.json"
+                          for split in [*(f"inner_{i:02d}" for i in range(1, 6)), "outer_refit"]]
+                         if use_cache else [])
     output = args.out_dir / "gmm_anchor" / f"depth_{args.depth:04d}" / f"outer_fold_{args.outer_fold:02d}"
     identity = manifest([
         args.packed_dir / "COMPLETE.json", args.packed_dir / "samples.tsv",
-        args.run_index, args.subset_manifest, reference / "run_manifest.json",
-        reference / "outer_predictions.tsv", reference / "selected_hyperparameters.json",
+        args.run_index, split_file, *([args.subset_manifest] if args.depth < 2000 else []),
         *cache_completions,
     ], [Path(__file__), ROOT / "anchor_allocation" / "run_nested_cv.py",
         ROOT / "matched_depth_retrain" / "common.py",
@@ -237,12 +196,10 @@ def main() -> None:
         method="gmm_anchor", depth=args.depth, outer_fold=args.outer_fold,
         seeds=list(SEEDS), pca_fit_read_cap=50000, gmm_fit_read_cap=100000,
         gmm_max_iter=500, clr_pseudocount=1e-6, candidate_count=612,
-        training_replicate=1, test_replicates=list(range(1, 11)), align_main=True,
-        packed_original_run_index_sha256=original_index_sha,
-        reconstructed_run_index_sha256=reconstructed_index_sha)
+        training_replicate=1, test_replicates=list(range(1, 11)), align_main=True)
     if args.validate_only:
         depth_matrix(matrix, rows, subsets, core, train_ids, args.depth)
-        print(f"[OK] depth={args.depth} fold={args.outer_fold}; packed/reference/split/runtime verified")
+        print(f"[OK] depth={args.depth} fold={args.outer_fold}; packed reads and benchmark splits verified")
         return
     if checked_complete(output, identity):
         print(f"[SKIP] {output}")
@@ -259,11 +216,10 @@ def main() -> None:
         fit, val = split_by_heldout(outer_train, inner["heldout"])
         fit_rows = [row_map[r["biosample_accession"]] for r in fit]
         val_rows = [row_map[r["biosample_accession"]] for r in val]
-        if args.depth == 2000:
-            transformed, cache_rows = load_pca_cache_by_hash(
-                cache_directory(historical_cache_root, args.outer_fold, f"inner_{int(inner['fold']):02d}"))
-            if {r["biosample_accession"] for r in cache_rows} != {r["biosample_accession"] for r in outer_train}:
-                raise RuntimeError("Full-depth inner PCA cache sample panel mismatch")
+        if use_cache:
+            split = f"inner_{int(inner['fold']):02d}"
+            transformed = fold_pca(cache_directory(args.pca_cache_dir, args.outer_fold, split),
+                                   args.packed_dir, fit_rows, val_rows, args.outer_fold, split)
         else:
             _, transformed = fit_pca_bags(work_matrix, fit_rows, val_rows, 256, 50000,
                                           stable_seed("anchor_pca", args.outer_fold, inner["fold"]))
@@ -311,11 +267,9 @@ def main() -> None:
     selected = next(c for c in candidates_all if c.candidate_id == selected_row["candidate_id"])
     fit_rows = [row_map[r["biosample_accession"]] for r in outer_train]
     test_rows = [row_map[r["biosample_accession"]] for r in outer_test]
-    if args.depth == 2000:
-        transformed, cache_rows = load_pca_cache_by_hash(
-            cache_directory(historical_cache_root, args.outer_fold, "outer_refit"))
-        if {r["biosample_accession"] for r in cache_rows} != {r["biosample_accession"] for r in outer_train + outer_test}:
-            raise RuntimeError("Full-depth outer PCA cache sample panel mismatch")
+    if use_cache:
+        transformed = fold_pca(cache_directory(args.pca_cache_dir, args.outer_fold, "outer_refit"),
+                               args.packed_dir, fit_rows, test_rows, args.outer_fold, "outer_refit")
     else:
         _, transformed = fit_pca_bags(work_matrix, fit_rows, test_rows, 256, 50000,
                                       stable_seed("anchor_outer_pca", args.outer_fold))

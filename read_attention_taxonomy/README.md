@@ -1,7 +1,17 @@
 # Per-read Kraken2 classification
 
-**Input:** the same 150 × 2,000 forward 4-kb fragments, the audited FASTA MD5 manifest, Kraken2 2.17.1 and the full PlusPFP 2026-02-26 reference (`https://genome-idx.s3.amazonaws.com/kraken/k2_pluspfp_20260226.tar.gz`). The reference's `REFERENCE_COMPLETE.json` is SHA-bound in `BENCHMARK_INPUTS.json`.
+From the repository root, run `bash scheduler/site_examples/read_attention_taxonomy/submit_full_pluspfp.sh` on Slurm. Set `BENCHMARK_WORKSPACE` to the data directory and `KRAKEN2_IMAGE` to the Kraken2 container. The workflow uses the 150 BioSample FASTAs in `$BENCHMARK_WORKSPACE/ont_fastas`. To use another FASTA directory, set `SOURCE_FASTAS`.
 
-**Output:** a Kraken2 classification record and numeric taxid for each read, sample reports, input/reference audits and completion marker. Taxonomy models and within-taxon probes consume these files.
+The jobs prepare the full PlusPFP reference dated February 26, 2026, verify the FASTAs against [their checksums](../metadata/core_fasta_md5.tsv), and classify all 300,000 reads. Each sample has a numeric taxid file in `classifications/` and a Kraken2 report in `reports/`. The output directory defaults to `embedding_results/method_benchmark_data_20260503/analyses/ont_kraken2` under the workspace.
 
-**Run:** set `PROJECT_ROOT`, `DATA_ROOT`, `OUT_DIR`, `DB_ROOT`, `SOURCE_FASTAS`, `MD5_MANIFEST`, and `OLD_REPORT_REMOTE`, then run `bash scheduler/site_examples/read_attention_taxonomy/submit_full_pluspfp_replay.sh` from a Slurm login node. The wrapper schedules reference preparation, per-read classification, and output auditing. It records job IDs in `jobs.tsv` and writes Slurm logs under the output directory.
+To prepare the ONT taxonomy model inputs, run `python reproduce.py ont-subsets` and then the following commands for each depth group. The 150 sample tasks may run in parallel.
+
+```bash
+for stage in 2000 low9; do
+  python read_attention_taxonomy/build_depth_reports.py --stage "$stage" --shard || exit 1
+  for i in $(seq 1 150); do
+    python read_attention_taxonomy/build_depth_reports.py --stage "$stage" --sample-index "$i" || exit 1
+  done
+  python read_attention_taxonomy/build_depth_reports.py --stage "$stage" --finalize || exit 1
+done
+```

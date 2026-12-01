@@ -12,6 +12,7 @@ ROOT=Path(os.environ.get('BENCHMARK_WORKSPACE',os.environ.get('PROJECT_ROOT',str
 HERE=Path(__file__).resolve().parent
 BASE=ROOT/'embedding_results/method_benchmark_data_20260503/analyses'
 OUT=Path(os.environ.get('WITHIN_TAXON_WORK',str(BASE/'within_exact_taxid_project_nested')))
+KRAKEN=Path(os.environ.get("ONT_KRAKEN_ROOT", BASE / "ont_kraken2"))
 CLEAN=PACKAGE
 SOURCE=HERE
 import joint
@@ -43,7 +44,7 @@ def prepare():
  groups=read(HERE/'inputs/groups.tsv')
  ids={g['taxid']:g for g in groups};pool=[];sources={};rx=re.compile(r'read(\d{6})')
  for m in read(CLEAN/'metadata/core_samples.tsv'):
-  sid=m['biosample_accession'];p=BASE/'core_kraken2_per_read_pinned_20260226_replay_v1/classifications'/f'{sid}.kraken.tsv.gz'
+  sid=m['biosample_accession'];p=KRAKEN/'classifications'/f'{sid}.kraken.tsv.gz'
   sources[str(p)]=sha(p)
   with gzip.open(p,'rt') as f:
    for line in f:
@@ -68,7 +69,7 @@ def prepare():
  evo=np.zeros((len(pool),4096),dtype=np.float32);tnf=np.zeros((len(pool),136),dtype=np.float32)
  feature_sources=[]
  for sid in sorted({k[0] for k in wanted}):
-  fasta=BASE/'core_kraken2_per_read_frag4000_shift0_v1/fastas'/f'{sid}.fasta';sources[str(fasta)]=sha(fasta)
+  fasta=Path(os.environ.get('SOURCE_FASTAS',ROOT/'ont_fastas'))/f'{sid}.fasta';sources[str(fasta)]=sha(fasta)
   seqs={};rid=None;pieces=[]
   def store():
    if rid is not None and (sid,rid) in wanted:seqs[rid]=''.join(pieces)
@@ -94,7 +95,7 @@ def prepare():
  for g in groups:
   p=plan[g['cohort'],g['taxid']]
   assert (p['train_n'],p['test_n'],len(p['splits']),','.join(p['labels']))==(int(g['train_reads_per_environment']),int(g['test_reads_per_environment']),int(g['n_outer_splits']),g['environments'])
- dump(OUT/'PROTOCOL.json',dict(n_taxa=9,n_permutations=N_PERM,selection='All bacterial family/genus/species exact-taxid groups passing the nested planner',classification='pinned_20260226_replay_v1; direct assignments only; no descendants',C_grid=fit.C_GRID,max_iter=fit.MAX_ITER,optimizer_tolerance=1e-4,precision_retry='On a convergence warning, retry identical standardized values in float64 with unchanged objective, C and tolerance',seed=joint.SEED,acceptance='Only all-nine nested-plan feasibility; identical planner for observed and permuted maps; no feature or outcome screening',permutation='One BioProject-label map shared across all groups, preserving global project-label counts; rebuild and retune each plan',primary='Unweighted mean across taxa of mean outer-fold balanced accuracy minus 1/K',source_sha256={p.name:sha(p) for p in [HERE/'planner.py',HERE/'probe.py',HERE/'joint.py',path]},input_sources=sources))
+ dump(OUT/'PROTOCOL.json',dict(n_taxa=9,n_permutations=N_PERM,selection='All bacterial family/genus/species exact-taxid groups passing the nested planner',classification='Kraken2 PlusPFP 2026-02-26; direct taxid assignments',C_grid=fit.C_GRID,max_iter=fit.MAX_ITER,optimizer_tolerance=1e-4,precision_retry='On a convergence warning, retry identical standardized values in float64 with unchanged objective, C and tolerance',seed=joint.SEED,acceptance='Only all-nine nested-plan feasibility; identical planner for observed and permuted maps; no feature or outcome screening',permutation='One BioProject-label map shared across all groups, preserving global project-label counts; rebuild and retune each plan',primary='Unweighted mean across taxa of mean outer-fold balanced accuracy minus 1/K',source_sha256={p.name:sha(p) for p in [HERE/'planner.py',HERE/'probe.py',HERE/'joint.py',path]},input_sources=sources))
  dump(OUT/'PREPARE_COMPLETE.json',dict(complete=True,n_reads=len(pool),outputs={n:sha(OUT/n) for n in ['groups.tsv','candidate_read_pool.tsv','feature_sources.tsv','evo2_l2.npy','tnf_canonical_4mer.npy','PROTOCOL.json']}))
 
 _POOL=None;_KEYS=None
@@ -156,7 +157,9 @@ def run_unit(permutation,rep):
  if predictions:write(dest/'predictions.tsv',predictions);write(dest/'tuning.tsv',trials)
  dump(dest/'optimization_diagnostics.json',fit.FIT_DIAGNOSTICS)
  import sklearn
- cpu=next((line.split(':',1)[1].strip() for line in Path('/proc/cpuinfo').read_text().splitlines() if line.startswith('model name')),'unknown')
+ cpuinfo = Path('/proc/cpuinfo')
+ cpu = next((line.split(':', 1)[1].strip() for line in cpuinfo.read_text().splitlines()
+             if line.startswith('model name')), 'unknown') if cpuinfo.is_file() else platform.processor()
  dump(dest/'COMPLETE.json',dict(complete=True,permutation=permutation,representation=rep,n_taxa=len(scores),convergence_warnings=warnings,iteration_limit=fit.MAX_ITER,optimization_fits=len(fit.FIT_DIAGNOSTICS),float64_retries=sum(len(d['attempts'])>1 for d in fit.FIT_DIAGNOSTICS),max_iterations_used=max(max(d['n_iter']) for d in fit.FIT_DIAGNOSTICS),optimization_diagnostics_sha256=sha(dest/'optimization_diagnostics.json'),seconds=time.time()-t0,hostname=platform.node(),cpu_model=cpu,python=sys.version,numpy=np.__version__,sklearn=sklearn.__version__,protocol_sha256=sha(OUT/'PROTOCOL.json'),script_sha256=sha(__file__),outputs={n:sha(dest/n) for n in ['taxon_scores.tsv','coverage.tsv']}))
  print(rep,permutation,'seconds',round(time.time()-t0,2),'mean',np.mean([r['improvement'] for r in scores]),flush=True)
 

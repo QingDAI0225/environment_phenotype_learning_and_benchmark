@@ -4,6 +4,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import io
+import os
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -50,6 +51,7 @@ def write_tsv(path: Path, rows: list[dict[str, object]], fields: list[str]) -> N
 
 
 def shift0_files(run_dir: Path, layer_label: str) -> list[Path]:
+    run_dir = Path(os.environ.get("BENCHMARK_WORKSPACE", ".")) / run_dir
     layer_num = "20" if layer_label == "L20" else "27"
     suffix = f"_shift0_blocks.{layer_num}.mlp.l3.npy"
     return sorted(run_dir.glob(f"*{suffix}"))

@@ -1,7 +1,0 @@
-bioproject	biosample	selected	original_panel	original_reason	host	sample_name	sample_description
-PRJNA1480958	SAMN61046827	False	challenging	nonhuman_host	Homo. Sapiens	pre-FMT1	pre-FMT 074
-PRJNA1480958	SAMN61046828	True	challenging	nonhuman_host	Homo. Sapiens	post-FMT1	post-FMT 074
-PRJNA1480958	SAMN61046829	False	challenging	nonhuman_host	Homo. Sapiens	pre-FMT2	pre-FMT 076
-PRJNA1480958	SAMN61046830	False	challenging	nonhuman_host	Homo. Sapiens	post-FMT2	post-FMT 076
-PRJNA1480958	SAMN61046831	False	challenging	nonhuman_host	Homo. Sapiens	pre-FMT3	pre-FMT 077
-PRJNA1480958	SAMN61046832	False	challenging	nonhuman_host	Homo. Sapiens	post-FMT3	post-FMT 077

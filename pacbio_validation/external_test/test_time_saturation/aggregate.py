@@ -2,6 +2,7 @@
 """Aggregate PacBio fixed-model test-time saturation by panel and method."""
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import json
@@ -10,12 +11,15 @@ from pathlib import Path
 import numpy as np
 from sklearn.metrics import accuracy_score, balanced_accuracy_score, f1_score
 
-from plot_panels import DEPTHS, METHODS, plot_panels
-
 ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[5])))
 PANEL = ROOT / "pacbio_validation/external_test"
-OUT = Path(__file__).resolve().parent
+OUT = ROOT / "pacbio_validation/external_test/test_time_saturation"
 CLASSES = ("Freshwater", "Gut", "Marine", "Soil", "Wastewater")
+DEPTHS = (5, 10, 20, 50, 100, 300, 500, 1000, 1500)
+METHODS = (
+    "xgb_family", "enet_species", "taxonomy_abmil_species", "taxonomy_abmil_genus",
+    "evo2_abmil_3seed", "evo2_abmil_10seed", "gmm_anchor", "kmeans_xgb", "kmeans_lda",
+)
 
 
 def sha(path):
@@ -56,6 +60,9 @@ def score(truth, probs, panel):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--methods", nargs="+", choices=METHODS, default=METHODS[:-2])
+    methods = parser.parse_args().methods
     prepared = json.loads((OUT / "PREPARED.json").read_text())
     if prepared["identity"]["base_seed"] != 1729 or list(prepared["identity"]["depths"]) != list(DEPTHS):
         raise RuntimeError("Unexpected frozen PacBio subset protocol")
@@ -65,8 +72,8 @@ def main():
     index = {sample: i for i, sample in enumerate(samples)}
     truth = [row["environment"] for row in metadata]
     source_panel = [row["panel"] for row in metadata]
-    evaluation_groups = {row["biosample"]: row for row in read(PANEL / "evaluation_groups.tsv")}
-    if len(evaluation_groups) != 148 or any(
+    evaluation_groups = {row["biosample"]: row for row in read((PANEL / "evaluation_groups.tsv" if (PANEL / "evaluation_groups.tsv").is_file() else Path(__file__).resolve().parents[1] / "metadata/evaluation_groups.tsv"))}
+    if set(evaluation_groups) != set(samples) or any(
         evaluation_groups[row["biosample_accession"]]["source_panel"] != row["panel"]
         or evaluation_groups[row["biosample_accession"]]["environment"].capitalize() != row["environment"]
         or evaluation_groups[row["biosample_accession"]]["bioproject"] != row["source_bioproject_accession"]
@@ -74,19 +81,19 @@ def main():
     ):
         raise RuntimeError("Evaluation groups disagree with frozen source manifest")
     panel = [evaluation_groups[sample]["evaluation_panel"] for sample in samples]
-    if len(samples) != 148 or len(index) != 148:
+    if not samples or len(index) != len(samples):
         raise RuntimeError("Unexpected PacBio panel")
-    conditions = [(depth, rep) for depth in DEPTHS for rep in range(1, 11)]
+    conditions = [(depth, rep) for depth in DEPTHS for rep in range(1, 11)] + [(2000, 1)]
     condition_index = {condition: i for i, condition in enumerate(conditions)}
     prediction_rows = []
     metric_rows = []
     summary_rows = []
     prepared_sha256 = sha(OUT / "PREPARED.json")
     indices_sha256 = sha(OUT / "subset_indices.npz")
-    for method in METHODS:
+    for method in methods:
         paths = members(method)
         lda_replications = method == "kmeans_lda"
-        summed = np.zeros((9, 90, 148, 5) if lda_replications else (90, 148, 5), dtype=np.float64)
+        summed = np.zeros((9, len(conditions), len(samples), 5) if lda_replications else (len(conditions), len(samples), 5), dtype=np.float64)
         for member in paths:
             marker = json.loads((member / "COMPLETE.json").read_text())
             if marker.get("prepared_sha256", prepared_sha256) != prepared_sha256:
@@ -96,7 +103,7 @@ def main():
             if marker["predictions_sha256"] != sha(member / "predictions.tsv"):
                 raise RuntimeError(f"Changed member predictions: {member}")
             model_replication = int(member.name.rsplit("seed", 1)[1]) - 1 if lda_replications else 0
-            seen = np.zeros((90, 148), dtype=np.uint8)
+            seen = np.zeros((len(conditions), len(samples)), dtype=np.uint8)
             with (member / "predictions.tsv").open(newline="") as handle:
                 for row in csv.DictReader(handle, delimiter="\t"):
                     condition = condition_index[(int(row["depth"]), int(row["replicate"]))]
@@ -111,28 +118,8 @@ def main():
             if not np.all(seen == 1):
                 raise RuntimeError(f"Incomplete member: {member}")
         probabilities = summed / (6 if lda_replications else len(paths))
-        full_path = PANEL / method / "ensemble/predictions.tsv"
-        full = {row["biosample_accession"]: row for row in read(full_path)}
-        if set(full) != set(samples):
-            raise RuntimeError(f"Full-depth endpoint sample mismatch: {method}")
-        full_by_model = []
-        if lda_replications:
-            for model_replication in range(1, 10):
-                fold_values = []
-                for fold in range(1, 7):
-                    path = PANEL / "kmeans_lda/members" / f"member_fold{fold:02d}_seed{model_replication:02d}/predictions.tsv"
-                    rows = {row["biosample_accession"]: row for row in read(path)}
-                    if set(rows) != set(samples):
-                        raise RuntimeError(f"Full-depth LDA member mismatch: {path}")
-                    fold_values.append(np.asarray([[float(rows[sample][f"prob_{label}"]) for label in CLASSES]
-                                                   for sample in samples]))
-                full_by_model.append(np.mean(fold_values, axis=0))
-        for condition, (depth, rep) in enumerate(conditions + [(2000, 1)]):
-            if lda_replications:
-                model_values = probabilities[:, condition] if depth != 2000 else np.asarray(full_by_model)
-            else:
-                endpoint = np.asarray([[float(full[sample][f"prob_{label}"]) for label in CLASSES] for sample in samples])
-                model_values = [probabilities[condition] if depth != 2000 else endpoint]
+        for condition, (depth, rep) in enumerate(conditions):
+            model_values = probabilities[:, condition] if lda_replications else [probabilities[condition]]
             for model_replication, values in enumerate(model_values, start=1):
                 if not np.allclose(values.sum(axis=1), 1.0, atol=1e-5):
                     raise RuntimeError(f"Invalid probabilities: {method} {depth} {rep} {model_replication}")
@@ -164,7 +151,6 @@ def main():
     write(OUT / "predictions.tsv", prediction_rows)
     write(OUT / "metrics.tsv", metric_rows)
     write(OUT / "summary.tsv", summary_rows)
-    plot_panels(summary_rows, OUT)
     print("[COMPLETE]", OUT / "summary.tsv")
 
 

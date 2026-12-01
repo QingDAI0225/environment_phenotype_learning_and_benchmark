@@ -9,6 +9,7 @@
 #SBATCH --output=slurm_logs/xgb64_genus_species_2000_%A_%a.out
 #SBATCH --error=slurm_logs/xgb64_genus_species_2000_%A_%a.err
 set -euo pipefail
+BENCHMARK_REPO="${BENCHMARK_REPO:-${SLURM_SUBMIT_DIR:-$PWD}}"
 PROJECT_ROOT="${PROJECT_ROOT:-${SLURM_SUBMIT_DIR:-$PWD}}"
 export PROJECT_ROOT
 
@@ -23,9 +24,9 @@ test -f "$ROOT/reports_2000/REPORTS_COMPLETE.json"
 export PYTHONNOUSERSITE=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=4
 unset PYTHONPATH
 exec "$PROJECT/conda_envs/method_benchmark_ml_v2/bin/python" \
-  "$PROJECT/git_export/metagenomic_environment_benchmark_release/taxonomy/matched_depth_retrain/classical.py" \
+  "${BENCHMARK_REPO}/taxonomy/matched_depth_retrain/classical.py" \
   --method xgb --rank "$RANK" --depth 2000 --outer-fold "$FOLD" \
-  --train-replicate 1 --source-root "$ROOT/source_compat" \
+  --train-replicate 1 \
   --subset-manifest "$ROOT/reports_2000/sampled_read_id_manifest.tsv" \
   --report-root "$ROOT/reports_2000" --out-dir "$ROOT/results" \
   --align-main --xgb-random-trials 64 --enet-max-iter 20000 --xgb-jobs 4

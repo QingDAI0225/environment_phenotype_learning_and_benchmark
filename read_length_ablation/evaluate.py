@@ -121,7 +121,10 @@ def main() -> None:
     project_index = defaultdict(list)
     for index, project in enumerate(projects):
         project_index[project].append(index)
-    unique_projects = sorted(project_index)
+    group_order = rows(Path(__file__).with_name("bootstrap_groups.tsv"))
+    unique_projects = [f"{row['environment']} / {row['group']}" for row in group_order]
+    if len(unique_projects) != 30 or set(unique_projects) != set(project_index):
+        raise ValueError("Bootstrap groups differ from the 30 ONT environment groups")
     rng = np.random.default_rng(SEED)
     boot = {key: np.empty(args.bootstrap, dtype=np.float64) for key in predictions}
     for replicate in range(args.bootstrap):
@@ -182,34 +185,6 @@ def main() -> None:
     write_tsv(out / "paired_comparisons.tsv", comparisons)
     if interactions:
         write_tsv(out / "interaction_effects.tsv", interactions)
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    fig, ax = plt.subplots(figsize=(6.2, 4.2), constrained_layout=True)
-    for method, label, color in (("evo2", "Evo2", "#087e8b"),
-                                 ("tnf", "TNF", "#8d5a97")):
-        if method not in methods:
-            continue
-        series = sorted((row for row in result_rows if row["method"] == method),
-                        key=lambda row: row["length_bp"])
-        xs = np.arange(len(series))
-        values = np.asarray([row["macro_f1"] for row in series])
-        low = np.asarray([row["ci95_low"] for row in series])
-        high = np.asarray([row["ci95_high"] for row in series])
-        ax.fill_between(xs, low, high, color=color, alpha=0.14)
-        ax.plot(xs, values, marker="o", linewidth=1.8, color=color, label=label)
-    ax.set_xticks(np.arange(len(lengths)),
-                  [f"{length // 1000} kb" if length >= 1000 else f"{length} bp"
-                   for length in sorted(lengths)])
-    ax.set_xlabel("Fragment length; 8 Mb per BioSample")
-    ax.set_ylabel("Out-of-fold macro-F1")
-    ax.set_title("Shading: 95% BioProject bootstrap interval", fontsize=10)
-    ax.set_ylim(0, 1)
-    ax.grid(axis="y", alpha=0.2)
-    ax.legend(frameon=False)
-    fig.savefig(out / "macro_f1_by_length.png", dpi=220)
-    fig.savefig(out / "macro_f1_by_length.pdf")
-    plt.close(fig)
     (out / "COMPLETE.json").write_text(json.dumps({
         "n_samples": 150, "n_benchmark_projects": len(unique_projects),
         "methods": list(methods),
@@ -224,8 +199,7 @@ def main() -> None:
         "feature_sha256": feature_hashes,
         "output_sha256": {name: sha(out / name) for name in
                           ("oof_predictions.tsv", "fold_macro_f1.tsv", "macro_f1_summary.tsv",
-                           "paired_comparisons.tsv", "macro_f1_by_length.png",
-                           "macro_f1_by_length.pdf") +
+                           "paired_comparisons.tsv") +
                           (("interaction_effects.tsv",) if interactions else ())},
     }, indent=2, sort_keys=True) + "\n")
 

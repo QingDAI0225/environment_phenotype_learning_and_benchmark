@@ -1,27 +1,13 @@
 #!/usr/bin/env python3
 """Paired, environment-signature-stratified BioProject cluster bootstrap CIs."""
+from pathlib import Path
 import csv,json
 from collections import defaultdict
 import numpy as np
-from aggregate import OUT,PANEL,CLASSES,read_tsv,write_tsv,digest
 BOOTSTRAPS=5000
 SEED=314159
 
-def compute():
- summary=read_tsv(OUT/'summary.tsv')
- samples=read_tsv(PANEL/'packed_panel/samples.tsv');ids=[r['biosample_accession'] for r in samples]
- lookup={s:i for i,s in enumerate(ids)};labels={s:i for i,s in enumerate(CLASSES)}
- truth=np.array([labels[r['environment']] for r in samples])
- groups={r['biosample']:r['evaluation_panel'] for r in read_tsv(PANEL/'evaluation_groups.tsv')}
- dimensions={(r['method'],int(r['depth'])):(int(r['n_train_replicates']),int(r['n_test_replicates'])) for r in summary}
- predictions={k:np.full((nt*nv,len(ids)),-1,dtype=np.int8) for k,(nt,nv) in dimensions.items()}
- with (OUT/'predictions.tsv').open() as f:
-  for row in csv.DictReader(f,delimiter='\t'):
-   key=(row['method'],int(row['depth']));nt,nv=dimensions[key]
-   i=(int(row['training_replicate'])-1)*nv+int(row['test_replicate'])-1;j=lookup[row['biosample_accession']]
-   if predictions[key][i,j]!=-1:raise RuntimeError('Duplicate prediction')
-   predictions[key][i,j]=labels[row['predicted_label']]
- if any((v<0).any() for v in predictions.values()):raise RuntimeError('Missing repeat/sample predictions')
+def add_intervals(summary,samples,groups,ids,truth,predictions):
  rng=np.random.default_rng(SEED);design={};weights={};panels={}
  for panel in ('canonical','challenging','all'):
   chosen=[i for i,s in enumerate(ids) if groups[s] in (('canonical','challenging') if panel=='all' else (panel,))]
@@ -58,9 +44,28 @@ def compute():
   output.append(record);mapping[(method,panel,depth)]=record
  for row in summary:
   ci=mapping[(row['method'],row['panel'],int(row['depth']))];row['macro_f1_observed_ci95_lower']=ci['ci95_lower'];row['macro_f1_observed_ci95_upper']=ci['ci95_upper']
+ return output,weights,design
+
+def compute():
+ from scoring import OUT,PANEL,CLASSES,read_tsv,write_tsv,digest
+ summary=read_tsv(OUT/'summary.tsv')
+ samples=read_tsv(PANEL/'packed_panel/samples.tsv');ids=[r['biosample_accession'] for r in samples]
+ lookup={s:i for i,s in enumerate(ids)};labels={s:i for i,s in enumerate(CLASSES)}
+ truth=np.array([labels[r['environment']] for r in samples])
+ groups={r['biosample']:r['evaluation_panel'] for r in read_tsv((PANEL / "evaluation_groups.tsv" if (PANEL / "evaluation_groups.tsv").is_file() else Path(__file__).resolve().parents[1] / "metadata/evaluation_groups.tsv"))}
+ dimensions={(r['method'],int(r['depth'])):(int(r['n_train_replicates']),int(r['n_test_replicates'])) for r in summary}
+ predictions={k:np.full((nt*nv,len(ids)),-1,dtype=np.int8) for k,(nt,nv) in dimensions.items()}
+ with (OUT/'predictions.tsv').open() as f:
+  for row in csv.DictReader(f,delimiter='\t'):
+   key=(row['method'],int(row['depth']));nt,nv=dimensions[key]
+   i=(int(row['training_replicate'])-1)*nv+int(row['test_replicate'])-1;j=lookup[row['biosample_accession']]
+   if predictions[key][i,j]!=-1:raise RuntimeError('Duplicate prediction')
+   predictions[key][i,j]=labels[row['predicted_label']]
+ if any((v<0).any() for v in predictions.values()):raise RuntimeError('Missing repeat/sample predictions')
+ output,weights,design=add_intervals(summary,samples,groups,ids,truth,predictions)
  write_tsv(OUT/'confidence_intervals.tsv',output);write_tsv(OUT/'summary.tsv',summary)
  np.savez_compressed(OUT/'bioproject_bootstrap_weights.npz',**{k:v.astype(np.int16) for k,v in weights.items()})
- payload={'confidence_level':.95,'replicates':BOOTSTRAPS,'seed':SEED,'unit':'source_bioproject_accession','stratification':'joint environment-label signature within each panel','paired_across':'all methods and depths within each panel','estimator':'mean of separately scored training-repeat/test-repeat macro-F1 values, not F1 of probabilities ensembled over training repeats','training_repeats_resampled':False,'uncertainty':'external BioProject sampling conditional on the fitted ONT models and frozen read subsets','singleton_strata_limitation':'Between-project variability is not identifiable for environment signatures represented by a single BioProject; that project is retained in every draw.','panels':design,'sample_metadata_sha256':digest(PANEL/'packed_panel/samples.tsv'),'evaluation_groups_sha256':digest(PANEL/'evaluation_groups.tsv'),'predictions_sha256':digest(OUT/'predictions.tsv'),'confidence_intervals_sha256':digest(OUT/'confidence_intervals.tsv'),'bootstrap_weights_sha256':digest(OUT/'bioproject_bootstrap_weights.npz'),'script_sha256':digest(__import__('pathlib').Path(__file__))}
+ payload={'confidence_level':.95,'replicates':BOOTSTRAPS,'seed':SEED,'unit':'source_bioproject_accession','stratification':'joint environment-label signature within each panel','paired_across':'all methods and depths within each panel','estimator':'mean of separately scored training-repeat/test-repeat macro-F1 values, not F1 of probabilities ensembled over training repeats','training_repeats_resampled':False,'uncertainty':'external BioProject sampling conditional on the fitted ONT models and frozen read subsets','singleton_strata_limitation':'Between-project variability is not identifiable for environment signatures represented by a single BioProject; that project is retained in every draw.','panels':design,'sample_metadata_sha256':digest(PANEL/'packed_panel/samples.tsv'),'evaluation_groups_sha256':digest((PANEL / "evaluation_groups.tsv" if (PANEL / "evaluation_groups.tsv").is_file() else Path(__file__).resolve().parents[1] / "metadata/evaluation_groups.tsv")),'predictions_sha256':digest(OUT/'predictions.tsv'),'confidence_intervals_sha256':digest(OUT/'confidence_intervals.tsv'),'bootstrap_weights_sha256':digest(OUT/'bioproject_bootstrap_weights.npz'),'script_sha256':digest(__import__('pathlib').Path(__file__))}
  (OUT/'CI_COMPLETE.json').write_text(json.dumps(payload,indent=2)+'\n')
  print('[COMPLETE] 95% BioProject cluster bootstrap CIs',flush=True)
  return output

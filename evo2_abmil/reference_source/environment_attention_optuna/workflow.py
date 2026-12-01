@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 from collections import defaultdict
 import json
 import sys
@@ -43,9 +44,6 @@ IMPLEMENTATION_FILES = (
     HERE / "workflow.py",
     HERE / "search_space.py",
     HERE / "run_unit.py",
-    HERE / "run_array.slurm",
-    HERE / "init.slurm",
-    HERE / "submit.sh",
     HERE / "io_utils.py",
     HERE / "splits.py",
     HERE / "check_runtime.py",
@@ -67,7 +65,7 @@ def build_embedding_asset_manifest(run_index: Path, output_path: Path) -> None:
     assets: list[dict[str, object]] = []
     for sample in canonical_sample_rows(rows):
         source = source_by_sample[sample["biosample_accession"]]
-        files = shift0_files(Path(source["embedding_path_l20_frag4000"]), "L20")
+        files = shift0_files(Path(os.environ.get("BENCHMARK_WORKSPACE", ".")) / source["embedding_path_l20_frag4000"], "L20")
         if len(files) != 2000:
             raise RuntimeError(
                 f"Expected exactly 2000 shift0 L20 embeddings for {sample['biosample_accession']}, "

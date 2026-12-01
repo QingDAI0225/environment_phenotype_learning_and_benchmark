@@ -37,7 +37,7 @@ def arguments() -> argparse.Namespace:
     parser.add_argument("--rank", choices=("genus", "species"), default="species")
     parser.add_argument("--outer-fold", type=int, choices=range(1, 7), required=True)
     parser.add_argument("--train-replicate", type=int, choices=range(1, 11), required=True)
-    parser.add_argument("--source-root", type=Path, required=True)
+    parser.add_argument("--source-root", type=Path, help="Optional fold manifests for a custom index and split")
     parser.add_argument("--selected-depth-root", type=Path)
     parser.add_argument("--subset-manifest", type=Path, required=True)
     parser.add_argument("--report-root", type=Path, required=True)
@@ -167,8 +167,6 @@ def main() -> None:
     output = (args.out_dir / "taxonomy_abmil" / args.rank / f"depth_{args.depth:04d}" /
               f"train_rep_{args.train_replicate:02d}" / f"outer_fold_{args.outer_fold:02d}")
     inputs = [
-        args.source_root / f"outer_fold_{args.outer_fold:02d}" / "run_manifest.json",
-        args.source_root / f"outer_fold_{args.outer_fold:02d}" / "outer_ensemble_predictions.tsv",
         Path(source["split_manifest"]), Path(source["embedding"]["run_index"]),
         args.subset_manifest,
     ]

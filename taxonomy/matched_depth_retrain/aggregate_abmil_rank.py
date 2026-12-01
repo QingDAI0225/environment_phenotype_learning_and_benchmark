@@ -15,8 +15,8 @@ from sklearn.metrics import f1_score
 PROJECT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[4])))
 ANALYSES = PROJECT / "embedding_results/method_benchmark_data_20260503/analyses"
 RESULTS = ANALYSES / "taxonomy_training_matched_fullpluspfp_v1/results/taxonomy_abmil"
-PINNED = ANALYSES / "taxonomy_pinned_kraken_reproduction_v1/abmil"
-SUBSETS = ANALYSES / "abmil_reconstructed_index_parity_v1/frozen_inputs/subsets_nine.tsv"
+PINNED = ANALYSES / "ont_taxonomy_full_depth/abmil"
+SUBSETS = ANALYSES / "ont_read_subsets/subsets_nine.tsv"
 DEPTHS = (5, 10, 20, 50, 100, 300, 500, 1000, 1500)
 CLASSES = ("Freshwater", "Gut", "Marine", "Soil", "Wastewater")
 

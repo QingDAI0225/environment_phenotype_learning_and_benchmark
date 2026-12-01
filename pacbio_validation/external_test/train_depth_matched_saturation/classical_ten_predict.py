@@ -18,7 +18,7 @@ import sklearn
 ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[5])))
 PANEL = ROOT / "pacbio_validation/external_test"
 FIXED = PANEL / "test_time_saturation"
-OUT = Path(__file__).resolve().parent
+OUT = ROOT / "pacbio_validation/external_test/train_depth_matched_saturation"
 ANALYSES = ROOT / "embedding_results/method_benchmark_data_20260503/analyses"
 SOURCE = ANALYSES / "environment_attention_optuna_expanded56_v2/embedding"
 CLASSES = ("Freshwater", "Gut", "Marine", "Soil", "Wastewater")
@@ -73,9 +73,7 @@ def main() -> None:
     parser.add_argument("--train-rep", type=int, choices=range(1,11), required=True)
     args = parser.parse_args()
     root = ANALYSES / "taxonomy_training_matched_fullpluspfp_v1"
-    snapshot = root / "source_snapshot"
-    sys.path[:0] = [str(snapshot / x) for x in
-                    ("matched_depth_retrain", "taxonomy", "environment_attention_optuna", "shared", "embedding_depth_retrain")]
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "taxonomy/matched_depth_retrain"))
     from classical import fit_predict  # noqa: E402
     from common import kraken_counts, parse_report  # noqa: E402
     from splits import split_sample_ids  # noqa: E402
@@ -84,11 +82,11 @@ def main() -> None:
     marker = json.loads((source / "COMPLETE.json").read_text())
     if marker["artifacts"]["selected_candidate.json"] != sha(source / "selected_candidate.json") or \
        marker["artifacts"]["outer_predictions.tsv"] != sha(source / "outer_predictions.tsv"):
-        raise RuntimeError("Archived ONT depth result changed")
+        raise RuntimeError("ONT depth result changed")
     selected = json.loads((source / "selected_candidate.json").read_text())["config"]
     split_path = next(Path(p) for p in marker["identity"]["inputs"] if p.endswith("core_project_nested_splits.tsv"))
     if marker["identity"]["inputs"][str(split_path)] != sha(split_path):
-        raise RuntimeError("Archived split changed")
+        raise RuntimeError("ONT split changed")
     splits = read_tsv(split_path)
     core = {row["biosample_accession"]: row for row in splits if int(row["outer_fold"]) == args.fold}
     outer_train = set().union(*(split_sample_ids(splits, args.fold, inner, "inner_train")
@@ -117,9 +115,9 @@ def main() -> None:
                            for sample in test_order])
     parity_error = float(np.abs(parity - expected).max())
     if parity_error > 1e-5 or not converged:
-        raise RuntimeError(f"ONT refit replay failed: {source}, error={parity_error:g}, converged={converged}")
+        raise RuntimeError(f"ONT refit predictions differ: {source}, error={parity_error:g}, converged={converged}")
     samples = read_tsv(PANEL / "packed_panel/samples.tsv")
-    if len(samples) != 148:
+    if not samples or len({r["biosample_accession"] for r in samples}) != len(samples):
         raise RuntimeError("PacBio sample panel changed")
     counts = pacbio_counts(args.method, args.depth, samples, parse_report)
     sample_order = [row["biosample_accession"] for row in samples]

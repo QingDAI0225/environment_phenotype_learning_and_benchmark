@@ -1,7 +1,0 @@
-{
-  "source": "pacbio_validation/external_test/train_depth_matched_saturation/predictions.tsv",
-  "source_sha256": "d641c8ed38a4be905b511aae9bb13aabde941e9ac81d8278d99d951eedcccf8c",
-  "polar_biosamples": 21,
-  "estimator": "same-depth ONT fold/seed ensemble within each training repeat; errors evaluated against Marine, not against canonical/challenging; depth<2000 includes 10 training x10 test repeats",
-  "labels_modified": false
-}

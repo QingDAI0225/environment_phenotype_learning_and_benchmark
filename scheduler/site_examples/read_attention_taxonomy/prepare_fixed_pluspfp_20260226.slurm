@@ -12,8 +12,8 @@ PROJECT_ROOT="${PROJECT_ROOT:-${SLURM_SUBMIT_DIR:-$PWD}}"
 export PROJECT_ROOT
 PROJECT=${PROJECT_ROOT}
 URL=https://genome-idx.s3.amazonaws.com/kraken/k2_pluspfp_20260226.tar.gz
-ROOT=$PROJECT/reference/kraken2
-DB=$ROOT/k2_pluspfp_full_20260226
+ROOT=${DB_STORE:-$PROJECT/reference/kraken2}
+DB=${DB_ROOT:-$ROOT/k2_pluspfp_full_20260226}
 EXISTING=${PROJECT_ROOT}/reference/kraken2/k2_pluspfp_20260226.tar.gz
 DOWNLOADED=$ROOT/k2_pluspfp_20260226.tar.gz
 EXPECTED_ARCHIVE_MD5=33cf0638cfa9cdf331a80ec493bcff08
@@ -83,4 +83,3 @@ report={
 print(json.dumps(report,sort_keys=True))
 PY
 mv "$STAGE" "$DB"
-touch "$ARCHIVE" "$DB/hash.k2d" "$DB/opts.k2d" "$DB/taxo.k2d" "$DB/REFERENCE_COMPLETE.json"

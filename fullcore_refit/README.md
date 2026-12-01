@@ -2,4 +2,10 @@
 
 These helpers fit the selected model configurations on all 150 ONT core samples for fixed-model PacBio prediction. Matched-depth PacBio prediction uses the corresponding outer-fold ONT models.
 
-Checkpoint locations are listed in `BENCHMARK_INPUTS.json` and `EXTERNAL_ASSETS.tsv`.
+Set `BENCHMARK_WORKSPACE` to the data directory. Write the refits to `$BENCHMARK_WORKSPACE/fullcore_models`. Set `BENCHMARK_FULLCORE` to use a different directory for both training and inference.
+
+For fixed-model Evo2 ABMIL, `build_embedding_pca_cache.py --core-packed CORE --panel-packed PANEL --pca-dim DIM --out-dir CACHE` fits the scaler and PCA on the ONT core reads and projects the external panel. Run it for the selected PCA dimensions. `build_attention_members.py` prepares the three- and ten-seed task tables. Run `attention_member.py` with the ten-seed task table, `--modality embedding --method-name evo2_abmil_10seed` and `--out-root "$BENCHMARK_WORKSPACE/fullcore_models"` for tasks 1–60. The three-seed ensemble uses the first three members of each fold.
+
+For GMM, use `build_gmm_pca.py FOLD --core-packed CORE --panel-packed PANEL` and the fold selections from `build_embedding_baseline_members.py`. `gmm_member.py` trains each member on the transformed core reads.
+
+For the classical taxonomy models, `build_taxonomy_members.py` writes a task table for each rank and method under `fullcore_models/inputs`. Run `run_fullcore_final_train.py` for each task with its selected configuration (`--selected-trial`), seed (`--seed`), rank (`--rank-level`), the ONT count tables (`--summary-root`), and the ONT run index. Use `--model-type xgboost` for family XGBoost and `--model-type elastic_net --max-iter 20000` for species elastic net. Write the model to `fullcore_models/METHOD/members/member_FOLD_SEED/model`, where METHOD is `xgb_family` or `enet_species` and FOLD_SEED is the task's member ID (for example, `fold01_seed01`).

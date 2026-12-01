@@ -3,7 +3,7 @@
 import csv,json
 from collections import defaultdict
 import numpy as np
-from aggregate import OUT,PANEL,CLASSES,read_tsv,write_tsv,digest
+from scoring import OUT,PANEL,CLASSES,read_tsv,write_tsv,digest
 
 def main():
  manifest=json.loads((OUT/'CI_COMPLETE.json').read_text())

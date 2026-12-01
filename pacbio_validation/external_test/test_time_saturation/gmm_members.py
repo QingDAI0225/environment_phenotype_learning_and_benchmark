@@ -14,12 +14,12 @@ ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file_
 CODE = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(CODE / "fullcore_refit"), str(CODE / "gmm_anchor/shared"),
                 str(CODE / "gmm_anchor/anchor_allocation")]
-from common import ENVIRONMENTS, read_tsv, sha256_file, write_json, write_tsv  # noqa: E402
+from common import fullcore_root, ENVIRONMENTS, read_tsv, sha256_file, write_json, write_tsv  # noqa: E402
 from run_nested_cv import downstream_probabilities  # noqa: E402
 
 PANEL = ROOT / "pacbio_validation/external_test"
-OUT = Path(__file__).resolve().parent
-OLD = ROOT / "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_current_v1"
+OUT = ROOT / "pacbio_validation/external_test/test_time_saturation"
+MODELS = fullcore_root(ROOT)
 
 
 def main():
@@ -30,7 +30,7 @@ def main():
         raise ValueError(args.task_id)
     fold, seed = divmod(args.task_id - 1, 3)
     member = f"member_fold{fold + 1:02d}_seed{seed + 1:02d}"
-    source = OLD / "gmm_anchor/members" / member
+    source = MODELS / "gmm_anchor/members" / member
     model_path = source / "model.pkl"
     if sha256_file(model_path) != json.loads((source / "COMPLETE.json").read_text())["model_sha256"]:
         raise RuntimeError("Frozen GMM model changed")
@@ -39,7 +39,7 @@ def main():
     pca = PANEL / "pca" / f"gmm_fold_{fold + 1:02d}"
     matrix = np.load(pca / "panel.npy", mmap_mode="r")
     samples = read_tsv(pca / "panel_samples.tsv")
-    if matrix.shape != (148, 2000, 256):
+    if matrix.shape != (len(samples), 2000, 256):
         raise RuntimeError("Unexpected PacBio GMM PCA shape")
     alignment = json.loads((OUT / "READ_ALIGNMENT.json").read_text())
     if alignment["packed_complete_sha256"] != sha256_file(PANEL / "packed_panel/COMPLETE.json") or \

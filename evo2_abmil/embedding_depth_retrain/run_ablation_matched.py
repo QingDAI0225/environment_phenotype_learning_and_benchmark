@@ -20,7 +20,9 @@ import run_matched as source
 def arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--method', choices=('mean_pooling', 'tnf_abmil'), required=True)
-    parser.add_argument('--source-root', type=Path, required=True)
+    parser.add_argument("--source-root", type=Path)
+    parser.add_argument("--run-index", type=Path)
+    parser.add_argument("--asset-manifest", type=Path)
     parser.add_argument('--selected-root', type=Path, required=True)
     parser.add_argument('--subset-manifest', type=Path, required=True)
     parser.add_argument('--tnf-root', type=Path, required=True)

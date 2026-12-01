@@ -40,6 +40,13 @@ def canonical_sample_rows(rows: list[dict[str, object]]) -> list[dict[str, str]]
             raise RuntimeError(
                 f"Expected six five-sample projects for {environment}, observed {dict(counts)}"
             )
+    group_names = {
+        (environment, project): f"{environment} / Group {number}"
+        for environment, projects in by_environment.items()
+        for number, project in enumerate(sorted(projects), start=1)
+    }
+    for row in samples.values():
+        row["benchmark_project_id"] = group_names[row["environment"], row["benchmark_project_id"]]
     return sorted(
         samples.values(),
         key=lambda row: (
@@ -125,6 +132,10 @@ def ensure_split_manifest(path: Path, metadata_rows: list[dict[str, object]]) ->
     expected = build_split_rows(metadata_rows)
     if path.is_file():
         observed = read_tsv(path)
+        by_sample = {row["biosample_accession"]: row["benchmark_project_id"]
+                     for row in canonical_sample_rows(observed)}
+        for row in observed:
+            row["benchmark_project_id"] = by_sample[row["biosample_accession"]]
         if [{key: str(value) for key, value in row.items()} for row in expected] != observed:
             raise RuntimeError(f"Existing canonical split manifest differs from current metadata: {path}")
         return

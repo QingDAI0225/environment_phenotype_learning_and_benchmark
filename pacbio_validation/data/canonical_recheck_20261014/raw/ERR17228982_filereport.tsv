@@ -1,2 +1,0 @@
-run_accession	study_accession	sample_accession	library_strategy	library_source	instrument_model	submitted_ftp	fastq_ftp	read_count	base_count
-ERR17228982	PRJEB108436	SAMEA122182861	WGS	METAGENOMIC	Sequel II	ftp.sra.ebi.ac.uk/vol1/run/ERR172/ERR17228982/pt_272_004.ccsreads.fasta.gz	ftp.sra.ebi.ac.uk/vol1/fastq/ERR172/082/ERR17228982/ERR17228982.fastq.gz	184362	688515390

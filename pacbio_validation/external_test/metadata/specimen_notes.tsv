@@ -1,0 +1,16 @@
+biosample	bioproject	environment	panel	specimen	source	selection
+SAMEA114493751	PRJEB66156	Marine	Challenging	Herschel Island seawater, 2 m deep at 69.5751° N. The site is Arctic.	https://www.ebi.ac.uk/ena/browser/api/xml/SAMEA114493751	quota
+SAMN40517306	PRJNA1088973	Marine	Typical	Lower photic zone seawater at 75 m.	https://pmc.ncbi.nlm.nih.gov/articles/PMC12379486/	quota
+SAMN49011031	PRJNA1275043	Marine	Typical	Ocean water from Station ALOHA. Sampling depth was unreported.	https://www.ncbi.nlm.nih.gov/biosample/SAMN49011031	quota
+SAMN29384519	PRJNA853328	Marine	Typical	Seawater collected at 45 m.	https://pmc.ncbi.nlm.nih.gov/articles/PMC9765425/	quota
+SAMEA122182859	PRJEB108436	Soil	Typical	Forest soil from the organic horizon, 50–150 mm.	https://www.ebi.ac.uk/ena/browser/api/xml/SAMEA122182859	quota
+SAMEA122182860	PRJEB108436	Soil	Typical	Forest soil from the upper mineral horizon, 150–250 mm.	https://www.ebi.ac.uk/ena/browser/api/xml/SAMEA122182860	quota
+SAMEA118770165	PRJEB88618	Soil	Typical	Agricultural field soil from Oxfordshire.	https://pmc.ncbi.nlm.nih.gov/articles/PMC13087279/	quota
+SAMEA120139550	PRJEB97182	Soil	Typical	Soil sampled between rows of salad crops in a growing tunnel.	https://www.ebi.ac.uk/ena/browser/api/xml/SAMEA120139550	quota
+SAMN61046828	PRJNA1480958	Gut	Typical	Human stool collected after fecal microbiota transplantation.	https://www.ebi.ac.uk/ena/browser/api/xml/SAMN61046828	quota
+SAMEA122182863	PRJEB108436	Soil	Typical	Litter, organic and mineral horizons pooled at one forest site, 0–250 mm. The record does not specify when pooling occurred.	https://www.ebi.ac.uk/ena/browser/api/xml/SAMEA122182863	quota
+SAMN48507310	PRJNA1263017	Marine	Typical	Seawater filtered from the area where copper panels were suspended. The paper describes the water and panel biofilm as separate specimens. Direct copper exposure of this water sample is unspecified.	https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2025.1661535/full	quota
+SAMN20775162	PRJNA754443	Gut	Typical	Human stool from a live biotherapeutic trial. The paper reports baseline and post-treatment sampling without mapping this accession to a time point.	https://pmc.ncbi.nlm.nih.gov/articles/PMC9176275/	quota
+SAMN20775167	PRJNA754443	Gut	Typical	Human stool from the same live biotherapeutic trial. The time point for this accession is unspecified.	https://pmc.ncbi.nlm.nih.gov/articles/PMC9176275/	quota
+SAMN39834442	PRJNA1073587	Gut	Challenging	Giant panda gut.	https://www.ebi.ac.uk/ena/browser/view/SAMN39834442	specimen inclusion
+SAMN41942391	PRJNA1126331	Soil	Challenging	Geothermal soil from Mount Rittmann, Antarctica.	https://www.ebi.ac.uk/ena/browser/view/SAMN41942391	specimen inclusion

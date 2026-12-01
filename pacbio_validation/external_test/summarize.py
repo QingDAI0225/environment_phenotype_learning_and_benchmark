@@ -54,12 +54,13 @@ def lda_replications(identifiers: list[str]) -> list[list[str]]:
 
 def main() -> None:
     manifest = read(OUT / "taxonomy/kraken2_frag4000_biosample_manifest.tsv")
-    grouping = {row["biosample"]: row for row in read(OUT / "evaluation_groups.tsv")}
-    selected = read(ROOT / "pacbio_validation/data/panel_20_per_environment/selected_biosamples.tsv")
-    metadata = {row["biosample"]: row for row in selected}
-    if len(manifest) != 148 or len(metadata) != 148 or len(grouping) != 148:
-        raise RuntimeError("PacBio panel is incomplete")
+    group_path = OUT / "evaluation_groups.tsv"
+    if not group_path.is_file():
+        group_path = Path(__file__).with_name("metadata") / "evaluation_groups.tsv"
+    grouping = {row["biosample"]: row for row in read(group_path)}
     identifiers = [row["biosample_accession"] for row in manifest]
+    if set(identifiers) != set(grouping) or len(set(identifiers)) != len(manifest):
+        raise RuntimeError("Sample manifest and PacBio group labels differ")
     truth = [row["environment"] for row in manifest]
     if any(grouping[row["biosample_accession"]]["source_panel"] != row["panel"]
            or grouping[row["biosample_accession"]]["environment"].capitalize() != row["environment"]
@@ -104,7 +105,7 @@ def main() -> None:
         if panels[index] in ("canonical", "challenging"):
             groups[(panels[index], row["source_bioproject_accession"], row["environment"])].append(index)
     for (panel, project, environment), indices in sorted(groups.items()):
-        titles = sorted({metadata[identifiers[i]]["source_title"] for i in indices if metadata[identifiers[i]]["source_title"]})
+        titles = sorted({grouping[identifiers[i]]["sample_title"] for i in indices if grouping[identifiers[i]]["sample_title"]})
         base = {"panel": panel, "environment": environment, "bioproject": project,
                 "metadata": " | ".join(titles), "n_samples": len(indices),
                 "biosamples": ";".join(identifiers[i] for i in indices)}

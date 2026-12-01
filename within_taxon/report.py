@@ -4,16 +4,10 @@ import sys,json,csv
 from collections import defaultdict, Counter
 import gzip
 import numpy as np
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt
-from matplotlib.lines import Line2D
 from run import ROOT,HERE,OUT,CLEAN,N_PERM,read,write,sha,dump
-import plotting as plot_style
-from plotting import COLORS,MARKERS,plot_null
 
 def report(allow_partial=False):
- dest=Path(__import__('os').environ.get('WITHIN_TAXON_REPORT',str(CLEAN/'manuscript_outputs/within_taxon')));dest.mkdir(exist_ok=True)
+ dest=Path(__import__('os').environ.get('WITHIN_TAXON_REPORT',str(CLEAN/'results/within_taxon')));dest.mkdir(exist_ok=True)
  groups=read(OUT/'groups.tsv');records={g['taxid']:dict(cohort=g['cohort'],taxid=g['taxid'],taxon_name=g['taxon_name'],conditioning='exact_taxid',rank=g['rank'],chance=1/int(g['n_environments'])) for g in groups}
  globals_=[];tests=[];counts={};coverage=[];checks={};plan_signatures={};null_records=[];observed_by_rep={};warnings=Counter()
  expected_protocol=sha(OUT/'PROTOCOL.json')
@@ -65,36 +59,12 @@ def report(allow_partial=False):
  if not allow_partial:assert set(counts.values())=={N_PERM}
  rows=list(records.values());write(dest/'per_taxon_results.tsv',rows);write(dest/'global_null.tsv',globals_);write(dest/'global_test.tsv',tests);write(dest/'per_map_plan_coverage.tsv',coverage)
  write_extended(dest,globals_,observed_by_rep,null_records,coverage,warnings,maps_audit)
- complete=draw(rows,globals_,tests,counts,dest)
- dump(dest/'FIGURE_AUDIT.json',dict(complete=complete,n_taxa=9,n_permutations=counts,tests=tests,unit_completion_sha256=checks,protocol_sha256=sha(OUT/'PROTOCOL.json'),script_sha256=sha(__file__)))
+ complete=all(n==N_PERM for n in counts.values())
  dump(dest/'REPORT_AUDIT.json',dict(complete=complete,n_taxa=9,n_permutations=counts,tests=tests,unit_completion_sha256=checks,convergence_warnings=dict(warnings),numerical_function_sha256=json.loads((HERE/'NUMERICAL_FUNCTIONS.json').read_text()),table_sha256={p.name:sha(p) for p in dest.glob('*.tsv')},per_taxon_null_sha256=sha(dest/'per_taxon_null.tsv.gz')))
  print(json.dumps(tests,indent=2))
 
 
 
-def draw(rows,globals_,tests,counts,dest):
- plot_style.GROUPS=(('exact_taxid','F','Exact family taxid'),('exact_taxid','G','Exact genus taxid'),('exact_taxid','S','Exact species taxid'))
- MARKERS.update({('exact_taxid',rank):'o' for rank in ('F','G','S')})
- plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'pdf.fonttype':42,'ps.fonttype':42})
- fig=plt.figure(figsize=(14,7.4));gs=fig.add_gridspec(2,2,width_ratios=[1.23,1],hspace=.70,wspace=.35)
- ax=fig.add_subplot(gs[:,0]);plot_style.panel_a(ax,rows,'accuracy')
- xmin=min(-.20,*[r[f'{rep}_accuracy']-r['chance'] for r in rows for rep in ['evo2','tnf']]);xmax=max(.43,*[r[f'{rep}_accuracy']-r['chance']+.04 for r in rows for rep in ['evo2','tnf']]);ax.set_xlim(xmin,xmax)
- ax.set_title('A   Held-out BioProject accuracy by exact-taxid group',loc='left',fontsize=11,fontweight='bold',pad=15)
- ax.set_xlabel('Mean balanced accuracy improvement over 1/K')
- ax.get_legend().remove()
- handles=[Line2D([],[],marker='o',ls='',color=color,label=name) for name,color in [('Evo2 embedding',COLORS['evo2']),('TNF',COLORS['tnf']),('Evo2 permutation null','#737D87'),('TNF permutation null','#AEB7C0')]]
- fig.legend(handles=handles,loc='lower center',ncol=4,frameon=False,bbox_to_anchor=(.52,.005),fontsize=9)
- for idx,t in enumerate(tests):
-  rep=t['representation'];axis=fig.add_subplot(gs[idx,1]);values=np.array([r['mean_ba_improvement'] for r in globals_ if r['representation']==rep])
-  plot_null(axis,values,t['observed'],t['null_q95'],COLORS[rep],f'{"BC"[idx]}   {"Evo2" if rep=="evo2" else "TNF"}: joint BioProject-label null',t['one_sided_p'],t['positive'],t['above_chance_p'])
-  axis.set_xlabel('Mean balanced accuracy improvement over 1/K',fontsize=9)
- fig.subplots_adjust(left=.19,right=.98,top=.93,bottom=.14)
- partial=any(n!=N_PERM for n in counts.values())
- if partial:fig.suptitle(f'Preliminary: Evo2 {counts["evo2"]}, TNF {counts["tnf"]} / {N_PERM} permutations',fontsize=10,color='#6B737C',y=.995)
- stem='within_taxon_accuracy_abc_current'+('_preview' if partial else '')
- for ext in ['png','pdf','svg']:fig.savefig(dest/f'{stem}.{ext}',dpi=240)
- plt.close(fig)
- return not partial
 
 def write_extended(dest,global_rows,observed_by_rep,null_records,coverage,warnings,maps_audit):
  summaries=[]
@@ -121,24 +91,5 @@ def write_extended(dest,global_rows,observed_by_rep,null_records,coverage,warnin
  pairs=list(itertools.combinations(support,2));overlap={k:sum(bool(support[a][k]&support[b][k]) for a,b in pairs) for k in ['read','sample','project']}
  dump(dest/'DESIGN.json',dict(n_groups=len(metadata),n_unique_candidate_reads=len(pool),n_candidate_biosamples=len({r['biosample_accession'] for r in pool}),n_candidate_projects=len({r['source_bioproject_accession'] for r in pool}),group_pairs=len(pairs),pairs_sharing_reads=overlap['read'],pairs_sharing_biosamples=overlap['sample'],pairs_sharing_projects=overlap['project'],n_accepted_maps=n_accepted,n_rejected_maps=n_rejected,n_distinct_proposals=n_accepted+n_rejected,acceptance_fraction=n_accepted/(n_accepted+n_rejected),convergence_warnings=dict(warnings),read_budgets=dict(Counter(g['train_reads_per_environment']+'/'+g['test_reads_per_environment'] for g in metadata))))
 
-def plot_cached():
- dest=Path(__import__('os').environ.get('WITHIN_TAXON_REPORT',str(CLEAN/'manuscript_outputs/within_taxon')))
- audit=json.loads((dest/'REPORT_AUDIT.json').read_text())
- assert audit['complete'] and set(audit['n_permutations'].values())=={5000}
- for name,h in audit['table_sha256'].items():assert sha(dest/name)==h
- records=read(dest/'per_taxon_results.tsv')
- for row in records:
-  for k in list(row):
-   if k=='chance' or k.startswith('evo2_') or k.startswith('tnf_'):row[k]=float(row[k])
- null=read(dest/'global_null.tsv')
- for row in null:row['mean_ba_improvement']=float(row['mean_ba_improvement'])
- tests=read(dest/'global_test.tsv')
- for row in tests:
-  for k in list(row):
-   if k!='representation':row[k]=int(row[k]) if k in {'positive','n_permutations','n_null_ge_observed'} else float(row[k])
- draw(records,null,tests,audit['n_permutations'],dest)
- dump(dest/'PLOT_AUDIT.json',dict(complete=True,script_sha256=sha(__file__),table_sha256=audit['table_sha256'],figure_sha256={f'within_taxon_accuracy_abc_current.{ext}':sha(dest/f'within_taxon_accuracy_abc_current.{ext}') for ext in ['png','pdf','svg']}))
-
 if __name__=='__main__':
- if '--plot-only' in sys.argv:plot_cached()
- else:report('--allow-partial' in sys.argv)
+ report('--allow-partial' in sys.argv)

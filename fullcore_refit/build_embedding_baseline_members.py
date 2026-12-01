@@ -6,11 +6,11 @@ import csv
 import json
 from pathlib import Path
 
-from common import FIXED_SEEDS, sha256_file, write_json, write_tsv
+from common import fullcore_root, FIXED_SEEDS, sha256_file, write_json, write_tsv
 
 PROJECT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[3])))
 DATA = PROJECT / "embedding_results/method_benchmark_data_20260503/analyses"
-OUT = DATA / "challenging_panel_current_v1/inputs"
+OUT = fullcore_root(PROJECT) / "inputs"
 
 
 def main() -> None:

@@ -1,64 +1,27 @@
-# Metagenomic environment benchmark
+# Read-level sequence representations retain sample information in sparse metagenomes
 
-Code and results for environmental-origin prediction from metagenomic reads.
+This repository contains the code and results for [Read-level sequence representations retain sample information in sparse metagenomes](https://www.biorxiv.org/content/10.64898/2026.11.30.770276v1).
 
-This repository accompanies the [bioRxiv preprint](https://www.biorxiv.org/content/10.64898/2026.11.30.770276v1).
+1. Predicting environment from [ONT metagenomes](metadata/README.md), comparing taxonomy-based and read-level methods across sequencing depths.
+2. Testing ONT-trained models on PacBio metagenomes (133 BioSamples from 85 BioProjects).
+3. Testing whether reads assigned to the same taxon still carry information about their source environment.
+4. Testing how cutting 4-kb reads into shorter segments changes performance.
 
-## Analyses
+The [results](results/) and [plotting scripts](figures/) are included. Run `python reproduce.py figures` to redraw the four main figures in `paper_figures/` next to the repository.
 
-- Taxonomy and Evo2 classifiers on 150 ONT BioSamples under BioProject holdout.
-- Matched-training and fixed-model test-time read-depth saturation on ONT and PacBio.
-- Within-taxon Evo2/TNF probes and joint project-label permutations.
-- ONT sequence-length ablation at 250 bp, 1 kb, 2 kb and 4 kb.
+## Run the benchmark
 
-The PacBio evaluation includes **133 BioSamples** in two groups, **48 Typical** and **85 Challenging**.
-
-## Reproduce tables and figures
-
-Create the method-specific environments from `locks/`, then run:
+Run the commands from the repository root. Choose a workspace with room for the reads, embeddings and trained models.
 
 ```bash
-python reproduce.py pacbio
-python reproduce.py depth-figures
-python reproduce.py read-length-figure
-python reproduce.py verify
-```
-
-PacBio reports are written to `pacbio_validation/external_test/reports/`. Read-length figures use the evaluation tables in `read_length_ablation/results/`.
-
-The combined [ONT depth figure](manuscript_outputs/figures/ont_depth_saturation_AB.pdf) and [PacBio depth figure](manuscript_outputs/figures/pacbio_depth_saturation_ABCD.pdf) use the packaged summary tables.
-
-Recomputing the core table and ONT depth summaries requires the prediction assets listed in `BENCHMARK_INPUTS.json`:
-
-```bash
-export BENCHMARK_WORKSPACE=/path/to/benchmark-workspace
+export BENCHMARK_REPO="$PWD"
+export BENCHMARK_WORKSPACE=/path/to/benchmark-data
 export PROJECT_ROOT="$BENCHMARK_WORKSPACE"
-python reproduce.py core
-python reproduce.py ont-test-time
 ```
 
-## Model workflows
+The [environment files](locks/README.md) list the packages for each method.
 
-| Analysis | Code |
-| --- | --- |
-| Taxonomy XGBoost, elastic net and ABMIL | `taxonomy/` |
-| Evo2 ABMIL and mean-pooling/TNF controls | `evo2_abmil/` |
-| GMM soft assignment | `gmm_anchor/` |
-| K-means XGBoost and LDA | `kmeans_xgb/`, `kmeans_lda/` |
-| PacBio matched-depth evaluation | `pacbio_validation/external_test/train_depth_matched_saturation/` |
-| PacBio fixed-model test-time evaluation | `fullcore_refit/`, `pacbio_validation/external_test/test_time_saturation/` |
-| Within-taxon probes and permutations | `within_taxon/` |
-| Sequence-length ablation | `read_length_ablation/` |
-
-Training requires the fragment FASTAs, embeddings, Kraken database and model assets identified in `BENCHMARK_INPUTS.json` and `EXTERNAL_ASSETS.tsv`. These large assets are stored separately. Set `BENCHMARK_WORKSPACE` to the asset root and `PROJECT_ROOT` to the same directory. Within-taxon discovery, fitting and figure reproduction are documented in `within_taxon/README.md`. To redraw its packaged results, run `python reproduce.py within-taxon`.
-
-## Reference files
-
-- `MANUSCRIPT_CODE_MAP.tsv`: article sections, code entrypoints and result files.
-- `metadata/core_samples_publication.tsv`: ONT sample accessions with `Group 1`–`Group 6` labels.
-- `metadata/core_groups.tsv`: ONT group-to-BioProject mapping.
-- `metadata/core_project_nested_splits.tsv`: model training and evaluation splits.
-- `pacbio_validation/external_test/metadata/samples_publication.tsv`: PacBio sample accessions and final panel labels.
-- `locks/`: Conda environment definitions.
-- `CODE_SHA256.tsv` and `RESULT_SHA256.tsv`: code and result checksums.
-- `VALIDATION.json`: completed reproduction checks.
+1. [Prepare the ONT fragments](raw_read_preparation/README.md). Run `python reproduce.py ont-subsets` to write the read IDs for the depth experiments.
+2. [Classify the reads with Kraken2](read_attention_taxonomy/README.md) and [compute the Evo2 embeddings](embedding/README.md).
+3. Fit the [taxonomy models](taxonomy/README.md), [Evo2 ABMIL](evo2_abmil/README.md) and [GMM soft assignment](gmm_anchor/README.md) on the six ONT BioProject folds. The [evaluation instructions](evaluation/README.md) describe how to score the held-out samples.
+4. [Prepare the PacBio panel and test the ONT models](pacbio_validation/external_test/README.md). The [within-taxon experiment](within_taxon/README.md) and [segment-length experiment](read_length_ablation/README.md) use the ONT reads and can run independently.

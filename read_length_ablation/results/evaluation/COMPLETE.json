@@ -3,7 +3,7 @@
   "bootstrap_seed": 1729,
   "bootstrap_unit": "benchmark_project_id",
   "classifier": "StandardScaler(training only) + LogisticRegression(C=1, L2, lbfgs, class_weight=balanced)",
-  "core_sha256": "46b4e22a2f942e70291ef24bd0589acdd27f4ded9c775f761121525821d26527",
+  "core_sha256": "397e895017264d1d466c037e7672385954db9ffd924ccce7a85a8fa22d54d242",
   "feature_sha256": {
     "/work/qd33/DNA_language_model/embedding_results/method_benchmark_data_20260503/analyses/ont_core_read_length_ablation_v1/features/evo2/4000/SAMN11566773.npy": "989da95b11bba933507b95a69d045d42f12e728898c843fe384083593089c9c0",
     "/work/qd33/DNA_language_model/embedding_results/method_benchmark_data_20260503/analyses/ont_core_read_length_ablation_v1/features/evo2/4000/SAMN11566775.npy": "7de0d30df6a85f00ecc1d4065eba82c36a7075af874dc2b59c67aa40dad6b5be",
@@ -1224,12 +1224,10 @@
   "output_sha256": {
     "fold_macro_f1.tsv": "2ee263d1b1ed44f794bf047677830d75904ae8fcb4deeb3772983e5ee7cddf8c",
     "interaction_effects.tsv": "f3760d671ece61b1c98ff218d80919ae6ff90e0a23089a3ca8f3950cc0fd08d3",
-    "macro_f1_by_length.pdf": "270d3aaa85428549766e4ee0aaec18c0554cc83500d7a1a9e76998f9670466ce",
-    "macro_f1_by_length.png": "070a0df5ab805aec7d697ace15cb3fd6cebc4b278d70971fd617ff82e389f0b8",
     "macro_f1_summary.tsv": "b63ce38ce03d2a0e87443d2acf1f44bd3f8da9e29119dbaebe19e23a9c955d88",
-    "oof_predictions.tsv": "ad59b21e2b145ce8e883aba4e7a4a1f84e88f175c1a19521037057b65189b4ed",
+    "oof_predictions.tsv": "2671795f08ab4d5e91a0d2c98ac291936096c2e32da1834e07707344c434f3f8",
     "paired_comparisons.tsv": "1170bef562656220f9ff120aabc929a4f81294f36686d291a91dbbd10808bfd7"
   },
   "short_fragment_pooling": "child feature mean within each of 2000 original 4-kb reads, then parent mean per BioSample",
-  "splits_sha256": "bd3656cf5516d90d0cea20937e8dda08ab6b41fa784451b03e617ab0cc774121"
+  "splits_sha256": "ae5973adb18c274c744bcdecbf7bc7ce0064e11807fce283a9b356cb4f288ede"
 }

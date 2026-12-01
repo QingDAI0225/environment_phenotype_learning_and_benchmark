@@ -17,7 +17,7 @@ def main() -> None:
     parser.add_argument("--sample-manifest", required=True)
     parser.add_argument("--source-dir", required=True)
     parser.add_argument("--destination-dir", required=True)
-    parser.add_argument("--expected-records", type=int, default=4000)
+    parser.add_argument("--expected-records", type=int, default=2000)
     args = parser.parse_args()
 
     with Path(args.sample_manifest).open(newline="") as handle:
@@ -38,7 +38,7 @@ def main() -> None:
         run = row["run_accession"]
         if biosample in seen_biosamples:
             raise RuntimeError(
-                f"Multiple runs map to BioSample {biosample}; the archived benchmark "
+                f"Multiple runs map to BioSample {biosample}; this benchmark "
                 "assumed one run per BioSample"
             )
         seen_biosamples.add(biosample)

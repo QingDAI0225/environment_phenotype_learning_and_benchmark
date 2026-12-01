@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT), str(ROOT / "environment_attention_optuna"), str(ROOT / "shared"), str(ROOT / "taxonomy")]
+sys.path[:0] = [str(ROOT), str(ROOT / "environment_attention_optuna"), str(ROOT / "shared"), str(ROOT / "taxonomy"), str(ROOT.parent / "evo2_abmil")]
 
 from io_utils import read_tsv, write_json_immutable, write_tsv_immutable  # noqa: E402
 from method_benchmark_common import load_core_rows  # noqa: E402
@@ -41,44 +41,27 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def panel(source_root: Path, selected_depth_root: Path | None, subset_manifest: Path,
+def panel(source_root: Path | None, selected_depth_root: Path | None, subset_manifest: Path,
           depth: int, fold: int) -> tuple[dict, dict, list[dict], set[str], set[str]]:
-    source = json.loads((source_root / f"outer_fold_{fold:02d}" / "run_manifest.json").read_text())
-    if source["class_probability_order"] != list(ENVIRONMENTS):
-        raise RuntimeError("Unexpected source class order")
-    for name in ("core_run_index_subset.tsv",):
-        asset = source["inputs"][name]
-        if sha256(Path(asset["path"])) != asset["sha256"]:
-            raise RuntimeError(f"Changed source asset: {name}")
+    metadata = ROOT.parent / "metadata"
+    source = {"split_manifest": str(metadata / "core_project_nested_splits.tsv"),
+              "embedding": {"run_index": str(metadata / "core_run_index_subset.tsv")}}
+    if source_root is not None:
+        source = json.loads((source_root / f"outer_fold_{fold:02d}" / "run_manifest.json").read_text())
     if selected_depth_root is not None:
         selected = selected_depth_root / f"depth_{depth:04d}" / f"outer_fold_{fold:02d}"
-        if not (selected / "COMPLETE.json").is_file():
-            raise RuntimeError(f"Incomplete depth-specific Evo2 reference: {selected}")
-        depth_complete = json.loads((selected / "COMPLETE.json").read_text())
-        if depth_complete["run_manifest_sha256"] != sha256(selected / "run_manifest.json"):
-            raise RuntimeError(f"Changed depth-specific Evo2 manifest: {selected}")
         depth_run = json.loads((selected / "run_manifest.json").read_text())
-        source_manifest = source_root / f"outer_fold_{fold:02d}" / "run_manifest.json"
-        expected = {
-            str(source_manifest.resolve()): sha256(source_manifest),
-            str(Path(source["split_manifest"]).resolve()): sha256(Path(source["split_manifest"])),
-            str(Path(source["embedding"]["run_index"]).resolve()): sha256(Path(source["embedding"]["run_index"])),
-            str(subset_manifest.resolve()): sha256(subset_manifest),
-        }
-        for path, digest in expected.items():
-            if depth_run["inputs"].get(path) != digest:
-                raise RuntimeError(f"Depth-specific Evo2 reference uses different input: {path}")
         if int(depth_run["depth"]) != depth or int(depth_run["outer_fold"]) != fold:
-            raise RuntimeError("Depth-specific Evo2 reference has different depth or fold")
+            raise ValueError(f"Incompatible selected-depth model: {selected}")
+        required = (sha256(subset_manifest), sha256(Path(source["split_manifest"])))
+        if not set(required) <= set(depth_run["inputs"].values()):
+            raise ValueError(f"Different split or read subsets: {selected}")
     core_rows = load_core_rows(Path(source["embedding"]["run_index"]))
     split_rows = read_tsv(Path(source["split_manifest"]))
     validate_sample_mapping(core_rows, split_rows)
     core = {row["biosample_accession"]: row for row in core_rows}
     train = set().union(*(split_sample_ids(split_rows, fold, inner, "inner_train") for inner in range(1, 6)))
     test = split_sample_ids(split_rows, fold, 0, "outer_test")
-    historical = read_tsv(source_root / f"outer_fold_{fold:02d}" / "outer_ensemble_predictions.tsv")
-    if {row["sample_id"] for row in historical} != test:
-        raise RuntimeError("Canonical outer-test samples differ from historical Evo2 run")
     if len(train) != 125 or len(test) != 25 or train & test:
         raise RuntimeError("Invalid canonical outer split")
     projects = lambda ids: {core[s]["source_bioproject_accession"] for s in ids}

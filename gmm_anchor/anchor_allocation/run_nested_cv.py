@@ -7,6 +7,7 @@ import json
 import os
 import platform
 import random
+import sys
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
@@ -22,6 +23,7 @@ from sklearn.mixture import GaussianMixture
 from sklearn.preprocessing import StandardScaler
 from torch.nn import functional as F
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "shared"))
 from method_benchmark_common import read_tsv, write_tsv
 from models import SupervisedAnchorNet
 
@@ -593,64 +595,13 @@ def atomic_json(path: Path, payload: dict[str, object]) -> None:
     temporary.replace(path)
 
 
-def verify_completion(directory: Path, verify_hashes: bool = True) -> dict[str, object]:
-    path = directory / "COMPLETE.json"
-    payload = json.loads(path.read_text())
-    for name, expected_value in payload["artifacts"].items():
-        artifact = directory / name
-        if not artifact.is_file():
-            raise RuntimeError(f"Missing completed artifact: {artifact}")
-        expected = expected_value if isinstance(expected_value, str) else expected_value["sha256"]
-        if verify_hashes:
-            observed = sha256_file(artifact)
-            if observed != expected:
-                raise RuntimeError(f"Completion mismatch for {artifact}: {expected} != {observed}")
-        elif isinstance(expected_value, dict):
-            stat = artifact.stat()
-            if stat.st_size != int(expected_value["size_bytes"]):
-                raise RuntimeError(f"Completed artifact size mismatch: {artifact}")
-            if stat.st_mtime_ns != int(expected_value["mtime_ns"]):
-                raise RuntimeError(f"Completed artifact mtime mismatch: {artifact}")
-        else:
-            raise RuntimeError(
-                f"Fast verification metadata is absent for {artifact}; run full prewarm verification"
-            )
+def verify_completion(directory: Path) -> dict[str, object]:
+    payload = json.loads((directory / "COMPLETE.json").read_text())
+    for name, record in payload["artifacts"].items():
+        expected = record if isinstance(record, str) else record["sha256"]
+        if sha256_file(directory / name) != expected:
+            raise RuntimeError(f"Cache content mismatch: {directory / name}")
     return payload
-
-
-def write_fast_verification_sidecar(
-    directory: Path, payload: dict[str, object]
-) -> Path:
-    sidecar = directory / "FAST_VERIFY.json"
-    fast_payload = {
-        "schema_version": 1,
-        "complete_sha256": sha256_file(directory / "COMPLETE.json"),
-        "artifacts": {
-        name: {
-            "sha256": value if isinstance(value, str) else value["sha256"],
-            "size_bytes": (directory / name).stat().st_size,
-            "mtime_ns": (directory / name).stat().st_mtime_ns,
-        }
-        for name, value in payload["artifacts"].items()
-        },
-    }
-    atomic_json(sidecar, fast_payload)
-    return sidecar
-
-
-def verify_fast_verification_sidecar(directory: Path) -> Path:
-    sidecar = directory / "FAST_VERIFY.json"
-    payload = json.loads(sidecar.read_text())
-    if payload.get("complete_sha256") != sha256_file(directory / "COMPLETE.json"):
-        raise RuntimeError(f"Fast verification sidecar has stale completion identity: {sidecar}")
-    for name, identity in payload["artifacts"].items():
-        artifact = directory / name
-        stat = artifact.stat()
-        if stat.st_size != int(identity["size_bytes"]):
-            raise RuntimeError(f"Fast verification size mismatch: {artifact}")
-        if stat.st_mtime_ns != int(identity["mtime_ns"]):
-            raise RuntimeError(f"Fast verification mtime mismatch: {artifact}")
-    return sidecar
 
 
 def resolve_splits(
@@ -715,7 +666,6 @@ def write_pca_cache(
         name: {
             "sha256": sha256_file(directory / name),
             "size_bytes": (directory / name).stat().st_size,
-            "mtime_ns": (directory / name).stat().st_mtime_ns,
         }
         for name in ("transformed.npy", "samples.tsv", "pca.npz")
     }
@@ -728,7 +678,7 @@ def write_pca_cache(
 
 
 def load_pca_cache(directory: Path) -> tuple[dict[int, np.ndarray], list[dict[str, str]]]:
-    verify_completion(directory, verify_hashes=False)
+    verify_completion(directory)
     matrix = np.load(directory / "transformed.npy", mmap_mode="r")
     rows = read_tsv(directory / "samples.tsv")
     if matrix.shape[0] != len(rows):
@@ -751,7 +701,6 @@ def prewarm(args: argparse.Namespace, raw_matrix: np.ndarray, rows: list[dict[st
             {"outer_fold": args.outer_fold, "split": f"inner_{int(inner['fold']):02d}",
              "heldout": inner["heldout"], "max_dim": max_dim, "cap": args.pca_fit_read_cap,
              "packed_complete_sha256": sha256_file(Path(args.packed_dir) / "COMPLETE.json"),
-             "packed_fast_verify_sha256": sha256_file(Path(args.packed_dir) / "FAST_VERIFY.json"),
              "implementation_sha256": sha256_file(Path(__file__)),
              "numpy_version": np.__version__,
              "sklearn_version": sklearn.__version__},
@@ -763,7 +712,6 @@ def prewarm(args: argparse.Namespace, raw_matrix: np.ndarray, rows: list[dict[st
         {"outer_fold": args.outer_fold, "split": "outer_refit", "heldout": heldout,
          "max_dim": max_dim, "cap": args.pca_fit_read_cap,
          "packed_complete_sha256": sha256_file(Path(args.packed_dir) / "COMPLETE.json"),
-         "packed_fast_verify_sha256": sha256_file(Path(args.packed_dir) / "FAST_VERIFY.json"),
          "implementation_sha256": sha256_file(Path(__file__)),
          "numpy_version": np.__version__,
          "sklearn_version": sklearn.__version__},
@@ -1408,7 +1356,6 @@ def refit(
         "software": {"python": platform.python_version(), "numpy": np.__version__, "sklearn": sklearn.__version__, "torch": torch.__version__},
         "implementation_sha256": implementation_sha256(),
         "packed_complete_sha256": sha256_file(Path(args.packed_dir) / "COMPLETE.json"),
-        "packed_fast_verify_sha256": sha256_file(Path(args.packed_dir) / "FAST_VERIFY.json"),
         "pca_cache_complete_sha256": sha256_file(
             cache_directory(cache_root, args.outer_fold, "outer_refit") / "COMPLETE.json"
         ),
@@ -1450,16 +1397,7 @@ def main() -> None:
     cache_root = Path(args.pca_cache_dir) if args.pca_cache_dir else out_dir.parent / "pca_cache"
     if args.phase != "prewarm":
         out_dir.mkdir(parents=True, exist_ok=True)
-    if args.phase == "prewarm":
-        if (packed_dir / "FAST_VERIFY.json").is_file():
-            packed_complete = json.loads((packed_dir / "COMPLETE.json").read_text())
-            packed_fast_verify = verify_fast_verification_sidecar(packed_dir)
-        else:
-            packed_complete = verify_completion(packed_dir, verify_hashes=True)
-            packed_fast_verify = write_fast_verification_sidecar(packed_dir, packed_complete)
-    else:
-        packed_complete = json.loads((packed_dir / "COMPLETE.json").read_text())
-        packed_fast_verify = verify_fast_verification_sidecar(packed_dir)
+    packed_complete = verify_completion(packed_dir)
     matrix = np.load(packed_dir / "embeddings.npy", mmap_mode="r")
     rows = read_tsv(packed_dir / "samples.tsv")
     if matrix.shape != (150 * 2000, 4096) or matrix.dtype != np.float32 or len(rows) != 150:
@@ -1510,7 +1448,7 @@ def main() -> None:
         pca_complete_path = (
             cache_directory(cache_root, args.outer_fold, "outer_refit") / "COMPLETE.json"
         )
-        verify_completion(pca_complete_path.parent, verify_hashes=False)
+        verify_completion(pca_complete_path.parent)
         manifest = json.loads((out_dir / "run_manifest.json").read_text())
         expected_manifest_identity = {
             "model": args.model,
@@ -1524,7 +1462,6 @@ def main() -> None:
             },
             "implementation_sha256": implementation_sha256(),
             "packed_complete_sha256": sha256_file(packed_dir / "COMPLETE.json"),
-            "packed_fast_verify_sha256": sha256_file(packed_fast_verify),
             "pca_cache_complete_sha256": sha256_file(pca_complete_path),
         }
         observed_manifest_identity = {

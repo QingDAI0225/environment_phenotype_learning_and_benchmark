@@ -16,10 +16,10 @@ sys.path.insert(0, str(CODE / "gmm_anchor/shared"))
 sys.path.insert(0, str(CODE / "gmm_anchor/anchor_allocation"))
 from run_nested_cv import (Candidate, ENV_TO_INDEX, downstream_probabilities,
                            fit_downstream_classifier, fit_gmm, gmm_memberships, stable_seed)  # noqa: E402
-from common import prediction_rows, read_tsv, sha256_file, write_json, write_tsv  # noqa: E402
+from common import fullcore_root, prediction_rows, read_tsv, sha256_file, write_json, write_tsv  # noqa: E402
 
 DATA = PROJECT / "embedding_results/method_benchmark_data_20260503/analyses"
-OUT = DATA / "challenging_panel_current_v1"
+OUT = fullcore_root(PROJECT)
 
 
 def main() -> None:
@@ -40,13 +40,13 @@ def main() -> None:
     panel = np.load(cache / "panel.npy", mmap_mode="r")
     core_rows = read_tsv(cache / "core_samples.tsv")
     panel_rows = read_tsv(cache / "panel_samples.tsv")
-    if core.shape != (150, 2000, 256) or panel.shape != (50, 2000, 256):
+    if core.shape != (150, 2000, 256) or panel.shape != (len(panel_rows), 2000, 256):
         raise RuntimeError("PCA cache dimension mismatch")
     for index, row in enumerate(core_rows):
         if int(row["sample_index"]) != index: raise RuntimeError("Core sample order mismatch")
     transformed = {index: core[index] for index in range(150)}
     panel_indexed = [{**row, "sample_index": str(150 + index)} for index, row in enumerate(panel_rows)]
-    transformed.update({150 + index: panel[index] for index in range(50)})
+    transformed.update({150 + index: panel[index] for index in range(len(panel_rows))})
     gmm_seed = stable_seed("fullcore_gmm", fold, selected.pca_dim, selected.n_anchors, task["seed"])
     gmm = fit_gmm(transformed, core_rows, selected.pca_dim, selected.n_anchors,
                   100000, 500, gmm_seed)

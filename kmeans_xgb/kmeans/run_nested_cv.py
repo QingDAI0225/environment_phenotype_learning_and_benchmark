@@ -5,6 +5,7 @@ import argparse
 import csv
 import json
 import math
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -12,6 +13,7 @@ import numpy as np
 from sklearn.metrics import accuracy_score, f1_score, log_loss
 from xgboost import XGBClassifier
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "shared"))
 from method_benchmark_common import write_tsv
 
 

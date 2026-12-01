@@ -27,8 +27,8 @@ def sha(path: Path) -> str:
 def main() -> None:
     with MANIFEST.open(newline="") as handle:
         rows = sorted(csv.DictReader(handle, delimiter="\t"), key=lambda r: (r["environment"], r["benchmark_project_id"], r["biosample_accession"]))
-    if len(rows) != 148:
-        raise RuntimeError("Expected 148 frozen PacBio BioSamples")
+    if not rows or len({r["biosample_accession"] for r in rows}) != len(rows):
+        raise RuntimeError("Expected distinct PacBio BioSamples")
     PACKED.mkdir(parents=True, exist_ok=True)
     sources = []
     for row in rows:
@@ -40,7 +40,7 @@ def main() -> None:
         if audit["n_rows"] != 2000 or audit["layer"] != "blocks.20.mlp.l3":
             raise RuntimeError(f"Unexpected packed sample: {base}")
         sources.append({"run": row["run_accession"], "matrix_sha256": sha(matrix), "rows_sha256": sha(record_rows), "complete_sha256": sha(complete)})
-    identity = {"manifest_sha256": sha(MANIFEST), "sources": sources, "n_samples": 148,
+    identity = {"manifest_sha256": sha(MANIFEST), "sources": sources, "n_samples": len(rows),
                 "reads_per_sample": 2000, "embedding_layer": "blocks.20.mlp.l3",
                 "normalization": "per_read_l2", "script_sha256": sha(Path(__file__))}
     done = PACKED / "COMPLETE.json"
@@ -54,7 +54,7 @@ def main() -> None:
         print("[SKIP] verified", done)
         return
     tmp = PACKED / "embeddings.tmp.npy"
-    output = np.lib.format.open_memmap(tmp, mode="w+", dtype=np.float32, shape=(148, 2000, 4096))
+    output = np.lib.format.open_memmap(tmp, mode="w+", dtype=np.float32, shape=(len(rows), 2000, 4096))
     meta = []
     for index, row in enumerate(rows):
         source = EMBEDDINGS / row["run_accession"] / "packed_sample_matrix" / "embeddings.npy"
@@ -79,7 +79,7 @@ def main() -> None:
         writer.writerows(meta)
     artifacts = {name: {"sha256": sha(PACKED / name), "size_bytes": (PACKED / name).stat().st_size}
                  for name in ("embeddings.npy", "samples.tsv")}
-    done.write_text(json.dumps({"identity": identity, "shape": [148, 2000, 4096], "artifacts": artifacts}, indent=2, sort_keys=True) + "\n")
+    done.write_text(json.dumps({"identity": identity, "shape": [len(rows), 2000, 4096], "artifacts": artifacts}, indent=2, sort_keys=True) + "\n")
     print("[COMPLETE]", done)
 
 

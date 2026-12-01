@@ -14,10 +14,10 @@ ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file_
 CODE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(CODE / "fullcore_refit"))
 from attention_member import normalized_metadata, taxonomy_samples  # noqa: E402
-from common import prediction_rows, sha256_file, write_json, write_tsv  # noqa: E402
+from common import fullcore_root, prediction_rows, sha256_file, write_json, write_tsv  # noqa: E402
 from run_nested_cv import TaxonAttentionMIL, make_bags, predict  # noqa: E402
 
-OLD = ROOT / "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_current_v1"
+MODELS = fullcore_root(ROOT)
 OUT = ROOT / "pacbio_validation/external_test"
 
 
@@ -25,13 +25,12 @@ def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--task-id", type=int, required=True)
     p.add_argument("--rank", choices=("genus", "species"), default="species")
-    p.add_argument("--old-panel-check", action="store_true")
     args = p.parse_args()
     if not 1 <= args.task_id <= 18:
         raise ValueError(args.task_id)
     fold, seed = divmod(args.task_id - 1, 3)
     member = f"member_fold{fold + 1:02d}_seed{seed + 1:02d}"
-    archive = OLD / f"taxonomy_abmil_{args.rank}/members" / member
+    archive = MODELS / f"taxonomy_abmil_{args.rank}/members" / member
     source = archive / "model.pt"
     complete = json.loads((archive / "COMPLETE.json").read_text())
     if sha256_file(source) != complete["model_sha256"]:
@@ -45,14 +44,9 @@ def main() -> None:
         int(candidate["classifier_hidden_dim"]))
     model.load_state_dict(checkpoint["state_dict"])
     model.eval()
-    if args.old_panel_check:
-        metadata = CODE / "metadata/outer_panel_samples.tsv"
-        reports = OLD / "abmil_reports" / args.rank
-        target = OUT / "verification" / f"taxonomy_abmil_{args.rank}" / member
-    else:
-        metadata = OUT / "taxonomy/kraken2_frag4000_biosample_manifest.tsv"
-        reports = OUT / "abmil_reports" / args.rank
-        target = OUT / f"taxonomy_abmil_{args.rank}/members" / member
+    metadata = OUT / "taxonomy/kraken2_frag4000_biosample_manifest.tsv"
+    reports = OUT / "abmil_reports" / args.rank
+    target = OUT / f"taxonomy_abmil_{args.rank}/members" / member
     samples = taxonomy_samples(metadata, reports)
     retained = set(vocabulary)
     valid = [sample for sample in samples if any(taxid in retained and count > 0

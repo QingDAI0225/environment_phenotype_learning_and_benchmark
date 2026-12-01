@@ -1,15 +1,7 @@
-# Shared manifests and helpers
+# ONT read subsets
 
-**Input:** core sample/FASTA manifest and, for an identical run, the frozen read-ID manifest recorded in `../BENCHMARK_INPUTS.json`.
+Run `python reproduce.py ont-subsets` to write the read IDs used in the benchmark. The nine reduced depths have ten subsets each per BioSample. At full depth each replicate contains all 2,000 reads. The command prints the two output paths. Use `--output-dir DIR` to choose their location.
 
-**Output:** depth-specific read-ID subsets and common path/run-index tables. `build_sampled_read_id_manifest.py` and `rebuild_core_run_index.py` prepare upstream indices; `method_benchmark_common.py` supplies shared model helpers. `scheduler/site_examples/path_config.sh` and `scheduler/site_examples/resolve_method_benchmark_env.sh` resolve project paths and software environments.
+To extract the corresponding FASTAs, run `shared/build_reproducible_saturation_subsets.py` with the sample table (`--input-manifest`), the read IDs (`--read-id-manifest`) and an output directory (`--output-dir`). Use `--k-list 2000` with the full-depth table.
 
-**Run:** the lower-depth jobs read the fixed `subsets_nine.tsv` directly. To rebuild the subset file from the same read IDs, use:
-
-```bash
-python shared/build_reproducible_saturation_subsets.py \
-  --input-manifest INPUT.tsv --read-id-manifest READ_IDS.tsv \
-  --output-dir OUTPUT_DIR --base-seed 1729
-```
-
-Run this from the package root and compare the generated SHA256 with `BENCHMARK_INPUTS.json` before fitting. Use `--base-seed 1729` for the benchmark subsets.
+Run `python shared/rebuild_core_run_index.py --workspace WORKSPACE --output INDEX.tsv` to write a sample index with the local embedding paths.

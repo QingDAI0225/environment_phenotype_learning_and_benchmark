@@ -4,12 +4,14 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import sys
 from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
 from sklearn.cluster import MiniBatchKMeans
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "shared"))
 from method_benchmark_common import (
     make_folds,
     read_tsv,

@@ -1,11 +1,15 @@
 # Taxonomy models
 
-**Input:** full PlusPFP Kraken2 2.17.1 reports for the fixed core reads, `metadata/core_project_nested_splits.tsv`, the frozen 2,000- and nine-depth read-ID manifests, and the taxonomy Conda locks. `taxonomy/` holds the report preparation, XGB and elastic-net nested-CV code; `taxonomy_attention_mil/` holds the ABMIL model and candidate panel. All rank features come from the same reports.
+Use `taxonomy/prepare_kraken2_benchmark_inputs.py` to build family, genus and species count tables from the PlusPFP Kraken2 reports. All three classifiers use the same [ONT splits](../metadata/core_project_nested_splits.tsv) and [read subsets](../BENCHMARK_INPUTS.json).
 
-**Output:** held-out probabilities/predictions for XGB, elastic net and ABMIL at family, genus and species; fold model records; matched-depth summaries. `aggregate_xgb64_main.py` assembles the 2,000-fragment full PlusPFP XGB table.
+The following Slurm scripts are in `scheduler/site_examples/taxonomy/matched_depth_retrain/`.
 
-**Run:** prepare reports with `taxonomy/prepare_kraken2_benchmark_inputs.py` using the stored manifest and report tree. For the current full-depth XGB baseline, run `scheduler/site_examples/matched_depth_retrain/fit_xgb64_genus_species_2000.slurm` for its twelve genus/species fold units, and the family path in `scheduler/site_examples/fit_classical.slurm` with `METHOD=xgb, DEPTH_SET=2000`. The latter wrapper also supports `METHOD=elastic_net`; `scheduler/site_examples/fit_abmil.slurm` handles ABMIL. For nine lower depths, use the classical or ABMIL wrapper with `DEPTH_SET=low9` and the 540-unit array. `classical.py` and `taxonomy_abmil.py` expose explicit `--method`/`--rank`, `--depth`, `--outer-fold`, `--train-replicate`, `--source-root`, `--subset-manifest` and output arguments for a single unit. Submit from a login node after restoring the wrappers' absolute DCC paths and `slurm_logs/` directories. The 2,000-fragment endpoint is read from the main fit, not retrained for saturation.
+| Analysis | How to run it |
+| --- | --- |
+| Full-depth XGBoost | Use `fit_classical.slurm` with `METHOD=xgb` and `DEPTH_SET=2000` for family, and `fit_xgb64_genus_species_2000.slurm` for genus and species. |
+| Elastic net | Use `fit_classical.slurm` with `METHOD=elastic_net`. |
+| Taxonomy ABMIL | Use `fit_abmil.slurm` with `RANK=genus` or `RANK=species`. The depth figures show genus ABMIL. |
 
-For matched-depth ABMIL, set `RANK=genus` or `RANK=species` in `scheduler/site_examples/fit_abmil.slurm`. Its 540 lower-depth units cover nine depths, ten training replicates, and six outer folds. After all units finish, `scheduler/site_examples/aggregate_abmil_rank.slurm` checks their completion records and scores ten training models against ten held-out read subsets per depth. The 2,000-read endpoint uses the full-depth OOF predictions.
+For depth-matched training, set `DEPTH_SET=low9`. The 540 tasks cover nine depths, ten training subsets and six folds. Use `aggregate_abmil_rank.slurm` to score the ABMIL predictions. The 2,000-read endpoint uses the full-depth predictions.
 
-An empty Kraken rank profile is an all-zero row for XGB/elastic net. In matched-depth ABMIL, an empty token is learned when empty bags occur in training; otherwise empty validation and test bags receive the training class prior without entering the embedding lookup. The six-fold split, read subsets and 64-trial XGB baseline are fixed in `BENCHMARK_INPUTS.json`.
+For the full-depth taxonomy ABMIL folds, use `fullcore_refit/convert_abmil_rank_reports.py --source-reports KRAKEN_REPORTS --panel-metadata metadata/core_samples.tsv --out-dir RANK_REPORTS` to select the counts at each rank. From the repository root, submit `scheduler/site_examples/evo2_abmil/reference_source/environment_attention_optuna/submit.sh` with `MODALITY=taxonomy`, `REPORTS_DIR=RANK_REPORTS/RANK`, `OUTER_FOLD=1` through `6` and a separate `OUT_DIR` per fold under `embedding_results/method_benchmark_data_20260503/analyses/ont_taxonomy_full_depth/abmil/RANK/outer_fold_XX` in the workspace. Use the same submission script with `MODALITY=embedding` for the ONT full-depth seed ensemble.

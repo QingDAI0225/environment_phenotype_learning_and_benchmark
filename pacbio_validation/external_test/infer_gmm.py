@@ -13,7 +13,7 @@ import numpy as np
 ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[4])))
 CODE = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(CODE / "fullcore_refit"), str(CODE / "gmm_anchor/shared"), str(CODE / "gmm_anchor/anchor_allocation")]
-from common import prediction_rows, read_tsv, sha256_file, write_json, write_tsv  # noqa: E402
+from common import fullcore_root, prediction_rows, read_tsv, sha256_file, write_json, write_tsv  # noqa: E402
 from run_nested_cv import downstream_probabilities  # noqa: E402
 
 
@@ -25,9 +25,9 @@ def main() -> None:
         raise ValueError(args.task_id)
     fold, seed = divmod(args.task_id - 1, 3)
     member = f"member_fold{fold + 1:02d}_seed{seed + 1:02d}"
-    old = ROOT / "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_current_v1/gmm_anchor/members" / member
-    source = old / "model.pkl"
-    previous = json.loads((old / "COMPLETE.json").read_text())
+    member_dir = fullcore_root(ROOT) / "gmm_anchor/members" / member
+    source = member_dir / "model.pkl"
+    previous = json.loads((member_dir / "COMPLETE.json").read_text())
     if sha256_file(source) != previous["model_sha256"]:
         raise RuntimeError(f"Frozen GMM model changed: {source}")
     with source.open("rb") as handle:
@@ -35,7 +35,7 @@ def main() -> None:
     transformed = ROOT / "pacbio_validation/external_test/pca" / f"gmm_fold_{fold + 1:02d}"
     matrix = np.load(transformed / "panel.npy", mmap_mode="r")
     rows = read_tsv(transformed / "panel_samples.tsv")
-    if matrix.shape != (148, 2000, 256) or len(rows) != 148:
+    if matrix.shape != (len(rows), 2000, 256):
         raise RuntimeError("Unexpected transformed panel shape")
     membership = np.vstack([fitted["gmm"].predict_proba(np.asarray(sample)).mean(axis=0) for sample in matrix])
     probabilities = downstream_probabilities(fitted["transform"], fitted["classifier"], membership)

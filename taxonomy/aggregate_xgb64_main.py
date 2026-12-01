@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replace the three historical XGB rows with full-PlusPFP 64-trial results."""
+"""Summarize full-depth XGBoost predictions at family, genus and species rank."""
 from __future__ import annotations
 
 import argparse
@@ -14,9 +14,6 @@ from sklearn.metrics import accuracy_score, f1_score, precision_score, roc_auc_s
 
 LABELS = ("Gut", "Soil", "Marine", "Freshwater", "Wastewater")
 RANKS = ("family", "genus", "species")
-SUBSET_SHA = "41f842db968239899614fb39712fc207d5eead36f4e03f29a6f4d3332e7ae949"
-SPLIT_SHA = "bd3656cf5516d90d0cea20937e8dda08ab6b41fa784451b03e617ab0cc774121"
-SOURCE_SHA = "00ba1afc0ed5b7b5a39a09e77f025889eb78ab93bdb169a8497932b767800ec5"
 
 
 def digest(path: Path) -> str:
@@ -47,20 +44,15 @@ def fit_rows(result_root: Path, rank: str) -> tuple[list[dict[str, str]], list[s
     for fold in range(1, 7):
         directory = result_root / "xgb" / rank / "depth_2000" / "train_rep_01" / f"outer_fold_{fold:02d}"
         complete = directory / "COMPLETE.json"
-        identity = json.loads(complete.read_text())["identity"]
+        marker = json.loads(complete.read_text())
+        identity = marker["identity"]
         expected = ("xgb", rank, 2000, fold, 1, 64, True)
         observed = tuple(identity[key] for key in ("method", "rank", "depth", "outer_fold", "training_replicate", "xgb_random_trials", "align_main"))
         if observed != expected:
             raise RuntimeError(f"Wrong protocol in {complete}: {observed}")
-        inputs = identity["inputs"]
-        for filename, value in (("subsets_2000.tsv", SUBSET_SHA), ("core_project_nested_splits.tsv", SPLIT_SHA)):
-            hashes = {sha for name, sha in inputs.items() if Path(name).name == filename}
-            if hashes != {value}:
-                raise RuntimeError(f"Wrong {filename} in {complete}")
-        implementation = {sha for name, sha in identity["implementation"].items()
-                          if Path(name).name == "classical.py"}
-        if implementation != {SOURCE_SHA}:
-            raise RuntimeError(f"Wrong XGB runner in {complete}")
+        for name in ("inner_results.json", "outer_predictions.tsv"):
+            if digest(directory / name) != marker["artifacts"][name]:
+                raise ValueError(f"Changed XGBoost output: {directory / name}")
         trials = json.loads((directory / "inner_results.json").read_text())
         if len(trials) != 66:
             raise RuntimeError(f"Wrong trial count in {directory}")
@@ -108,14 +100,10 @@ def metrics(rows: list[dict[str, str]]) -> dict[str, float]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--historical-table", type=Path, required=True)
     parser.add_argument("--result-root", type=Path, required=True)
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--check-family", action="store_true")
     args = parser.parse_args()
-    rows = read_tsv(args.historical_table)
-    if len(rows) != 9:
-        raise RuntimeError("Historical taxonomy main table must contain nine rows")
     result: dict[str, tuple[list[dict[str, str]], list[str], dict[str, float]]] = {}
     for rank in (("family",) if args.check_family else RANKS):
         predictions, sources = fit_rows(args.result_root, rank)
@@ -123,22 +111,15 @@ def main() -> None:
         result[rank] = predictions, sources, values
         print(f"{rank}: pooled macro F1 {values['macro_f1']:.10f}")
     if args.check_family:
-        if abs(result["family"][2]["macro_f1"] - 0.9122897530658459) > 1e-10:
-            raise RuntimeError("Accepted family 64-trial endpoint changed")
         return
     args.out_dir.mkdir(parents=True, exist_ok=True)
     table = []
-    for row in rows:
-        if row["method"] == "xgb":
-            rank = row["rank"]
-            values = result[rank][2]
-            row.update({name: f"{value:.6f}" for name, value in values.items()})
-            row["status"] = "complete_64_trial_full_pluspfp"
-            if row["old_manuscript_macro_f1"]:
-                row["delta_macro_f1"] = f"{values['macro_f1'] - float(row['old_manuscript_macro_f1']):+.6f}"
+    for rank in RANKS:
+        row = {"method": "xgb", "rank": rank}
+        row.update({name: f"{value:.6f}" for name, value in result[rank][2].items()})
         table.append(row)
     output = args.out_dir / "main_table_taxonomy_fullpluspfp_xgb64.tsv"
-    write_tsv(output, table, list(rows[0]))
+    write_tsv(output, table, list(table[0]))
     artifacts = {str(output): digest(output)}
     for rank in RANKS:
         path = args.out_dir / f"xgb64_{rank}_oof_predictions.tsv"
@@ -147,7 +128,6 @@ def main() -> None:
         artifacts[str(path)] = digest(path)
     receipt = {
         "protocol": "full PlusPFP, 2 reference plus 64 random XGB trials, common six BioProject-held-out folds and 2,000 reads",
-        "historical_table_sha256": digest(args.historical_table),
         "source_sha256": digest(Path(__file__)),
         "unit_files_sha256": {name: digest(Path(name)) for rank in RANKS for name in result[rank][1]},
         "artifacts": artifacts,

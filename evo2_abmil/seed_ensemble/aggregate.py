@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
-import os
-
 import argparse
 import csv
 import hashlib
@@ -152,89 +150,6 @@ def saturation_curve(rows: list[dict[str, str]]) -> list[dict[str, object]]:
     return output
 
 
-def plot_seed_curve(rows: list[dict[str, object]], out_dir: Path) -> None:
-    import matplotlib.pyplot as plt
-    x = [int(row["seed_count"]) for row in rows]
-    y = [float(row["mean_outer_fold_macro_f1"]) for row in rows]
-    plt.figure(figsize=(6.4, 4.4))
-    plt.plot(x, y, color="#176B87", marker="o", linewidth=2)
-    plt.xticks(x)
-    plt.xlabel("Number of final-refit seeds in probability ensemble")
-    plt.ylabel("Outer-fold macro-F1")
-    plt.grid(axis="y", alpha=0.25)
-    plt.tight_layout()
-    plt.savefig(out_dir / "seed_count_curve.png", dpi=240)
-    plt.savefig(out_dir / "seed_count_curve.pdf")
-    plt.close()
-
-
-def legacy_curves() -> list[dict[str, object]]:
-    analyses = Path(os.environ["PROJECT_ROOT"]) / 'embedding_results/method_benchmark_data_20260503/analyses'
-    old = read_tsv(analyses / "method_benchmark" / "current_method_saturation_replicate10_se_20260709.tsv")
-    anchor = read_tsv(analyses / "anchor_allocation_saturation_20260903" / "saturation_curve.tsv")
-    output = []
-    mappings = {
-        "Taxonomy + XGBoost": "taxonomy_plus_xgb",
-        "Taxonomy + elastic net": "taxonomy_plus_elastic_net",
-    }
-    for row in old:
-        for method, prefix in mappings.items():
-            output.append({
-                "method": method, "depth": int(row["k"]),
-                "mean_macro_f1": float(row[f"{prefix}_mean_macro_f1"]),
-                "sd_macro_f1": float(row[f"{prefix}_sd_macro_f1"]),
-                "se_macro_f1": float(row[f"{prefix}_se_macro_f1"]),
-                "n": int(row[f"{prefix}_n"]),
-            })
-    for row in anchor:
-        output.append({
-            "method": "Unsupervised anchor allocation", "depth": int(row["chunk_count"]),
-            "mean_macro_f1": float(row["mean_macro_f1"]),
-            "sd_macro_f1": float(row["sd_macro_f1"]),
-            "se_macro_f1": float(row["se_macro_f1"]),
-            "n": int(row["n_replicates"]),
-        })
-    return output
-
-
-def plot_saturation(rows: list[dict[str, object]], out_dir: Path) -> None:
-    import matplotlib.pyplot as plt
-    styles = {
-        "Taxonomy + XGBoost": ("#25855A", "^"),
-        "Taxonomy + elastic net": ("#C03D3E", "D"),
-        "Unsupervised anchor allocation": ("#E18C2E", "P"),
-        "Embedding ABMIL, single-model mean": ("#278EA5", "o"),
-        "Embedding ABMIL, 10-seed ensemble": ("#123B5D", "s"),
-    }
-    plt.figure(figsize=(8.8, 5.5))
-    for method in styles:
-        selected = sorted((row for row in rows if row["method"] == method), key=lambda row: int(row["depth"]))
-        if not selected:
-            raise RuntimeError(f"Missing saturation series: {method}")
-        color, marker = styles[method]
-        errors = [
-            float(row["se_macro_f1"]) if int(row["n"]) == 10 else np.nan
-            for row in selected
-        ]
-        plt.errorbar(
-            [int(row["depth"]) for row in selected],
-            [float(row["mean_macro_f1"]) for row in selected],
-            yerr=errors,
-            label=method, color=color, marker=marker, linewidth=2, capsize=3,
-        )
-    depths = sorted({int(row["depth"]) for row in rows})
-    plt.xscale("log")
-    plt.xticks(depths, [str(depth) for depth in depths], rotation=45, ha="right")
-    plt.xlabel("4-kb fragments per sample (log scale)")
-    plt.ylabel("Macro-F1")
-    plt.grid(axis="y", alpha=0.25)
-    plt.legend(frameon=False)
-    plt.tight_layout()
-    plt.savefig(out_dir / "saturation_curve.png", dpi=240)
-    plt.savefig(out_dir / "saturation_curve.pdf")
-    plt.close()
-
-
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out-dir", type=Path, required=True)
@@ -247,26 +162,16 @@ def main() -> None:
         "macro_f1": score(full, (seed,)),
     } for seed in range(1, 11)]
     saturation_rows = saturation_curve(rows)
-    combined = legacy_curves() + saturation_rows
     write_tsv(args.out_dir / "seed_count_curve.tsv", seed_rows)
     write_tsv(args.out_dir / "full_depth_single_seed_metrics.tsv", full_single_rows)
-    write_tsv(args.out_dir / "new_embedding_attention_saturation.tsv", saturation_rows)
-    write_tsv(args.out_dir / "saturation_curve.tsv", combined)
-    plot_seed_curve(seed_rows, args.out_dir)
-    plot_saturation(combined, args.out_dir)
-    output_artifacts = (
-        "seed_count_curve.tsv", "full_depth_single_seed_metrics.tsv",
-        "new_embedding_attention_saturation.tsv", "saturation_curve.tsv",
-        "seed_count_curve.png", "seed_count_curve.pdf",
-        "saturation_curve.png", "saturation_curve.pdf",
-    )
+    write_tsv(args.out_dir / "saturation_curve.tsv", saturation_rows)
+    output_artifacts = ("seed_count_curve.tsv", "full_depth_single_seed_metrics.tsv", "saturation_curve.tsv")
     completion = {
         "schema_version": 1,
         "software": {
             "python": platform.python_version(),
             "numpy": np.__version__,
             "scikit_learn": importlib.metadata.version("scikit-learn"),
-            "matplotlib": importlib.metadata.version("matplotlib"),
         },
         "implementation": {
             "aggregate.py": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Freeze shared PacBio read subsets and rank counts from the completed Kraken replay."""
+"""Freeze shared PacBio read subsets and rank counts from the PacBio Kraken2 classifications."""
 from __future__ import annotations
 
 import csv
@@ -15,7 +15,7 @@ import numpy as np
 
 ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[5])))
 PANEL = ROOT / "pacbio_validation/external_test"
-OUT = Path(__file__).resolve().parent
+OUT = ROOT / "pacbio_validation/external_test/test_time_saturation"
 MANIFEST = PANEL / "taxonomy/kraken2_frag4000_biosample_manifest.tsv"
 DEPTHS = (5, 10, 20, 50, 100, 300, 500, 1000, 1500)
 REPLICATES = tuple(range(1, 11))
@@ -79,14 +79,14 @@ def main() -> None:
     with MANIFEST.open(newline="") as handle:
         rows = sorted(csv.DictReader(handle, delimiter="\t"),
                       key=lambda row: (row["environment"], row["benchmark_project_id"], row["biosample_accession"]))
-    if len(rows) != 148 or len({row["biosample_accession"] for row in rows}) != 148:
-        raise RuntimeError("Expected 148 distinct PacBio samples")
+    if not rows or len({row["biosample_accession"] for row in rows}) != len(rows):
+        raise RuntimeError("Expected distinct PacBio samples")
     OUT.mkdir(parents=True, exist_ok=True)
     indices_path = OUT / "subset_indices.npz"
     counts_path = OUT / "taxonomy_counts.jsonl.gz"
     complete_path = OUT / "PREPARED.json"
     identity = {"manifest_sha256": sha(MANIFEST), "base_seed": BASE_SEED,
-                "depths": DEPTHS, "replicates": REPLICATES, "script_sha256": sha(Path(__file__)),
+                "depths": list(DEPTHS), "replicates": list(REPLICATES), "script_sha256": sha(Path(__file__)),
                 "classification_sha256": {row["biosample_accession"]: sha(Path(row["classification_path"])) for row in rows},
                 "report_sha256": {row["biosample_accession"]: sha(Path(row["report_path"])) for row in rows}}
     if complete_path.exists():
@@ -95,8 +95,8 @@ def main() -> None:
             raise RuntimeError("Frozen PacBio subset identity changed")
         print("[SKIP] verified", complete_path)
         return
-    conditions = [(depth, rep) for depth in DEPTHS for rep in REPLICATES]
-    indices = np.full((len(conditions), len(rows), max(DEPTHS)), 65535, dtype=np.uint16)
+    conditions = [(depth, rep) for depth in DEPTHS for rep in REPLICATES] + [(2000, 1)]
+    indices = np.full((len(conditions), len(rows), 2000), 65535, dtype=np.uint16)
     temporary = counts_path.with_suffix(".tmp")
     with temporary.open("wb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, compresslevel=6, mtime=0) as compressed, io.TextIOWrapper(compressed) as output:
         for sample_index, row in enumerate(rows):

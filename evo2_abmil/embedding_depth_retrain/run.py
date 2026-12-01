@@ -17,7 +17,7 @@ import torch
 from sklearn.metrics import accuracy_score, f1_score, log_loss, roc_auc_score
 
 ROOT = Path(__file__).resolve().parent.parent
-REFERENCE_ROOT = Path(os.environ.get("ABMIL_REFERENCE_ROOT", ROOT)).resolve()
+REFERENCE_ROOT = Path(os.environ.get("ABMIL_REFERENCE_ROOT", ROOT / "reference_source")).resolve()
 sys.path[:0] = [str(REFERENCE_ROOT), str(REFERENCE_ROOT / "environment_attention_optuna"),
                 str(REFERENCE_ROOT / "attention_mil"), str(REFERENCE_ROOT / "shared"), str(ROOT)]
 
@@ -57,7 +57,9 @@ class DepthPcaTrial:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source-root", type=Path, required=True)
+    parser.add_argument("--source-root", type=Path, help="Fold manifests from the upstream embedding analysis")
+    parser.add_argument("--run-index", type=Path, help="Core sample and embedding index")
+    parser.add_argument("--asset-manifest", type=Path, help="Read embedding paths and content hashes")
     parser.add_argument("--subset-manifest", type=Path, required=True)
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--outer-fold", type=int, choices=range(1, 7), required=True)
@@ -65,6 +67,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
     parser.add_argument("--trials", type=int, default=PRIMARY_TRIALS)
     parser.add_argument("--align-main", action="store_true")
+    parser.add_argument("--sample-order", choices=("project", "biosample"), default="project",
+                        help="Order of ONT samples in the PCA and ABMIL training matrices with --align-main")
     parser.add_argument("--validate-only", action="store_true")
     return parser.parse_args()
 
@@ -144,11 +148,14 @@ def fit_space(
     raw: dict[str, dict[str, np.ndarray]], train_ids: set[str], val_ids: set[str],
     labels: dict[str, int], max_pca: int, align_main: bool = False,
     sample_key: dict[str, tuple[str, str, str]] | None = None,
+    normalize_matrix: bool | None = None,
 ) -> FoldSpace:
+    if normalize_matrix is None:
+        normalize_matrix = align_main
     train_samples = sorted(train_ids, key=sample_key.__getitem__) if sample_key else sorted(train_ids)
     val_samples = sorted(val_ids, key=sample_key.__getitem__) if sample_key else sorted(val_ids)
-    train_raw, train_slices = ordered_matrix(raw, train_samples, normalize=align_main)
-    val_raw, val_slices = ordered_matrix(raw, val_samples, normalize=align_main)
+    train_raw, train_slices = ordered_matrix(raw, train_samples, normalize=normalize_matrix)
+    val_raw, val_slices = ordered_matrix(raw, val_samples, normalize=normalize_matrix)
     if not align_main and max_pca >= len(train_raw):
         raise RuntimeError("PCA max dimension is not estimable from this training fold")
     train_pca, transform = fit_read_space(train_raw, 0 if align_main else max_pca, True)
@@ -209,29 +216,23 @@ def candidate_key(row: dict[str, object]) -> tuple[object, ...]:
 
 
 def load_bound_inputs(args: argparse.Namespace):
-    source = args.source_root / f"outer_fold_{args.outer_fold:02d}"
-    run_manifest = source / "run_manifest.json"
-    source_run = json.loads(run_manifest.read_text())
-    run_index = Path(source_run["embedding"]["run_index"])
-    asset_manifest = Path(source_run["embedding"]["asset_manifest"])
-    expected_index_sha = os.environ.get("EXPECTED_RUN_INDEX_SHA256")
-    if expected_index_sha and sha256_file(run_index) != expected_index_sha:
-        raise RuntimeError("Run index differs from the frozen replay identity")
-    split_manifest = (REFERENCE_ROOT / "metadata" / "core_project_nested_splits.tsv"
-                      if args.align_main else Path(source_run["split_manifest"]))
-    if args.align_main:
-        if REFERENCE_ROOT == ROOT:
-            raise RuntimeError("Main-aligned training requires ABMIL_REFERENCE_ROOT")
-        original_export_root = Path(
-            source_run["implementation"]["workflow.py"]["path"]
-        ).parent.parent
-        for identity in source_run["implementation"].values():
-            original = Path(identity["path"])
-            relative = original.relative_to(original_export_root)
-            if sha256_file(REFERENCE_ROOT / relative) != identity["sha256"]:
-                raise RuntimeError(f"Historical implementation mismatch: {relative}")
-        if sha256_file(split_manifest) != source_run["inputs"]["core_project_nested_splits.tsv"]["sha256"]:
-            raise RuntimeError("Historical split file does not match the source run")
+    split_manifest = ROOT.parent / "metadata/core_project_nested_splits.tsv"
+    if getattr(args, "asset_manifest", None) is not None:
+        run_index = args.run_index or ROOT.parent / "metadata/core_run_index_subset.tsv"
+        asset_manifest = args.asset_manifest
+        source_run = {"embedding": {"run_index": str(run_index), "asset_manifest": str(asset_manifest)},
+                      "split_manifest": str(split_manifest)}
+        source_files = []
+    else:
+        if args.source_root is None or getattr(args, "run_index", None) is not None:
+            raise ValueError("Provide --asset-manifest with the run index, or --source-root")
+        run_manifest = args.source_root / f"outer_fold_{args.outer_fold:02d}" / "run_manifest.json"
+        source_run = json.loads(run_manifest.read_text())
+        run_index = Path(source_run["embedding"]["run_index"])
+        asset_manifest = Path(source_run["embedding"]["asset_manifest"])
+        if not args.align_main:
+            split_manifest = Path(source_run["split_manifest"])
+        source_files = [run_manifest]
     core_rows = load_core_rows(run_index)
     split_rows = read_tsv(split_manifest)
     validate_sample_mapping(core_rows, split_rows)
@@ -256,7 +257,7 @@ def load_bound_inputs(args: argparse.Namespace):
         "depth": args.depth, "outer_fold": args.outer_fold, "primary_trials": args.trials,
         "pca_choices": list(choices), "training_replicate": 1,
         "test_replicates": list(range(1, 11)),
-        "sample_order": ("environment_project_biosample" if args.align_main else "biosample"),
+        "sample_order": ("environment_project_biosample" if args.align_main and args.sample_order == "project" else "biosample"),
         "infeasible_pca": ("no_pca" if args.align_main else "excluded_from_search"),
         "selection": "top5_primary_then_3seed_15_inner_models_mean_F1_logloss_complexity",
         "pca": ("training_fold_standard_scaler_plus_candidate_specific_PCA"
@@ -268,7 +269,7 @@ def load_bound_inputs(args: argparse.Namespace):
             "optuna": optuna.__version__,
         },
         "inputs": {str(path.resolve()): sha256_file(path) for path in (
-            run_manifest, run_index, asset_manifest, split_manifest, args.subset_manifest,
+            *source_files, run_index, asset_manifest, split_manifest, args.subset_manifest,
         )},
         "implementation": {str(path.resolve()): sha256_file(path) for path in (
             Path(__file__), Path(__file__).with_name("dataset.py"),
@@ -287,6 +288,7 @@ def load_bound_inputs(args: argparse.Namespace):
 
 def main() -> None:
     args = parse_args()
+    normalize_matrix = args.align_main and args.sample_order == "project"
     if args.trials < REPLICATION_TOP_K:
         raise RuntimeError("Need at least five primary Optuna trials")
     if args.device == "cuda" and not torch.cuda.is_available() and not args.validate_only:
@@ -324,9 +326,9 @@ def main() -> None:
         Path(source_run["embedding"]["asset_manifest"]),
         {path for paths in train_paths.values() for path in paths.values()},
     )
-    train_raw = load_bags(train_paths, train_identities, normalize=not args.align_main)
+    train_raw = load_bags(train_paths, train_identities, normalize=not normalize_matrix)
     sample_key = {sample: (row["environment"], row["benchmark_project_id"], sample)
-                  for sample, row in core.items()} if args.align_main else None
+                  for sample, row in core.items()} if normalize_matrix else None
     max_pca = max(choices)
     spaces = []
     for inner in range(1, 6):
@@ -339,7 +341,7 @@ def main() -> None:
         }:
             raise RuntimeError(f"Source BioProject leakage in inner fold {inner}")
         spaces.append(fit_space(train_raw, inner_train, inner_val, labels, max_pca,
-                                args.align_main, sample_key))
+                                args.align_main, sample_key, normalize_matrix))
     study_path = output / "study.sqlite3"
     manifest_sha = sha256_file(output / "run_manifest.json")
     if args.align_main:
@@ -447,7 +449,7 @@ def main() -> None:
     train_order = (sorted(outer_train, key=sample_key.__getitem__) if sample_key
                    else sorted(outer_train))
     train_matrix, train_slices = ordered_matrix(train_raw, train_order,
-                                                normalize=args.align_main)
+                                                normalize=normalize_matrix)
     chosen_dim = (effective_pca_dim(int(selected["candidate"]["pca_dim"]), args.depth)
                   if args.align_main else int(selected["candidate"]["pca_dim"]))
     pca_matrix, transform = fit_read_space(
@@ -467,11 +469,11 @@ def main() -> None:
         Path(source_run["embedding"]["asset_manifest"]),
         {path for paths in test_paths.values() for path in paths.values()},
     )
-    test_raw = load_bags(test_paths, test_identities, normalize=not args.align_main)
+    test_raw = load_bags(test_paths, test_identities, normalize=not normalize_matrix)
     test_order = (sorted(outer_test, key=sample_key.__getitem__) if sample_key
                   else sorted(outer_test))
     test_matrix, test_slices = ordered_matrix(test_raw, test_order,
-                                              normalize=args.align_main)
+                                              normalize=normalize_matrix)
     if chosen_dim:
         transformed = apply_read_space(test_matrix, transform)[:, :chosen_dim]
     else:

@@ -4,13 +4,16 @@ from __future__ import annotations
 import argparse
 import csv
 import pickle
+import sys
 from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "shared"))
 from method_benchmark_common import load_core_rows, read_tsv, write_tsv
+from common import sha256_file, write_json
 
 ENV_ORDER = ["Gut", "Soil", "Marine", "Freshwater", "Wastewater"]
 
@@ -185,6 +188,8 @@ def main() -> None:
         }
     with (out_dir / "model.pkl").open("wb") as handle:
         pickle.dump(payload, handle)
+    receipt_dir = out_dir.parent if out_dir.name == "model" and out_dir.parent.parent.name == "members" else out_dir
+    write_json(receipt_dir / "COMPLETE.json", {"model_sha256": sha256_file(out_dir / "model.pkl")})
     summary_row = {
         "model_type": args.model_type,
         "rank_level": args.rank_level,

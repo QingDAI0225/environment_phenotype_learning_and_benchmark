@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
-import os
-
 import argparse
 import json
 from pathlib import Path
@@ -16,18 +14,10 @@ sys.path.insert(0, str(ROOT / "reference_source" / "environment_attention_optuna
 from io_utils import read_tsv, sha256_file, stable_seed, write_json_immutable, write_tsv_immutable  # noqa: E402
 
 
-ANALYSES = Path(os.environ["PROJECT_ROOT"]) / 'embedding_results/method_benchmark_data_20260503/analyses'
-FROZEN_SUBSET_MANIFESTS = (
-    ANALYSES / "legacy_completed_20260701/kraken2_frag4000_shift0_saturation_fixedmodel_ext5_10_20_50_20260520/sampled_read_id_manifest.tsv",
-    ANALYSES / "legacy_completed_20260701/kraken2_frag4000_shift0_saturation_fixedmodel_ext100_300_20260519/sampled_read_id_manifest.tsv",
-    ANALYSES / "legacy_completed_20260701/kraken2_frag4000_shift0_saturation_robust_20260518/sampled_read_id_manifest.tsv",
-    ANALYSES / "current_method_saturation_replicate10_20260708/sampled_read_id_manifest.tsv",
-)
-
-
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--embedding-run-root", type=Path, required=True)
+    parser.add_argument("--subset-manifest", type=Path, required=True, help="Read IDs for all nine reduced depths")
     parser.add_argument("--out-dir", type=Path, required=True)
     return parser.parse_args()
 
@@ -37,10 +27,8 @@ def main() -> None:
     run_root = args.embedding_run_root.resolve()
     out_dir = args.out_dir.resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
-    if any(not path.is_file() for path in FROZEN_SUBSET_MANIFESTS):
-        raise RuntimeError("One or more frozen taxonomy saturation subset manifests are missing")
-    frozen_manifests = ";".join(str(path.resolve()) for path in FROZEN_SUBSET_MANIFESTS)
-    frozen_hashes = ";".join(sha256_file(path) for path in FROZEN_SUBSET_MANIFESTS)
+    subset = args.subset_manifest.resolve()
+    subset_hash = sha256_file(subset)
     saturation_tasks = []
     refit_tasks = []
     source_runs = []
@@ -83,8 +71,8 @@ def main() -> None:
             "outer_fold": outer_fold,
             "source_run_dir": str(fold_dir.resolve()),
             "extension_manifest": str(manifest.resolve()),
-            "frozen_subset_manifests": frozen_manifests,
-            "frozen_subset_manifest_sha256s": frozen_hashes,
+            "frozen_subset_manifests": str(subset),
+            "frozen_subset_manifest_sha256s": subset_hash,
             "output_dir": str((out_dir / "saturation_units" / f"outer_fold_{outer_fold:02d}").resolve()),
         })
         source_runs.append(str(fold_dir.resolve()))
@@ -94,9 +82,9 @@ def main() -> None:
         "schema_version": 1,
         "seed_indices": list(range(1, 11)),
         "model_seed_rule": "stable_seed(primary_seed, 'model_seed', seed_index)",
-        "subset_rule": "reuse frozen taxonomy saturation read-ID subsets; no runtime RNG",
-        "frozen_subset_manifests": [str(path.resolve()) for path in FROZEN_SUBSET_MANIFESTS],
-        "frozen_subset_manifest_sha256s": [sha256_file(path) for path in FROZEN_SUBSET_MANIFESTS],
+        "subset_rule": "Use the same read IDs for all methods at each test depth",
+        "frozen_subset_manifests": [str(subset)],
+        "frozen_subset_manifest_sha256s": [subset_hash],
         "depths": [5, 10, 20, 50, 100, 300, 500, 1000, 1500, 2000],
         "reduced_depth_replicates": 10,
         "source_runs": source_runs,

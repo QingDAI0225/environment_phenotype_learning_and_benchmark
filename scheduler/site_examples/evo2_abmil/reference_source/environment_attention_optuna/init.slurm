@@ -18,6 +18,7 @@ COMMON=(
 )
 if [[ "$MODALITY" == embedding ]]; then
   SHARED_ASSET_MANIFEST=${SHARED_ASSET_MANIFEST:?}
+  mkdir -p "$(dirname "$SHARED_ASSET_MANIFEST")"
   exec 9>"${SHARED_ASSET_MANIFEST}.lock"
   flock 9
   if [[ ! -f "$SHARED_ASSET_MANIFEST" ]]; then

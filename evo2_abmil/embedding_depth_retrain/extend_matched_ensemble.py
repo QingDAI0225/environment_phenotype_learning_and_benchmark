@@ -15,7 +15,9 @@ import run_matched as base
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source-root", type=Path, required=True)
+    parser.add_argument("--source-root", type=Path)
+    parser.add_argument("--run-index", type=Path)
+    parser.add_argument("--asset-manifest", type=Path)
     parser.add_argument("--subset-manifest", type=Path, required=True)
     parser.add_argument("--matched-root", type=Path, required=True)
     parser.add_argument("--out-dir", type=Path, required=True)
@@ -28,7 +30,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--check-only", action="store_true")
     args = parser.parse_args()
     for field in ("source_root", "subset_manifest", "matched_root", "out_dir"):
-        setattr(args, field, getattr(args, field).resolve())
+        if getattr(args, field) is not None:
+            setattr(args, field, getattr(args, field).resolve())
     args.align_main = True
     return args
 

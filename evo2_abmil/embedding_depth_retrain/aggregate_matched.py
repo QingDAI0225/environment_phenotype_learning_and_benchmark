@@ -12,13 +12,13 @@ import os
 import importlib.util
 from pathlib import Path
 
-PROJECT = Path(os.environ["PROJECT_ROOT"])
+PROJECT = Path(os.environ.get("PROJECT_ROOT", os.environ.get("BENCHMARK_WORKSPACE", ".")))
 source = PROJECT / 'matched_training_ten_model/aggregate.py'
 spec = importlib.util.spec_from_file_location('shared_matched_aggregate', source)
 if spec is None or spec.loader is None:
     raise RuntimeError('Cannot import shared matched aggregator')
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
-root = PROJECT / 'embedding_results/method_benchmark_data_20260503/analyses/abmil_reconstructed_index_parity_v1/matched_10_train'
+root = PROJECT / 'embedding_results/method_benchmark_data_20260503/analyses/ont_evo2_depth/matched_10_train'
 module.ROOTS['evo2_abmil'] = (root, '', 'ensemble_predictions.tsv')
 module.main()

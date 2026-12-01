@@ -1,7 +1,10 @@
-# Raw read preparation
+# ONT read preparation
 
-**Input:** selected SRA runs and the core sample/run manifest.
+Set `OUT_DIR` to the fragment output directory. The array reads the accessions from `metadata/core_samples.tsv`. Submit `scheduler/site_examples/raw_read_preparation/materialize_and_sample_array.slurm` with one task per run. It writes the 4-kb fragments used in the benchmark.
 
-**Output:** 4-kb forward-read FASTAs organized by BioSample, with source and fragment verification records.
+Keep the forward fragment from each read and group the FASTAs by BioSample. The per-read Kraken2 workflow checks the resulting 150 files against the published fragment checksums.
 
-**Run:** set `SELECTED_RUNS` and `OUT_DIR`, then submit `scheduler/site_examples/materialize_and_sample_array.slurm` as an array over the selected runs. `scheduler/site_examples/verify_core150_raw_sra_array.slurm` checks the SRA sources and generated fragments. `organize_by_biosample.py` groups the reads for downstream analysis. The sampling script and frozen read manifest specify the read IDs used by the models.
+```bash
+python raw_read_preparation/filter_shift0_only.py --source-dir "$OUT_DIR" --destination-dir "$BENCHMARK_WORKSPACE/ont_forward"
+python raw_read_preparation/organize_by_biosample.py --sample-manifest metadata/core_samples.tsv --source-dir "$BENCHMARK_WORKSPACE/ont_forward" --destination-dir "$BENCHMARK_WORKSPACE/ont_fastas"
+```

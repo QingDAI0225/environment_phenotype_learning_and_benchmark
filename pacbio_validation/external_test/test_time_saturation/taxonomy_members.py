@@ -16,12 +16,12 @@ ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file_
 CODE = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(CODE / "fullcore_refit"), str(CODE / "taxonomy/shared"),
                 str(CODE / "taxonomy/taxonomy_attention_mil")]
-from common import ENVIRONMENTS, read_tsv, sha256_file, write_json, write_tsv  # noqa: E402
-from run_fullcore_outer50 import ENV_ORDER, apply_transform  # noqa: E402
+from common import fullcore_root, ENVIRONMENTS, read_tsv, sha256_file, write_json, write_tsv  # noqa: E402
+from run_fullcore_final_train import ENV_ORDER, apply_transform  # noqa: E402
 
 PANEL = ROOT / "pacbio_validation/external_test"
-OUT = Path(__file__).resolve().parent
-OLD = ROOT / "embedding_results/method_benchmark_data_20260503/analyses/challenging_panel_current_v1"
+OUT = ROOT / "pacbio_validation/external_test/test_time_saturation"
+MODELS = fullcore_root(ROOT)
 DEPTHS = (5, 10, 20, 50, 100, 300, 500, 1000, 1500)
 
 
@@ -41,7 +41,7 @@ def load_counts(samples):
             if key in result:
                 raise RuntimeError(f"Duplicate subset: {key}")
             result[key] = row
-    if len(result) != len(samples) * len(DEPTHS) * 10:
+    if len(result) != len(samples) * (len(DEPTHS) * 10 + 1):
         raise RuntimeError("Incomplete PacBio taxonomy subsets")
     return result
 
@@ -91,7 +91,7 @@ def main():
         raise ValueError(args.task_id)
     fold, seed = divmod(args.task_id - 1, 3)
     member = f"member_fold{fold + 1:02d}_seed{seed + 1:02d}"
-    source = OLD / args.method / "members" / member
+    source = MODELS / args.method / "members" / member
     target = OUT / args.method / "members" / member
     target.mkdir(parents=True, exist_ok=True)
     prepared = json.loads((OUT / "PREPARED.json").read_text())
@@ -99,7 +99,7 @@ def main():
         raise RuntimeError("Frozen rank counts changed")
     metadata = sorted(read_tsv(PANEL / "taxonomy/kraken2_frag4000_biosample_manifest.tsv"),
                       key=lambda row: (row["environment"], row["benchmark_project_id"], row["biosample_accession"]))
-    if len(metadata) != 148:
+    if not metadata or len({r["biosample_accession"] for r in metadata}) != len(metadata):
         raise RuntimeError("Unexpected PacBio panel size")
     counts = load_counts([row["biosample_accession"] for row in metadata])
     if args.method.startswith("taxonomy_abmil_"):
@@ -123,8 +123,8 @@ def main():
     if sha256_file(source_model) != source_marker["model_sha256"]:
         raise RuntimeError(f"Frozen ONT model changed: {source_model}")
     result = []
-    for depth in DEPTHS:
-        for rep in range(1, 11):
+    for depth in (*DEPTHS, 2000):
+        for rep in range(1, 2 if depth == 2000 else 11):
             subset = {row["biosample_accession"]: counts[(depth, rep, row["biosample_accession"])]
                       for row in metadata}
             if args.method.startswith("taxonomy_abmil_"):

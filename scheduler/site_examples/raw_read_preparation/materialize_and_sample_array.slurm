@@ -10,8 +10,8 @@ set -euo pipefail
 PROJECT_ROOT="${PROJECT_ROOT:-${SLURM_SUBMIT_DIR:-$PWD}}"
 export PROJECT_ROOT
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SELECTED_RUNS="${SELECTED_RUNS:?set SELECTED_RUNS to a TSV with run_accession, environment_primary, and sra_path}"
+BENCHMARK_REPO="${BENCHMARK_REPO:-${SLURM_SUBMIT_DIR:-$PWD}}"
+SELECTED_RUNS="${SELECTED_RUNS:-$BENCHMARK_REPO/metadata/core_samples.tsv}"
 OUT_DIR="${OUT_DIR:?set OUT_DIR}"
 TASK_ID="${SLURM_ARRAY_TASK_ID:?submit this script as an array}"
 MATERIALIZE_MODE="${MATERIALIZE_MODE:-prefetch}"
@@ -33,6 +33,7 @@ field_for_task() {
 
 RUN="$(field_for_task run_accession)"
 SRA_PATH="$(field_for_task sra_path)"
+SRA_PATH="${SRA_PATH:-$PROJECT_ROOT/sra/$RUN/$RUN.sra}"
 REMOTE_SRA_PATH="$(field_for_task remote_sra_path)"
 if [[ -z "${RUN}" || -z "${SRA_PATH}" ]]; then
   echo "[ERROR] missing run_accession or sra_path for task ${TASK_ID}" >&2
@@ -55,8 +56,8 @@ if [[ ! -s "${SRA_PATH}" ]]; then
   fi
 fi
 
-python3 "${SCRIPT_DIR}/sample_fixed_length_fragments_shift0_rc.py" \
-  --selected-runs "${SELECTED_RUNS}" \
+python3 "${BENCHMARK_REPO}/raw_read_preparation/sample_fixed_length_fragments_shift0_rc.py" \
+  --selected-runs "${SELECTED_RUNS}" --sra-path "${SRA_PATH}" \
   --task-id "${TASK_ID}" \
   --fragment-len 4000 \
   --reads-per-run 2000 \

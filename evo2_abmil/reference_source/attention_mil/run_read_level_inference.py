@@ -105,7 +105,7 @@ def parse_args() -> argparse.Namespace:
         choices=["auto", "linear", "mlp", "residual"],
         default="auto",
         help=(
-            "'auto' preserves historical behavior: linear when classifier_hidden_dim=0, "
+            "'auto' uses a linear head when classifier_hidden_dim=0, "
             "otherwise a small MLP head."
         ),
     )
