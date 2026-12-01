@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reuse original depth-specific genus ABMIL checkpoints and prediction code."""
+"""Predict PacBio environments with the depth-matched genus ABMIL models."""
 import argparse,csv,gzip,hashlib,json,sys
 from pathlib import Path
 import numpy as np
@@ -7,7 +7,7 @@ import torch
 ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[5])))
 OUT=ROOT / "pacbio_validation/external_test/train_depth_matched_saturation"
 PANEL=OUT.parent
-BASE=ROOT/'embedding_results/method_benchmark_data_20260503/analyses/taxonomy_training_matched_fullpluspfp_v1'
+BASE=ROOT/'embedding_results/method_benchmark_data_20260503/analyses/ont_taxonomy_matched_depth'
 CODE = Path(__file__).resolve().parents[3] / 'taxonomy'
 sys.path[:0]=[str(CODE/'matched_depth_retrain'),str(CODE/'taxonomy_attention_mil')]
 from taxonomy_abmil import bags,load_rank,class_prior

@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     workspace = Path(os.environ.get("BENCHMARK_WORKSPACE", "."))
-    parser.add_argument("--manifest", type=Path, default=workspace / "pacbio_validation/external_test/taxonomy/kraken2_frag4000_biosample_manifest.tsv")
+    parser.add_argument("--manifest", type=Path, default=workspace / "pacbio_validation/external_test/fragment_manifest.tsv")
     parser.add_argument("--task-id", type=int, required=True)
     parser.add_argument("--db", type=Path, required=True)
     parser.add_argument("--threads", type=int, default=8)

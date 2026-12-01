@@ -7,13 +7,13 @@
     "taxonomy_abmil_genus",
     "evo2_abmil_3seed",
     "evo2_abmil_10seed",
-    "gmm_anchor"
+    "gmm_soft_assignment"
   ],
-  "canonical_samples": 48,
+  "typical_samples": 48,
   "challenging_samples": 85,
   "test_subsets_per_low_depth": 10,
   "full_depth_subsets": 1,
-  "predictions_sha256": "2ea55e3d59988f6b023308776ec4a4ae4822ffb442e9b2403358393ff2e422d0",
-  "summary_sha256": "69f5250906d683de5b0b11748513a23dbe07f6b8a1fb1c2c7dd301e960744a9c",
-  "evaluation_groups_sha256": "688ee8ee90168b5edeb9da64777281fd979214b557f9f36e0d450d9cdedf234e"
+  "predictions_sha256": "b39dfbba0c34c496150fd02239b00dc4c463d2917036bd9c44b764f51ce8b76f",
+  "summary_sha256": "688b040850a503b9bce50dc5cd2bd6a5be78195ca3455368fa0f70d61d2f0429",
+  "evaluation_groups_sha256": "094e8f3e9456b0b30c33d02493c3bbad44590cc7cc1e58904ecdbcc5d432aff7"
 }

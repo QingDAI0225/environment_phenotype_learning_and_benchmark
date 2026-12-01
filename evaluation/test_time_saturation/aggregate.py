@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Aggregate canonical-read fixed-model test-time saturation curves."""
+"""Summarize ONT predictions at reduced test depth."""
 from __future__ import annotations
 
 import csv
@@ -15,10 +15,10 @@ HERE = Path(__file__).resolve().parent
 PROJECT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(HERE.parents[3])))
 PACKAGE = HERE.parents[1]
 ANALYSES = PROJECT / "embedding_results/method_benchmark_data_20260503/analyses"
-RUN = ANALYSES / "final_test_time_saturation_v1"
+RUN = ANALYSES / "ont_test_time_depth"
 OUTPUT = PACKAGE / "results/ont_depth"
-MAIN = PACKAGE / "results/tables/core_main_table_current.tsv"
-MATCHED = OUTPUT / "matched_retraining_fragment_depth_saturation_current.tsv"
+MAIN = PACKAGE / "results/tables/core_model_scores.tsv"
+MATCHED = OUTPUT / "depth_matched.tsv"
 SUBSETS = ANALYSES / "ont_read_subsets/subsets_nine.tsv"
 CLASSES = ("Freshwater", "Gut", "Marine", "Soil", "Wastewater")
 DEPTHS = (5, 10, 20, 50, 100, 300, 500, 1000, 1500, 2000)
@@ -28,9 +28,9 @@ SPECS = (
     ("Taxonomy genus ABMIL", "abmil_genus", "#913F65", "-", "D", 1),
     ("Evo2 ABMIL (3 seeds)", "evo2_abmil", "#175AA1", "-", "o", 3),
     ("Evo2 ABMIL (10 seeds)", "evo2_abmil", "#4F86BD", "--", "s", 10),
-    ("Evo2 anchor allocation", "gmm_anchor_units", "#21865D", "-", "^", 3),
+    ("Evo2 GMM soft assignment", "gmm_soft_assignment_units", "#21865D", "-", "^", 3),
     ("Evo2 mean pooling", "mean_pooling", "#7E9AC3", ":", "P", 3),
-    ("TNF ABMIL", "tnf_abmil_accepted", "#7399C2", "-.", "v", 3),
+    ("TNF ABMIL", "tnf_abmil", "#7399C2", "-.", "v", 3),
 )
 
 
@@ -48,21 +48,23 @@ def read(path: Path):
 
 
 def files(method: str, subset_sha: str) -> list[Path]:
-    if method == "gmm_anchor_units":
-        subset_marker = RUN / "anchor_subsets/COMPLETE.json"
+    if method == "gmm_soft_assignment_units":
+        subset_marker = RUN / "gmm_subsets/COMPLETE.json"
         subset_identity = json.loads(subset_marker.read_text())["identity"]
         if [item["sha256"] for item in subset_identity["manifests"]] != [subset_sha]:
             raise RuntimeError("GMM read indices use a different subset manifest")
-    if method == "gmm_anchor_units":
+    if method == "gmm_soft_assignment_units":
         paths = sorted((RUN / method).glob("outer_fold_*_seed*.tsv"))
         expected = 18
     else:
-        paths = sorted((RUN / method).glob("outer_fold_*/predictions.tsv"))
+        source = {"evo2_abmil": ANALYSES / "ont_seed_ensemble/saturation_units",
+                  "mean_pooling": ANALYSES / "ont_mean_pooling/saturation_units"}.get(method, RUN / method)
+        paths = sorted(source.glob("outer_fold_*/predictions.tsv"))
         expected = 6
     if len(paths) != expected:
         raise RuntimeError(f"{method}: expected {expected} completed units, found {len(paths)}")
     for path in paths:
-        marker = path.with_suffix(".COMPLETE.json") if method == "gmm_anchor_units" else path.parent / "COMPLETE.json"
+        marker = path.with_suffix(".COMPLETE.json") if method == "gmm_soft_assignment_units" else path.parent / "COMPLETE.json"
         if not marker.is_file():
             raise RuntimeError(f"Missing completion marker: {marker}")
         complete = json.loads(marker.read_text())
@@ -73,8 +75,8 @@ def files(method: str, subset_sha: str) -> list[Path]:
             identities = complete.get("frozen_subset_manifest_sha256s")
             if identities != [subset_sha]:
                 raise RuntimeError(f"Wrong Evo2 read subset identity: {path}")
-        elif method == "gmm_anchor_units":
-            if complete["identity"]["subset_complete_sha256"] != sha(RUN / "anchor_subsets/COMPLETE.json"):
+        elif method == "gmm_soft_assignment_units":
+            if complete["identity"]["subset_complete_sha256"] != sha(RUN / "gmm_subsets/COMPLETE.json"):
                 raise RuntimeError(f"Wrong GMM read subset identity: {path}")
         elif complete.get("canonical_low_depth_subsets_sha256", complete.get("canonical_subsets_sha256")) != subset_sha:
             raise RuntimeError(f"Wrong read subset identity: {path}")
@@ -113,7 +115,7 @@ def main():
         "Taxonomy genus ABMIL": main["Taxonomy genus + ABMIL"],
         "Evo2 ABMIL (3 seeds)": main["Evo2 ABMIL (3 seeds)"],
         "Evo2 ABMIL (10 seeds)": main["Evo2 ABMIL (10 seeds)"],
-        "Evo2 anchor allocation": main["Evo2 GMM anchors"],
+        "Evo2 GMM soft assignment": main["Evo2 GMM soft assignment"],
         "Evo2 mean pooling": matched["Evo2 mean pooling"],
         "TNF ABMIL": matched["TNF ABMIL"],
     }
@@ -129,7 +131,7 @@ def main():
                 probabilities = []
                 for sample in ids:
                     by_seed = prediction[(depth, rep, sample)]
-                    if method == "gmm_anchor_units":
+                    if method == "gmm_soft_assignment_units":
                         selected = (20260819, 20260820, 20260821)
                     else:
                         selected = tuple(range(1, nseed + 1))
@@ -144,9 +146,9 @@ def main():
             out_rows.append({"method": label, "depth": depth, "mean_macro_f1": mean,
                              "sd_macro_f1": float(np.std(scores, ddof=1)) if len(scores) > 1 else 0.0,
                              "n_test_subsets": len(scores), "model_seed_count": nseed,
-                             "canonical_read_subset_sha256": subset_sha})
+                             "read_subset_sha256": subset_sha})
     OUTPUT.mkdir(parents=True, exist_ok=True)
-    target = OUTPUT / "test_time_fragment_depth_saturation_current.tsv"
+    target = OUTPUT / "reduced_test_depth.tsv"
     with target.open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(out_rows[0]), delimiter="\t")
         writer.writeheader(); writer.writerows(out_rows)

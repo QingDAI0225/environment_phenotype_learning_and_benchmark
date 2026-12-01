@@ -10,7 +10,7 @@ Use the plotting environment in `locks/`:
 python reproduce.py within-taxon
 ```
 
-The [results](../results/within_taxon/) are included. Panels B and C of Fig. 2 use 5,000 accepted joint project-label maps for Evo2 and TNF. See the [convergence checks](../results/within_taxon/CONVERGENCE_AUDIT.json).
+The [results](../results/within_taxon/) are included. Run `python within_taxon/publication.py` to export the supplementary LaTeX tables. Panels B and C of Fig. 2 use 5,000 accepted joint project-label maps for Evo2 and TNF. See the [convergence checks](../results/within_taxon/CONVERGENCE_AUDIT.json).
 
 ## Reproduce discovery and model fitting
 

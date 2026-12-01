@@ -34,7 +34,7 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     summary = []
     project_rows = []
-    for panel in ('canonical', 'challenging'):
+    for panel in ('typical', 'challenging'):
         strict = read(args.strict / f'{panel}_candidates.tsv')
         rescue = [r for r in read(args.rescue / f'{panel}_candidates.tsv')
                   if r['bioproject'] in RESCUE_PROJECTS]

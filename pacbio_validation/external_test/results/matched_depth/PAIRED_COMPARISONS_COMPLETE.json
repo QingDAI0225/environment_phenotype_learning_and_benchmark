@@ -1,10 +1,10 @@
 {
-  "bootstrap_manifest_sha256": "cebd27946e1a414f456a127d51e827db8d4e0589952bbc68ed73e924a1a7e981",
-  "script_sha256": "10a35317e9ffa9ee4fc880d51df987ee0aa2c17f5f39dfac2a4f406c17a004fd",
-  "results_sha256": "3a1e17b4bf4d8764e97c892c72f4d780a85b617ca2202e0cc3703d37041140f0",
+  "bootstrap_manifest_sha256": "14cf1d994d9c43e11465064beb46005eb2b0d488f2d4b181ba305d2141ab9046",
+  "script_sha256": "37e8a033b56160821273b64e9cb38e58254f8fd896b50d37719cce553df346bc",
+  "results_sha256": "719e341cf8618ed1c426a59ea82c90d8c24771de995a863c258ccc3df4ac56cd",
   "definition": "method_a minus method_b; same saved project bootstrap draws; each draw averages separately scored training/test evaluations",
   "pointwise": "95% percentile paired cluster bootstrap CI",
-  "simultaneous": "95th percentile of bootstrap maximum absolute centered contrast error, separately over canonical 4 contrasts and challenging 60 contrasts; approximate simultaneous bands",
+  "simultaneous": "95th percentile of bootstrap maximum absolute centered contrast error, separately over typical 4 contrasts and challenging 60 contrasts; approximate simultaneous bands",
   "limitations": "Between-project variability is not identifiable for environment signatures represented by a single BioProject; that project is retained in every draw.",
   "training_repeats_resampled": false
 }

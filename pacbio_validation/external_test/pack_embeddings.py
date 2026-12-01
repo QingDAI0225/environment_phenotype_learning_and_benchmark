@@ -11,7 +11,7 @@ import numpy as np
 
 ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[4])))
 OUT = ROOT / "pacbio_validation/external_test"
-MANIFEST = OUT / "taxonomy/kraken2_frag4000_biosample_manifest.tsv"
+MANIFEST = OUT / "fragment_manifest.tsv"
 EMBEDDINGS = OUT / "embedding/blocks20_mlp_l3/frag4000_pacbio2000/output_batch32"
 PACKED = OUT / "packed_panel"
 
@@ -64,7 +64,7 @@ def main() -> None:
         values = np.asarray(array, dtype=np.float32)
         norms = np.linalg.norm(values, axis=1).astype(np.float32)
         output[index] = values / np.where(norms == 0, 1, norms)[:, None]
-        meta.append({"sample_index": index, "panel": row["panel"], "environment": row["environment"],
+        meta.append({"sample_index": index, "source_panel": row["source_panel"], "environment": row["environment"],
                      "benchmark_project_id": row["benchmark_project_id"],
                      "source_bioproject_accession": row["source_bioproject_accession"],
                      "biosample_accession": row["biosample_accession"], "run_accession": row["run_accession"],

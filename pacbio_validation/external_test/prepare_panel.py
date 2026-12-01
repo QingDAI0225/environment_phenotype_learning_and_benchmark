@@ -58,18 +58,18 @@ def main():
             or {r["bioproject"] for r in groups} & {r["source_bioproject_accession"] for r in ont}):
         raise ValueError("Overlapping PacBio and ONT accessions")
     out = args.output_dir.resolve()
-    taxonomy, embeddings = [], []
+    fragments, embeddings = [], []
     for index, row in enumerate(groups, 1):
         sample, run = row["biosample"], row["run"]
         fasta = (args.fragments / f"{run}.fragments.fasta").resolve()
-        taxonomy.append({"task_id": index, "panel": row["source_panel"], "environment": row["environment"].capitalize(),
+        fragments.append({"task_id": index, "source_panel": row["source_panel"], "environment": row["environment"].capitalize(),
                          "biosample_accession": sample, "benchmark_project_id": row["bioproject"],
                          "source_bioproject_accession": row["bioproject"], "run_accession": run,
                          "input_fasta": str(fasta), "input_fasta_sha256": fasta_digest(fasta),
                          "report_path": str(out / "taxonomy/reports" / f"{sample}.report.tsv"),
                          "classification_path": str(out / "taxonomy/classifications" / f"{sample}.kraken.tsv.gz")})
         embeddings.append({"run_accession": run, "biosample_accession": sample, "fasta_path": str(fasta)})
-    write(out / "taxonomy/kraken2_frag4000_biosample_manifest.tsv", taxonomy)
+    write(out / "fragment_manifest.tsv", fragments)
     write(out / "embedding/selected_runs_input.tsv", embeddings)
     print(f"Prepared {len(groups)} PacBio inputs in {out}")
 

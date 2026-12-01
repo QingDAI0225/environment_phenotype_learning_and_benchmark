@@ -11,7 +11,7 @@ PROJECT_ROOT="${PROJECT_ROOT:-${SLURM_SUBMIT_DIR:-$PWD}}"
 export PROJECT_ROOT
 PROJECT=${PROJECT_ROOT}
 PACKAGE=${RELEASE_PACKAGE:-${SLURM_SUBMIT_DIR:-$PWD}}
-OUT="${TEST_TIME_OUT_ROOT:-$PROJECT/embedding_results/method_benchmark_data_20260503/analyses/final_test_time_saturation_v1}"
+OUT="${TEST_TIME_OUT_ROOT:-$PROJECT/embedding_results/method_benchmark_data_20260503/analyses/ont_test_time_depth}"
 if (( SLURM_ARRAY_TASK_ID <= 6 )); then METHOD=xgb; FOLD=$SLURM_ARRAY_TASK_ID;
 else METHOD=elastic_net; FOLD=$((SLURM_ARRAY_TASK_ID-6)); fi
 export PYTHONNOUSERSITE=1

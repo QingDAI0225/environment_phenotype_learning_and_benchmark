@@ -17,4 +17,4 @@ export LD_LIBRARY_PATH="$PROJECT/conda_envs/method_benchmark_attention_optuna_v1
 "$PROJECT/conda_envs/method_benchmark_attention_optuna_v1/bin/python" \
   "$PACKAGE/evaluation/test_time_saturation/run_tnf.py" \
   --fold "$SLURM_ARRAY_TASK_ID" \
-  --out-root "$PROJECT/embedding_results/method_benchmark_data_20260503/analyses/final_test_time_saturation_v1"
+  --out-root "$PROJECT/embedding_results/method_benchmark_data_20260503/analyses/ont_test_time_depth"

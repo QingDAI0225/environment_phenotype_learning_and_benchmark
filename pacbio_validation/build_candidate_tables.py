@@ -141,7 +141,7 @@ def classify(info, meta):
         reason = 'nonhuman_host'
     elif match(CHALLENGE[environment], challenge_text):
         reason = 'boundary_context_keyword'
-    panel = 'challenging' if reason else 'canonical'
+    panel = 'challenging' if reason else 'typical'
     if not reason:
         reason = 'no_boundary_keyword_found'
     return environment, evidence, panel, ';'.join(flags)
@@ -236,7 +236,7 @@ def main():
             'biosample_url': 'https://www.ncbi.nlm.nih.gov/biosample/' + i['BioSample'],
         }
 
-    for panel in ('canonical', 'challenging'):
+    for panel in ('typical', 'challenging'):
         rows = [output_row(x) for x in selected if x['panel'] == panel]
         rows.sort(key=lambda x: (ORDER.index(x['environment']), x['bioproject'], x['biosample']))
         with (args.output / f'{panel}_candidates.tsv').open('w', newline='') as handle:

@@ -23,7 +23,7 @@ def main():
  weights=np.load(OUT/'bioproject_bootstrap_weights.npz');draws={};points={}
  for row in summary:
   panel=row['panel'];depth=int(row['depth']);method=row['method']
-  if panel=='all' or (panel=='canonical' and depth!=5):continue
+  if panel=='all' or (panel=='typical' and depth!=5):continue
   projects=manifest['panels'][panel]['projects'];groups={r['biosample']:r['evaluation_panel'] for r in read_tsv(PANEL/'evaluation_groups.tsv')}
   members=[[i for i,s in enumerate(samples) if s['source_bioproject_accession']==project and groups[s['biosample_accession']]==panel] for project in projects]
   present=sorted(set(truth[[i for m in members for i in m]]));pred=predictions[(method,depth)];r=pred.shape[0];c=len(present)
@@ -38,10 +38,10 @@ def main():
   lo,hi=np.quantile(values,[.025,.975]);assert np.allclose([lo,hi],[float(row['macro_f1_observed_ci95_lower']),float(row['macro_f1_observed_ci95_upper'])],atol=1e-10)
   key=(panel,depth,method);draws[key]=values;points[key]=float(row['macro_f1_observed_mean'])
  output=[];contrasts=[]
- for panel in ('canonical','challenging'):
-  depths=[5] if panel=='canonical' else sorted({k[1] for k in points if k[0]==panel})
-  a_methods=['evo2_abmil'] if panel=='canonical' else ['evo2_abmil','gmm_anchor']
-  b_methods=['taxonomy_abmil_genus','xgb_family','enet_species']+(['gmm_anchor'] if panel=='canonical' else [])
+ for panel in ('typical','challenging'):
+  depths=[5] if panel=='typical' else sorted({k[1] for k in points if k[0]==panel})
+  a_methods=['evo2_abmil'] if panel=='typical' else ['evo2_abmil','gmm_soft_assignment']
+  b_methods=['taxonomy_abmil_genus','xgb_family','enet_species']+(['gmm_soft_assignment'] if panel=='typical' else [])
   family=[]
   for depth in depths:
    for a in a_methods:
@@ -55,7 +55,7 @@ def main():
    rec.update(family_n_comparisons=len(family),simultaneous_ci95_lower=rec['delta_macro_f1']-radius,simultaneous_ci95_upper=rec['delta_macro_f1']+radius,simultaneous_positive=bool(rec['delta_macro_f1']>radius))
  write_tsv(OUT/'paired_method_comparisons.tsv',output)
  np.savez_compressed(OUT/'paired_method_bootstrap_differences.npz',differences=np.stack(contrasts))
- payload=dict(bootstrap_manifest_sha256=digest(OUT/'CI_COMPLETE.json'),script_sha256=digest(__import__('pathlib').Path(__file__)),results_sha256=digest(OUT/'paired_method_comparisons.tsv'),definition='method_a minus method_b; same saved project bootstrap draws; each draw averages separately scored training/test evaluations',pointwise='95% percentile paired cluster bootstrap CI',simultaneous='95th percentile of bootstrap maximum absolute centered contrast error, separately over canonical 4 contrasts and challenging 60 contrasts; approximate simultaneous bands',limitations=manifest['singleton_strata_limitation'],training_repeats_resampled=False)
+ payload=dict(bootstrap_manifest_sha256=digest(OUT/'CI_COMPLETE.json'),script_sha256=digest(__import__('pathlib').Path(__file__)),results_sha256=digest(OUT/'paired_method_comparisons.tsv'),definition='method_a minus method_b; same saved project bootstrap draws; each draw averages separately scored training/test evaluations',pointwise='95% percentile paired cluster bootstrap CI',simultaneous='95th percentile of bootstrap maximum absolute centered contrast error, separately over typical 4 contrasts and challenging 60 contrasts; approximate simultaneous bands',limitations=manifest['singleton_strata_limitation'],training_repeats_resampled=False)
  (OUT/'PAIRED_COMPARISONS_COMPLETE.json').write_text(json.dumps(payload,indent=2)+'\n')
  for rec in output:print(rec,flush=True)
 if __name__=='__main__':main()

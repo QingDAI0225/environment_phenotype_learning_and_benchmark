@@ -59,7 +59,7 @@ def prepare():
  path=HERE/'features.py'
  wanted={(r['biosample_accession'],r['read_id']):r['feature_row'] for r in pool}
  assets={}
- manifest=Path(os.environ.get('ASSET_MANIFEST', BASE/'environment_attention_optuna_expanded56_v2/embedding/embedding_asset_manifest.tsv'))
+ manifest=Path(os.environ.get('ASSET_MANIFEST', BASE/'ont_full_depth/embedding/embedding_asset_manifest.tsv'))
  for r in read(manifest):
   match=rx.search(Path(r['embedding_path']).name)
   if match:

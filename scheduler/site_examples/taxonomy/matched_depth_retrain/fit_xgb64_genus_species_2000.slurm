@@ -14,7 +14,7 @@ PROJECT_ROOT="${PROJECT_ROOT:-${SLURM_SUBMIT_DIR:-$PWD}}"
 export PROJECT_ROOT
 
 PROJECT=${PROJECT_ROOT}
-ROOT="$PROJECT/embedding_results/method_benchmark_data_20260503/analyses/taxonomy_training_matched_fullpluspfp_v1"
+ROOT="$PROJECT/embedding_results/method_benchmark_data_20260503/analyses/ont_taxonomy_matched_depth"
 TASK=$((SLURM_ARRAY_TASK_ID - 1))
 RANKS=(genus species)
 RANK="${RANKS[$((TASK / 6))]}"

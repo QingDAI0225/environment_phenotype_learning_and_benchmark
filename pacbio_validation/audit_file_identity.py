@@ -21,7 +21,7 @@ def main():
     parser.add_argument('--ena-reports', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
     args = parser.parse_args()
-    candidate_rows = [r for panel in ('canonical', 'challenging') for r in csv.DictReader(
+    candidate_rows = [r for panel in ('typical', 'challenging') for r in csv.DictReader(
         (args.candidates / f'{panel}_candidates.tsv').open(), delimiter='\t')]
     wanted = {r['run'] for r in candidate_rows}
     run_info = {}
@@ -77,7 +77,7 @@ def main():
     with args.output.open('w', newline='') as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]), delimiter='\t')
         writer.writeheader(); writer.writerows(rows)
-    for key in [('canonical', 'soil'), ('challenging', 'marine')]:
+    for key in [('typical', 'soil'), ('challenging', 'marine')]:
         print(key, Counter(r['file_identity_evidence'] for r in rows if (r['panel'], r['environment']) == key))
 
 

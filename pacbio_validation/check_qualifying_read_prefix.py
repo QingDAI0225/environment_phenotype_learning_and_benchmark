@@ -19,10 +19,10 @@ def tsv(path):
         return list(csv.DictReader(f, delimiter='\t'))
 
 
-rows = [r for panel in ('canonical', 'challenging')
+rows = [r for panel in ('typical', 'challenging')
         for r in tsv(SCREEN / f'post_screen_{panel}_remaining.tsv')
         if (r['panel'], r['environment']) in
-        (('canonical', 'soil'), ('challenging', 'wastewater'))]
+        (('typical', 'soil'), ('challenging', 'wastewater'))]
 ena = {r['run_accession']: r for path in (ROOT / 'ena_files_20261005').glob('*.tsv')
        for r in tsv(path)}
 

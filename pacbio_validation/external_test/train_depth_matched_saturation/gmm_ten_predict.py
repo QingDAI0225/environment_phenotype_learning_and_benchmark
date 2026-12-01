@@ -5,8 +5,8 @@ from pathlib import Path
 import numpy as np
 ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[5])));OUT=ROOT / "pacbio_validation/external_test/train_depth_matched_saturation";PANEL=OUT.parent
 ANALYSES=ROOT/'embedding_results/method_benchmark_data_20260503/analyses'
-BASE=ANALYSES/'gmm_anchor_training_ten_model_v3';PACKED=ANALYSES/'gmm_anchor_deterministic_v1/assets/packed'
-sys.path.insert(0,str(Path(__file__).resolve().parents[3] / 'gmm_anchor/gmm_anchor_reproduction'))
+BASE=ANALYSES/'ont_gmm_matched_depth';PACKED=ANALYSES/'ont_gmm_full_depth/assets/packed'
+sys.path.insert(0,str(Path(__file__).resolve().parents[3] / 'gmm_soft_assignment/depth_models'))
 import run_matched as original
 CLASSES=tuple(original.ENVIRONMENTS)
 def sha(p):
@@ -18,16 +18,16 @@ def rows(p):
     with p.open() as f:return list(csv.DictReader(f,delimiter='\t'))
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--depth',type=int,required=True);ap.add_argument('--fold',type=int,required=True);ap.add_argument('--train-rep',type=int,choices=range(1,11),required=True);ap.add_argument('--run-index', type=Path);ap.add_argument('--subset-manifest',type=Path);ap.add_argument('--packed-dir',type=Path,default=PACKED);ap.add_argument('--model-dir',type=Path);a=ap.parse_args()
-    src=BASE/'results/gmm_anchor'/f'depth_{a.depth:04d}'/f'train_rep_{a.train_rep:02d}'/f'outer_fold_{a.fold:02d}'
+    src=BASE/'results/gmm_soft_assignment'/f'depth_{a.depth:04d}'/f'train_rep_{a.train_rep:02d}'/f'outer_fold_{a.fold:02d}'
     src=a.model_dir or src
     marker=json.loads((src/'COMPLETE.json').read_text());identity=marker['identity']
     for name in ('selected_candidate.json','outer_predictions.tsv'):assert sha(src/name)==marker['artifacts'][name]
     matrix,metadata=original.packed_inputs(argparse.Namespace(packed_dir=a.packed_dir))
-    index = a.run_index or next((Path(p) for p in identity['inputs']
-                                if Path(p).name == 'core_run_index_subset.tsv'), None)
+    index = a.run_index
     if index is None:
-        raise ValueError('Supply the ONT training --run-index')
-
+        index = Path(__import__("os").environ.get("RUN_INDEX", ROOT / "core_run_index.tsv"))
+    if not index.is_file() or sha(index) not in identity["inputs"].values():
+        raise ValueError("Pass the index used to train the ONT model with --run-index")
     core={r['biosample_accession']:r for r in rows(index)}
     _,train,test,_=original.resolve_splits(metadata,a.fold)
     frozen=a.subset_manifest or ANALYSES/'ont_read_subsets'/('subsets_2000.tsv' if a.depth==2000 else 'subsets_nine.tsv')
@@ -66,7 +66,7 @@ def main():
     error=float(np.abs(np.mean(ont_probs,axis=0)-expected).max())
     if error>1e-5:raise RuntimeError(f'GMM ONT parity failed: {error}')
     assert np.isfinite(results).all() and np.allclose(results.sum(-1),1,atol=1e-5)
-    target=OUT/'ten_train_repeats/gmm_anchor'/f'depth_{a.depth:04d}'/f'train_rep_{a.train_rep:02d}'/f'outer_fold_{a.fold:02d}';target.mkdir(parents=True,exist_ok=True)
+    target=OUT/'ten_train_repeats/gmm_soft_assignment'/f'depth_{a.depth:04d}'/f'train_rep_{a.train_rep:02d}'/f'outer_fold_{a.fold:02d}';target.mkdir(parents=True,exist_ok=True)
     p=target/'probabilities.npz';np.savez_compressed(p,probabilities=results,sample_ids=np.array(ids))
     with (target/'fitted_model.pkl').open('wb') as f:pickle.dump((pca,candidate,models),f,pickle.HIGHEST_PROTOCOL)
     (target/'COMPLETE.json').write_text(json.dumps({'source':str(src),'source_selected_sha256':sha(src/'selected_candidate.json'),'training_replicate':a.train_rep,'parity_max_abs_error':error,'probabilities_sha256':sha(p),'model_sha256':sha(target/'fitted_model.pkl'),'script_sha256':sha(Path(__file__)),'python':sys.executable},indent=2)+'\n')

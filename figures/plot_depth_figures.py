@@ -24,14 +24,13 @@ ONT_LABELS = {
     "Taxonomy family XGBoost": "Family XGBoost",
     "Taxonomy species elastic net": "Species elastic net",
     "Taxonomy genus ABMIL": "Genus ABMIL",
-    "Evo2 anchor allocation": "Evo2 GMM soft assignment",
 }
 PACBIO_METHODS = (
     ("xgb_family", "Family XGBoost", "#b77900", "o"),
     ("enet_species", "Species elastic net", "#c32f27", "s"),
     ("taxonomy_abmil_genus", "Genus ABMIL", "#913f65", "D"),
     ("evo2_abmil", "Evo2 ABMIL", "#175aa1", "o"),
-    ("gmm_anchor", "Evo2 GMM soft assignment", "#21865d", "^"),
+    ("gmm_soft_assignment", "Evo2 GMM soft assignment", "#21865d", "^"),
 )
 
 
@@ -74,8 +73,8 @@ def save(fig, stem):
 
 def draw_ont():
     protocols = (
-        ("A   Matched training and test depth", "matched_retraining_fragment_depth_saturation_current.tsv"),
-        ("B   Reduced test depth (fixed models)", "test_time_fragment_depth_saturation_current.tsv"),
+        ("A   Matched training and test depth", "depth_matched.tsv"),
+        ("B   Reduced test depth (fixed models)", "reduced_test_depth.tsv"),
     )
     fig, axes = plt.subplots(1, 2, figsize=(13.6, 5.4), sharey=True, facecolor="white")
     for i, (ax, (title, table)) in enumerate(zip(axes, protocols, strict=True)):
@@ -111,12 +110,12 @@ def draw_pacbio():
         ("Depth-matched testing with the {dataset} dataset", "matched_depth", "evo2_abmil"),
         ("Reduced test depth with the {dataset} dataset", "test_time", "evo2_abmil_3seed"),
     )
-    panels = (("canonical", "typical", 48), ("challenging", "challenging", 85))
+    panels = (("typical", 48), ("challenging", 85))
     fig, axes = plt.subplots(2, 2, figsize=(13.6, 8.1), sharex=True, sharey=True, facecolor="white")
     fig.subplots_adjust(left=.082, right=.979, bottom=.213, top=.91, hspace=.28, wspace=.115)
     for (template, directory, evo2_key), row_axes, letters in zip(protocols, axes, ("AB", "CD"), strict=True):
         rows = read(PACBIO / directory / "summary.tsv")
-        for (panel, dataset, n_samples), ax, letter in zip(panels, row_axes, letters, strict=True):
+        for (panel, n_samples), ax, letter in zip(panels, row_axes, letters, strict=True):
             for method, label, color, marker in PACBIO_METHODS:
                 key = evo2_key if method == "evo2_abmil" else method
                 selected = depth_rows(rows, key, panel)
@@ -128,7 +127,7 @@ def draw_pacbio():
             bounds = ax.get_position()
             title_y = bounds.y1 + .025
             fig.text(bounds.x0, title_y, letter, fontsize=13, fontweight="bold", va="baseline")
-            fig.text(bounds.x0 + .024, title_y, template.format(dataset=dataset),
+            fig.text(bounds.x0 + .024, title_y, template.format(dataset=panel),
                      fontsize=13, fontweight="bold", va="baseline")
 
     fig.text(.027, .5615, "Macro-F1", rotation=90, ha="center", va="center", fontsize=14)

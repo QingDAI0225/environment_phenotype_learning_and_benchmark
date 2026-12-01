@@ -1,134 +1,134 @@
-panel	environment	source_bioproject_accession	biosample_accession	run_accession	sample_title	isolation_source
-canonical	Gut	PRJDB17221	SAMD00154044	DRR520503		
-canonical	Gut	PRJDB17221	SAMD00154081	DRR520504		
-canonical	Gut	PRJEB50473	SAMEA12616356	ERR8157883	human gut metagenome	
-canonical	Gut	PRJEB88618	SAMEA118767328	ERR15289675	Human Gut	
-canonical	Gut	PRJEB90666	SAMEA118581495	ERR15479332	23BR135s1	
-canonical	Gut	PRJEB90666	SAMEA118581496	ERR15479331	23BR140s1	
-canonical	Gut	PRJEB90666	SAMEA118581497	ERR15479329	22BR809s1	
-canonical	Gut	PRJNA1052403	SAMN38817337	SRR27281031		feces
-canonical	Gut	PRJNA1052403	SAMN38817356	SRR27281029		feces
-canonical	Gut	PRJNA1207694	SAMN46410701	SRR32170769	Infant 2 T2	stool sample
-canonical	Gut	PRJNA1207694	SAMN46410702	SRR32170768	Infant 2 T3	stool sample
-canonical	Gut	PRJNA1207694	SAMN46410707	SRR32170779	HP_xy001	stool sample
-canonical	Gut	PRJNA1445377	SAMN56788540	SRR37880796	Human donor feces metagenome	human donor feces
-canonical	Gut	PRJNA1512081	SAMN62375819	SRR40145764	MI_3	feces
-canonical	Gut	PRJNA1512081	SAMN62375820	SRR40145756	MI_4	feces
-canonical	Gut	PRJNA1512081	SAMN62375821	SRR40145755	MI_5	feces
-canonical	Gut	PRJNA754443	SAMN20775162	SRR15489016		
-canonical	Gut	PRJNA754443	SAMN20775167	SRR15489010		
-canonical	Gut	PRJNA798244	SAMN25050908	SRR17687125	PacBio HiFi sequencing on a fecal sample of a healthy Korean omnivore volunteer with Sequel II platform	
-canonical	Gut	PRJNA893826	SAMN31445146	SRR22042376	bc1017_PacBio_LI	feces
-canonical	Marine	PRJDB11069	SAMD00271742	DRR267102	marine water sample collected from 5m depth at CM1 site	
-canonical	Marine	PRJEB107967	SAMEA6002362	ERR16662440	TARA_SAMPLE_20161001T1654Z_OA058-I00-S00-C000_O-SRF_MICROB_SEQ-S20_R02_OA-0002189	
-canonical	Marine	PRJEB52999	SAMEA14431081	ERR9769276	2020-03-10_0.2μm	
-challenging	Marine	PRJEB66156	SAMEA114493751	ERR12120029	HER19_SLC_50 surface seawater sample	
-canonical	Marine	PRJEB71397	SAMEA115359318	ERR12716959	SO245-06-20m	
-canonical	Marine	PRJEB71397	SAMEA115359321	ERR12716960	SO245-08-20m	
-canonical	Marine	PRJNA1088973	SAMN40517306	SRR28395889	Med-OCT2021-75m-CCS	
-canonical	Marine	PRJNA1201851	SAMN45945053	SRR31805821	Surface ocean microbial communities from the Hawaii Diel Sampling (HaDS)	
-canonical	Marine	PRJNA1220790	SAMN46724718	SRR32280818	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_191002.NPB	Coastal surface water
-canonical	Marine	PRJNA1220791	SAMN46724802	SRR32280804	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_190717.NPB	Coastal surface water
-canonical	Marine	PRJNA1220797	SAMN46724772	SRR32280803	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_110112.NPB	Coastal surface water
-canonical	Marine	PRJNA1220803	SAMN46724779	SRR32280806	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_120718.NP1	Coastal surface water
-canonical	Marine	PRJNA1220805	SAMN46724738	SRR32280801	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_190410.NPB	Coastal surface water
-canonical	Marine	PRJNA1220921	SAMN46724638	SRR32280797	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_110427.NPB	Coastal surface water
-canonical	Marine	PRJNA1220941	SAMN46725100	SRR32280805	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_111019.NPB	Coastal surface water
-canonical	Marine	PRJNA1220977	SAMN46724652	SRR32280800	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_200108.NPB	Coastal surface water
-canonical	Marine	PRJNA1263017	SAMN48507310	SRR33572886		Surface seawater
-canonical	Marine	PRJNA1275043	SAMN49011031	SRR34002084	Seawater microbial communities from Station ALOHA in the North Pacific Subtropical Gyre (NPSG), Pacific Ocean - ChrysoV_050419_NPSG	oceanic water
-canonical	Marine	PRJNA853328	SAMN29384517	SRR19888800		
-canonical	Marine	PRJNA853328	SAMN29384519	SRR19888798		
-canonical	Soil	PRJEB108436	SAMEA122182859	ERR17228980	Organic sample shotgun genomics	
-canonical	Soil	PRJEB108436	SAMEA122182860	ERR17228981	Mineral1 sample shotgun genomics	
-canonical	Soil	PRJEB88618	SAMEA118770165	ERR15289804	Soil	
-canonical	Soil	PRJEB97182	SAMEA120139550	ERR15660930	Salade_Interrang	
-challenging	Wastewater	PRJNA1029205	SAMN37864935	SRR26425191	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2021-01-27_SampleA	sludge collected from a pilot-scale biological nutrient removal reactor
-challenging	Wastewater	PRJNA1029214	SAMN37864934	SRR26425197	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2020-02-12_SampleA	sludge collected from a pilot-scale biological nutrient removal reactor
-challenging	Wastewater	PRJNA1029224	SAMN37864949	SRR26424594	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2021-10-20_SampleA	sludge collected from a pilot-scale biological nutrient removal reactor
-challenging	Freshwater	PRJNA1425911	SAMN55638432	SRR37290268		Wetland: Water
-challenging	Freshwater	PRJNA1425911	SAMN55638433	SRR37290267		Wetland: Water
-challenging	Freshwater	PRJNA1425911	SAMN55638434	SRR37290266		Wetland: Water
-challenging	Freshwater	PRJNA1425911	SAMN55638435	SRR37290265		Wetland: Water
-challenging	Freshwater	PRJNA1425911	SAMN55638436	SRR37290264		Wetland: Water
-challenging	Gut	PRJDB39835	SAMD01783039	DRR844390	MPoC_Mouse1	
-challenging	Gut	PRJDB39835	SAMD01783047	DRR844398	MPoC_Mouse7-3	
-challenging	Gut	PRJEB60080	SAMEA113935626	ERR12087271	GPS114577	A1 (huile tournesol 5%)
-challenging	Gut	PRJEB65885	SAMEA114332041	ERR12034916	C04M3AN	
-challenging	Gut	PRJEB73981	SAMEA115428378	ERR12772242	BA_POOL_9M1	
-challenging	Gut	PRJEB73981	SAMEA115428379	ERR12772237	BA_POOL_9M2	
-challenging	Gut	PRJNA1073587	SAMN39834443	SRR27902277	HiFi_DG	
-challenging	Gut	PRJNA1314805	SAMN51168102	SRR35275446		
-challenging	Gut	PRJNA1340093	SAMN52639898	SRR35949448	Mealworm larvae gut microbial communities from Newark, Delaware, USA - Gut-D30_PS	
-challenging	Gut	PRJNA1340468	SAMN52640521	SRR35949446	Mealworm larvae gut microbial communities from Newark, Delaware, USA - Gut-D30_HDPE	
-challenging	Gut	PRJNA1340529	SAMN52639294	SRR35949624	Mealworm larvae gut microbial communities from Newark, Delaware, USA - Gut-D30_PP	
-challenging	Gut	PRJNA1343562	SAMN52640355	SRR35949447	Mealworm larvae gut microbial communities from Newark, Delaware, USA - Gut-D30_LDPE	
-challenging	Gut	PRJNA1343929	SAMN52638350	SRR35949619	Mealworm larvae gut microbial communities from Newark, Delaware, USA - Gut-D30_HDPE_oats	
-challenging	Gut	PRJNA1343987	SAMN52639453	SRR35949622	Mealworm larvae gut microbial communities from Newark, Delaware, USA - Gut-D30_PP_oats	
-challenging	Gut	PRJNA1425444	SAMN55414495	SRR37275304		hindgut
-challenging	Gut	PRJNA1445377	SAMN56788538	SRR37880802	Cattle gut metagenome	cattle feces
-challenging	Gut	PRJNA1445377	SAMN56788539	SRR37880799	Pig gut metagenome	pig feces
-canonical	Gut	PRJNA1480958	SAMN61046828	SRR39275277	post-FMT1	Human Gut
-challenging	Gut	PRJNA595610	SAMN13561983	SRR10963010	Sheep fecal metagenome sample from parasite-infected wether	fecal material
-challenging	Gut	PRJNA748109	SAMN29146368	SRR19683891		Chicken Duodenum
-challenging	Marine	PRJEB41592	SAMEA7670921	ERR4920901	Seawater sample from 12 m depth, Fram Strait	
-challenging	Marine	PRJEB41592	SAMEA7670922	ERR4920902	Seawater sample from 50 m depth, Fram Strait	
-challenging	Marine	PRJEB41592	SAMEA7670923	ERR4920903	Seawater sample from 15 m depth, Fram Strait	
-challenging	Marine	PRJEB52171	SAMEA14026315	ERR9575726	FRAM_RAS_EGC_09_1617_1 seawater sample	
-challenging	Marine	PRJEB52171	SAMEA14026317	ERR9575724	FRAM_RAS_EGC_03_1617_2 seawater sample	
-challenging	Marine	PRJEB52171	SAMEA14026318	ERR9575723	FRAM_RAS_EGC_07_1617_1 seawater sample	
-challenging	Marine	PRJEB52171	SAMEA14026319	ERR9575722	FRAM_RAS_EGC_08_1617_1 seawater sample	
-challenging	Marine	PRJEB52171	SAMEA14026320	ERR9575721	FRAM_RAS_EGC_10_1617_2 seawater sample	
-challenging	Marine	PRJEB52171	SAMEA14026321	ERR9575720	FRAM_RAS_EGC_11_1617 seawater sample	
-challenging	Marine	PRJEB52171	SAMEA14026322	ERR9575719	FRAM_RAS_EGC_02_1617_1 seawater sample	
-challenging	Marine	PRJEB52171	SAMEA14026323	ERR9575718	FRAM_RAS_EGC_05_1617_2 seawater sample	
-challenging	Marine	PRJEB58071	SAMEA112246013	ERR10946520	FRAM_WSC20_S8_BML seawater sample	
-challenging	Marine	PRJEB67368	SAMEA114492587	ERR12117673	FRAM_RAS_F4_02_1718_2 seawater sample	
-challenging	Marine	PRJEB67368	SAMEA114492588	ERR12117674	FRAM_RAS_F4_02_1920_1 seawater sample	
-challenging	Marine	PRJEB67368	SAMEA114492595	ERR12117681	FRAM_RAS_F4_05_1718_1 seawater sample	
-challenging	Marine	PRJEB67368	SAMEA114492597	ERR12117683	FRAM_RAS_F4_05_1819_1 seawater sample	
-challenging	Marine	PRJEB67368	SAMEA114492598	ERR12117684	FRAM_RAS_F4_05_1819_2 seawater sample	
-challenging	Marine	PRJEB67368	SAMEA114492620	ERR12117706	FRAM_RAS_F4_08_1819_4 seawater sample	
-challenging	Marine	PRJEB67368	SAMEA114492626	ERR12117712	FRAM_RAS_F4_10_1920_1 seawater sample	
-challenging	Marine	PRJEB67368	SAMEA114492631	ERR12117717	FRAM_RAS_F4_12_2016_1 seawater sample	
-canonical	Soil	PRJEB108436	SAMEA122182863	ERR17228984	Litter, organic and mineral1 pool shotgun genomics	
-challenging	Soil	PRJNA1126331	SAMN41942390	SRR29483437		
-challenging	Soil	PRJNA1148538	SAMN43207372	SRR30280131	Peat soil microbial communities from Stordalen Mire, Sweden - 719 P1 20-24	Permafrost peat
-challenging	Soil	PRJNA1148567	SAMN43207250	SRR30280143	Peat soil microbial communities from Stordalen Mire, Sweden - 719 S1 20-24	Permafrost peat
-challenging	Soil	PRJNA1148568	SAMN43207205	SRR30280145	Peatland microbial communities from Stordalen Mire, Sweden - 714 S1 1-5	Permafrost peat
-challenging	Soil	PRJNA1148570	SAMN43207072	SRR30280117	Peat soil microbial communities from Stordalen Mire, Sweden - 719 E1 20-24	Permafrost peat
-challenging	Soil	PRJNA1148584	SAMN43207294	SRR30280140	Peat soil microbial communities from Stordalen Mire, Sweden - 719 S1 1-5	Permafrost peat
-challenging	Soil	PRJNA1148591	SAMN43207251	SRR30280138	Peat soil microbial communities from Stordalen Mire, Sweden - 719 P1 1-5	Permafrost peat
-challenging	Soil	PRJNA1148637	SAMN43208126	SRR30280120	Peat soil microbial communities from Stordalen Mire, Sweden - 719 E1 1-5	Permafrost peat
-challenging	Soil	PRJNA1324587	SAMN51270146	SRR35809332	Desert biocrust microbial communities from Utah, USA - HS003	Desert biocrust
-challenging	Soil	PRJNA1324596	SAMN51270152	SRR35809155	Desert biocrust microbial communities from Utah, USA - HSN023	Desert biocrust
-challenging	Soil	PRJNA1324599	SAMN51269028	SRR35808553	Desert biocrust microbial communities from Arizona, USA - SON60	Desert biocrust
-challenging	Soil	PRJNA1324603	SAMN51270801	SRR35808779	Desert biocrust microbial communities from Utah, USA - HS035	Desert biocrust
-challenging	Soil	PRJNA1324654	SAMN51270005	SRR35812310	Desert biocrust microbial communities from Utah, USA - DW001	Desert biocrust
-challenging	Soil	PRJNA1324702	SAMN51269029	SRR35808900	Desert biocrust microbial communities from Arizona, USA - SON57	Desert biocrust
-challenging	Soil	PRJNA1324703	SAMN51270145	SRR35809336	Desert biocrust microbial communities from New Mexico, USA - CYAN3	Desert biocrust
-challenging	Soil	PRJNA1324922	SAMN51270149	SRR35808611	Desert biocrust microbial communities from New Mexico, USA - SEV30	Desert biocrust
-challenging	Soil	PRJNA1324923	SAMN51270148	SRR35808621	Desert biocrust microbial communities from Utah, USA - HS041	Desert biocrust
-challenging	Soil	PRJNA1325016	SAMN51271163	SRR35808874	Desert biocrust microbial communities from Utah, USA - HSN013	Desert biocrust
-challenging	Soil	PRJNA1456484	SAMN57408499	SRR38223762	Cambridge Bay 05	Arctic tundra soil
-challenging	Wastewater	PRJEB48021	SAMEA9994818	ERR7015089	Read sequences from full scale mesophilic anaerobic digester at Fredericia WWTP in Denmark	
-canonical	Wastewater	PRJEB83306	SAMEA117491905	ERR14064710	INF1	
-canonical	Wastewater	PRJEB83306	SAMEA117491906	ERR14064711	INF2	
-canonical	Wastewater	PRJEB83306	SAMEA117491907	ERR14064712	INF3	
-challenging	Wastewater	PRJEB83306	SAMEA117491908	ERR14064713	EFF1	
-challenging	Wastewater	PRJEB83306	SAMEA117491909	ERR14064714	EFF2	
-challenging	Wastewater	PRJEB83306	SAMEA117491910	ERR14064715	EFF3	
-challenging	Wastewater	PRJEB83306	SAMEA117491911	ERR14064716	SLU1	
-challenging	Wastewater	PRJEB83306	SAMEA117491912	ERR14064717	SLU2	
-challenging	Wastewater	PRJEB83306	SAMEA117491913	ERR14064718	SLU3	
-challenging	Wastewater	PRJNA1029226	SAMN37864941	SRR26424695	Biomass microbial communities from acid-phase anaerobic digester in WWTP, Madison, WI, USA - 20201123_SampleA	biomass from acid-phase anaerobic digester
-challenging	Wastewater	PRJNA1029228	SAMN37864944	SRR26424702	Biomass microbial communities from acid-phase anaerobic digester in WWTP, Madison, WI, USA - 20210121_SampleA	biomass from acid-phase anaerobic digester
-challenging	Wastewater	PRJNA1029229	SAMN37864953	SRR26424706	Biomass microbial communities from acid-phase anaerobic digester in WWTP, Madison, WI, USA - 20210121_SampleB	biomass from acid-phase anaerobic digester
-challenging	Wastewater	PRJNA1029230	SAMN37864921	SRR26424703	Biomass microbial communities from acid-phase anaerobic digester in WWTP, Madison, WI, USA - 20210507_SampleA	biomass from acid-phase anaerobic digester
-challenging	Wastewater	PRJNA1029233	SAMN37864919	SRR26424708	Biomass microbial communities from acid-phase anaerobic digester in WWTP, Madison, WI, USA - 20210811_SampleB	biomass from acid-phase anaerobic digester
-challenging	Wastewater	PRJNA1339901	SAMN52638230	SRR35984808	Biomass microbial communities from acid-phase anaerobic digester in WWTP, Madison, WI, USA - 20201123_SampleC	biomass from acid-phase anaerobic digester
-challenging	Wastewater	PRJNA1340259	SAMN52637742	SRR35985047	Biomass microbial communities from acid-phase anaerobic digester in WWTP, Madison, WI, USA - 20210507_SampleC	biomass from acid-phase anaerobic digester
-challenging	Wastewater	PRJNA768576	SAMN22064502	SRR19542532	Activated sludge microbial communities from digester in WWTP, Madison, Wisconsin, United States - Acid_Sludge_Seed_A	WWTP digester sludge
-challenging	Wastewater	PRJNA768577	SAMN22064467	SRR19542534	Activated sludge microbial communities from digester in WWTP, Madison, Wisconsin, United States - Acid_Sludge_Seed_B	WWTP digester sludge
-challenging	Gut	PRJNA1073587	SAMN39834442	SRR27902278	HiFi_DD	
-challenging	Soil	PRJNA1126331	SAMN41942391	SRR29483436		
+evaluation_panel	environment	source_bioproject_accession	biosample_accession	run_accession	sample_title	isolation_source
+Typical	Gut	PRJDB17221	SAMD00154044	DRR520503		
+Typical	Gut	PRJDB17221	SAMD00154081	DRR520504		
+Typical	Gut	PRJEB50473	SAMEA12616356	ERR8157883	human gut metagenome	
+Typical	Gut	PRJEB88618	SAMEA118767328	ERR15289675	Human Gut	
+Typical	Gut	PRJEB90666	SAMEA118581495	ERR15479332	23BR135s1	
+Typical	Gut	PRJEB90666	SAMEA118581496	ERR15479331	23BR140s1	
+Typical	Gut	PRJEB90666	SAMEA118581497	ERR15479329	22BR809s1	
+Typical	Gut	PRJNA1052403	SAMN38817337	SRR27281031		feces
+Typical	Gut	PRJNA1052403	SAMN38817356	SRR27281029		feces
+Typical	Gut	PRJNA1207694	SAMN46410701	SRR32170769	Infant 2 T2	stool sample
+Typical	Gut	PRJNA1207694	SAMN46410702	SRR32170768	Infant 2 T3	stool sample
+Typical	Gut	PRJNA1207694	SAMN46410707	SRR32170779	HP_xy001	stool sample
+Typical	Gut	PRJNA1445377	SAMN56788540	SRR37880796	Human donor feces metagenome	human donor feces
+Typical	Gut	PRJNA1512081	SAMN62375819	SRR40145764	MI_3	feces
+Typical	Gut	PRJNA1512081	SAMN62375820	SRR40145756	MI_4	feces
+Typical	Gut	PRJNA1512081	SAMN62375821	SRR40145755	MI_5	feces
+Typical	Gut	PRJNA754443	SAMN20775162	SRR15489016		
+Typical	Gut	PRJNA754443	SAMN20775167	SRR15489010		
+Typical	Gut	PRJNA798244	SAMN25050908	SRR17687125	PacBio HiFi sequencing on a fecal sample of a healthy Korean omnivore volunteer with Sequel II platform	
+Typical	Gut	PRJNA893826	SAMN31445146	SRR22042376	bc1017_PacBio_LI	feces
+Typical	Marine	PRJDB11069	SAMD00271742	DRR267102	marine water sample collected from 5m depth at CM1 site	
+Typical	Marine	PRJEB107967	SAMEA6002362	ERR16662440	TARA_SAMPLE_20161001T1654Z_OA058-I00-S00-C000_O-SRF_MICROB_SEQ-S20_R02_OA-0002189	
+Typical	Marine	PRJEB52999	SAMEA14431081	ERR9769276	2020-03-10_0.2μm	
+Challenging	Marine	PRJEB66156	SAMEA114493751	ERR12120029	HER19_SLC_50 surface seawater sample	
+Typical	Marine	PRJEB71397	SAMEA115359318	ERR12716959	SO245-06-20m	
+Typical	Marine	PRJEB71397	SAMEA115359321	ERR12716960	SO245-08-20m	
+Typical	Marine	PRJNA1088973	SAMN40517306	SRR28395889	Med-OCT2021-75m-CCS	
+Typical	Marine	PRJNA1201851	SAMN45945053	SRR31805821	Surface ocean microbial communities from the Hawaii Diel Sampling (HaDS)	
+Typical	Marine	PRJNA1220790	SAMN46724718	SRR32280818	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_191002.NPB	Coastal surface water
+Typical	Marine	PRJNA1220791	SAMN46724802	SRR32280804	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_190717.NPB	Coastal surface water
+Typical	Marine	PRJNA1220797	SAMN46724772	SRR32280803	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_110112.NPB	Coastal surface water
+Typical	Marine	PRJNA1220803	SAMN46724779	SRR32280806	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_120718.NP1	Coastal surface water
+Typical	Marine	PRJNA1220805	SAMN46724738	SRR32280801	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_190410.NPB	Coastal surface water
+Typical	Marine	PRJNA1220921	SAMN46724638	SRR32280797	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_110427.NPB	Coastal surface water
+Typical	Marine	PRJNA1220941	SAMN46725100	SRR32280805	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_111019.NPB	Coastal surface water
+Typical	Marine	PRJNA1220977	SAMN46724652	SRR32280800	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_200108.NPB	Coastal surface water
+Typical	Marine	PRJNA1263017	SAMN48507310	SRR33572886		Surface seawater
+Typical	Marine	PRJNA1275043	SAMN49011031	SRR34002084	Seawater microbial communities from Station ALOHA in the North Pacific Subtropical Gyre (NPSG), Pacific Ocean - ChrysoV_050419_NPSG	oceanic water
+Typical	Marine	PRJNA853328	SAMN29384517	SRR19888800		
+Typical	Marine	PRJNA853328	SAMN29384519	SRR19888798		
+Typical	Soil	PRJEB108436	SAMEA122182859	ERR17228980	Organic sample shotgun genomics	
+Typical	Soil	PRJEB108436	SAMEA122182860	ERR17228981	Mineral1 sample shotgun genomics	
+Typical	Soil	PRJEB88618	SAMEA118770165	ERR15289804	Soil	
+Typical	Soil	PRJEB97182	SAMEA120139550	ERR15660930	Salade_Interrang	
+Challenging	Wastewater	PRJNA1029205	SAMN37864935	SRR26425191	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2021-01-27_SampleA	sludge collected from a pilot-scale biological nutrient removal reactor
+Challenging	Wastewater	PRJNA1029214	SAMN37864934	SRR26425197	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2020-02-12_SampleA	sludge collected from a pilot-scale biological nutrient removal reactor
+Challenging	Wastewater	PRJNA1029224	SAMN37864949	SRR26424594	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2021-10-20_SampleA	sludge collected from a pilot-scale biological nutrient removal reactor
+Challenging	Freshwater	PRJNA1425911	SAMN55638432	SRR37290268		Wetland: Water
+Challenging	Freshwater	PRJNA1425911	SAMN55638433	SRR37290267		Wetland: Water
+Challenging	Freshwater	PRJNA1425911	SAMN55638434	SRR37290266		Wetland: Water
+Challenging	Freshwater	PRJNA1425911	SAMN55638435	SRR37290265		Wetland: Water
+Challenging	Freshwater	PRJNA1425911	SAMN55638436	SRR37290264		Wetland: Water
+Challenging	Gut	PRJDB39835	SAMD01783039	DRR844390	MPoC_Mouse1	
+Challenging	Gut	PRJDB39835	SAMD01783047	DRR844398	MPoC_Mouse7-3	
+Challenging	Gut	PRJEB60080	SAMEA113935626	ERR12087271	GPS114577	A1 (huile tournesol 5%)
+Challenging	Gut	PRJEB65885	SAMEA114332041	ERR12034916	C04M3AN	
+Challenging	Gut	PRJEB73981	SAMEA115428378	ERR12772242	BA_POOL_9M1	
+Challenging	Gut	PRJEB73981	SAMEA115428379	ERR12772237	BA_POOL_9M2	
+Challenging	Gut	PRJNA1073587	SAMN39834443	SRR27902277	HiFi_DG	
+Challenging	Gut	PRJNA1314805	SAMN51168102	SRR35275446		
+Challenging	Gut	PRJNA1340093	SAMN52639898	SRR35949448	Mealworm larvae gut microbial communities from Newark, Delaware, USA - Gut-D30_PS	
+Challenging	Gut	PRJNA1340468	SAMN52640521	SRR35949446	Mealworm larvae gut microbial communities from Newark, Delaware, USA - Gut-D30_HDPE	
+Challenging	Gut	PRJNA1340529	SAMN52639294	SRR35949624	Mealworm larvae gut microbial communities from Newark, Delaware, USA - Gut-D30_PP	
+Challenging	Gut	PRJNA1343562	SAMN52640355	SRR35949447	Mealworm larvae gut microbial communities from Newark, Delaware, USA - Gut-D30_LDPE	
+Challenging	Gut	PRJNA1343929	SAMN52638350	SRR35949619	Mealworm larvae gut microbial communities from Newark, Delaware, USA - Gut-D30_HDPE_oats	
+Challenging	Gut	PRJNA1343987	SAMN52639453	SRR35949622	Mealworm larvae gut microbial communities from Newark, Delaware, USA - Gut-D30_PP_oats	
+Challenging	Gut	PRJNA1425444	SAMN55414495	SRR37275304		hindgut
+Challenging	Gut	PRJNA1445377	SAMN56788538	SRR37880802	Cattle gut metagenome	cattle feces
+Challenging	Gut	PRJNA1445377	SAMN56788539	SRR37880799	Pig gut metagenome	pig feces
+Typical	Gut	PRJNA1480958	SAMN61046828	SRR39275277	post-FMT1	Human Gut
+Challenging	Gut	PRJNA595610	SAMN13561983	SRR10963010	Sheep fecal metagenome sample from parasite-infected wether	fecal material
+Challenging	Gut	PRJNA748109	SAMN29146368	SRR19683891		Chicken Duodenum
+Challenging	Marine	PRJEB41592	SAMEA7670921	ERR4920901	Seawater sample from 12 m depth, Fram Strait	
+Challenging	Marine	PRJEB41592	SAMEA7670922	ERR4920902	Seawater sample from 50 m depth, Fram Strait	
+Challenging	Marine	PRJEB41592	SAMEA7670923	ERR4920903	Seawater sample from 15 m depth, Fram Strait	
+Challenging	Marine	PRJEB52171	SAMEA14026315	ERR9575726	FRAM_RAS_EGC_09_1617_1 seawater sample	
+Challenging	Marine	PRJEB52171	SAMEA14026317	ERR9575724	FRAM_RAS_EGC_03_1617_2 seawater sample	
+Challenging	Marine	PRJEB52171	SAMEA14026318	ERR9575723	FRAM_RAS_EGC_07_1617_1 seawater sample	
+Challenging	Marine	PRJEB52171	SAMEA14026319	ERR9575722	FRAM_RAS_EGC_08_1617_1 seawater sample	
+Challenging	Marine	PRJEB52171	SAMEA14026320	ERR9575721	FRAM_RAS_EGC_10_1617_2 seawater sample	
+Challenging	Marine	PRJEB52171	SAMEA14026321	ERR9575720	FRAM_RAS_EGC_11_1617 seawater sample	
+Challenging	Marine	PRJEB52171	SAMEA14026322	ERR9575719	FRAM_RAS_EGC_02_1617_1 seawater sample	
+Challenging	Marine	PRJEB52171	SAMEA14026323	ERR9575718	FRAM_RAS_EGC_05_1617_2 seawater sample	
+Challenging	Marine	PRJEB58071	SAMEA112246013	ERR10946520	FRAM_WSC20_S8_BML seawater sample	
+Challenging	Marine	PRJEB67368	SAMEA114492587	ERR12117673	FRAM_RAS_F4_02_1718_2 seawater sample	
+Challenging	Marine	PRJEB67368	SAMEA114492588	ERR12117674	FRAM_RAS_F4_02_1920_1 seawater sample	
+Challenging	Marine	PRJEB67368	SAMEA114492595	ERR12117681	FRAM_RAS_F4_05_1718_1 seawater sample	
+Challenging	Marine	PRJEB67368	SAMEA114492597	ERR12117683	FRAM_RAS_F4_05_1819_1 seawater sample	
+Challenging	Marine	PRJEB67368	SAMEA114492598	ERR12117684	FRAM_RAS_F4_05_1819_2 seawater sample	
+Challenging	Marine	PRJEB67368	SAMEA114492620	ERR12117706	FRAM_RAS_F4_08_1819_4 seawater sample	
+Challenging	Marine	PRJEB67368	SAMEA114492626	ERR12117712	FRAM_RAS_F4_10_1920_1 seawater sample	
+Challenging	Marine	PRJEB67368	SAMEA114492631	ERR12117717	FRAM_RAS_F4_12_2016_1 seawater sample	
+Typical	Soil	PRJEB108436	SAMEA122182863	ERR17228984	Litter, organic and mineral1 pool shotgun genomics	
+Challenging	Soil	PRJNA1126331	SAMN41942390	SRR29483437		
+Challenging	Soil	PRJNA1148538	SAMN43207372	SRR30280131	Peat soil microbial communities from Stordalen Mire, Sweden - 719 P1 20-24	Permafrost peat
+Challenging	Soil	PRJNA1148567	SAMN43207250	SRR30280143	Peat soil microbial communities from Stordalen Mire, Sweden - 719 S1 20-24	Permafrost peat
+Challenging	Soil	PRJNA1148568	SAMN43207205	SRR30280145	Peatland microbial communities from Stordalen Mire, Sweden - 714 S1 1-5	Permafrost peat
+Challenging	Soil	PRJNA1148570	SAMN43207072	SRR30280117	Peat soil microbial communities from Stordalen Mire, Sweden - 719 E1 20-24	Permafrost peat
+Challenging	Soil	PRJNA1148584	SAMN43207294	SRR30280140	Peat soil microbial communities from Stordalen Mire, Sweden - 719 S1 1-5	Permafrost peat
+Challenging	Soil	PRJNA1148591	SAMN43207251	SRR30280138	Peat soil microbial communities from Stordalen Mire, Sweden - 719 P1 1-5	Permafrost peat
+Challenging	Soil	PRJNA1148637	SAMN43208126	SRR30280120	Peat soil microbial communities from Stordalen Mire, Sweden - 719 E1 1-5	Permafrost peat
+Challenging	Soil	PRJNA1324587	SAMN51270146	SRR35809332	Desert biocrust microbial communities from Utah, USA - HS003	Desert biocrust
+Challenging	Soil	PRJNA1324596	SAMN51270152	SRR35809155	Desert biocrust microbial communities from Utah, USA - HSN023	Desert biocrust
+Challenging	Soil	PRJNA1324599	SAMN51269028	SRR35808553	Desert biocrust microbial communities from Arizona, USA - SON60	Desert biocrust
+Challenging	Soil	PRJNA1324603	SAMN51270801	SRR35808779	Desert biocrust microbial communities from Utah, USA - HS035	Desert biocrust
+Challenging	Soil	PRJNA1324654	SAMN51270005	SRR35812310	Desert biocrust microbial communities from Utah, USA - DW001	Desert biocrust
+Challenging	Soil	PRJNA1324702	SAMN51269029	SRR35808900	Desert biocrust microbial communities from Arizona, USA - SON57	Desert biocrust
+Challenging	Soil	PRJNA1324703	SAMN51270145	SRR35809336	Desert biocrust microbial communities from New Mexico, USA - CYAN3	Desert biocrust
+Challenging	Soil	PRJNA1324922	SAMN51270149	SRR35808611	Desert biocrust microbial communities from New Mexico, USA - SEV30	Desert biocrust
+Challenging	Soil	PRJNA1324923	SAMN51270148	SRR35808621	Desert biocrust microbial communities from Utah, USA - HS041	Desert biocrust
+Challenging	Soil	PRJNA1325016	SAMN51271163	SRR35808874	Desert biocrust microbial communities from Utah, USA - HSN013	Desert biocrust
+Challenging	Soil	PRJNA1456484	SAMN57408499	SRR38223762	Cambridge Bay 05	Arctic tundra soil
+Challenging	Wastewater	PRJEB48021	SAMEA9994818	ERR7015089	Read sequences from full scale mesophilic anaerobic digester at Fredericia WWTP in Denmark	
+Typical	Wastewater	PRJEB83306	SAMEA117491905	ERR14064710	INF1	
+Typical	Wastewater	PRJEB83306	SAMEA117491906	ERR14064711	INF2	
+Typical	Wastewater	PRJEB83306	SAMEA117491907	ERR14064712	INF3	
+Challenging	Wastewater	PRJEB83306	SAMEA117491908	ERR14064713	EFF1	
+Challenging	Wastewater	PRJEB83306	SAMEA117491909	ERR14064714	EFF2	
+Challenging	Wastewater	PRJEB83306	SAMEA117491910	ERR14064715	EFF3	
+Challenging	Wastewater	PRJEB83306	SAMEA117491911	ERR14064716	SLU1	
+Challenging	Wastewater	PRJEB83306	SAMEA117491912	ERR14064717	SLU2	
+Challenging	Wastewater	PRJEB83306	SAMEA117491913	ERR14064718	SLU3	
+Challenging	Wastewater	PRJNA1029226	SAMN37864941	SRR26424695	Biomass microbial communities from acid-phase anaerobic digester in WWTP, Madison, WI, USA - 20201123_SampleA	biomass from acid-phase anaerobic digester
+Challenging	Wastewater	PRJNA1029228	SAMN37864944	SRR26424702	Biomass microbial communities from acid-phase anaerobic digester in WWTP, Madison, WI, USA - 20210121_SampleA	biomass from acid-phase anaerobic digester
+Challenging	Wastewater	PRJNA1029229	SAMN37864953	SRR26424706	Biomass microbial communities from acid-phase anaerobic digester in WWTP, Madison, WI, USA - 20210121_SampleB	biomass from acid-phase anaerobic digester
+Challenging	Wastewater	PRJNA1029230	SAMN37864921	SRR26424703	Biomass microbial communities from acid-phase anaerobic digester in WWTP, Madison, WI, USA - 20210507_SampleA	biomass from acid-phase anaerobic digester
+Challenging	Wastewater	PRJNA1029233	SAMN37864919	SRR26424708	Biomass microbial communities from acid-phase anaerobic digester in WWTP, Madison, WI, USA - 20210811_SampleB	biomass from acid-phase anaerobic digester
+Challenging	Wastewater	PRJNA1339901	SAMN52638230	SRR35984808	Biomass microbial communities from acid-phase anaerobic digester in WWTP, Madison, WI, USA - 20201123_SampleC	biomass from acid-phase anaerobic digester
+Challenging	Wastewater	PRJNA1340259	SAMN52637742	SRR35985047	Biomass microbial communities from acid-phase anaerobic digester in WWTP, Madison, WI, USA - 20210507_SampleC	biomass from acid-phase anaerobic digester
+Challenging	Wastewater	PRJNA768576	SAMN22064502	SRR19542532	Activated sludge microbial communities from digester in WWTP, Madison, Wisconsin, United States - Acid_Sludge_Seed_A	WWTP digester sludge
+Challenging	Wastewater	PRJNA768577	SAMN22064467	SRR19542534	Activated sludge microbial communities from digester in WWTP, Madison, Wisconsin, United States - Acid_Sludge_Seed_B	WWTP digester sludge
+Challenging	Gut	PRJNA1073587	SAMN39834442	SRR27902278	HiFi_DD	
+Challenging	Soil	PRJNA1126331	SAMN41942391	SRR29483436		

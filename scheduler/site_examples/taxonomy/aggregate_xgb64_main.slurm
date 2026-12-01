@@ -18,5 +18,5 @@ EXPORT="${BENCHMARK_REPO}"
 export PYTHONNOUSERSITE=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
 exec "$PROJECT/conda_envs/method_benchmark_ml_v2/bin/python" \
   "$EXPORT/taxonomy/aggregate_xgb64_main.py" \
-  --result-root "$BASE/taxonomy_training_matched_fullpluspfp_v1/results" \
-  --out-dir "$BASE/taxonomy_training_matched_fullpluspfp_v1/performance"
+  --result-root "$BASE/ont_taxonomy_matched_depth/results" \
+  --out-dir "$BASE/ont_taxonomy_matched_depth/performance"

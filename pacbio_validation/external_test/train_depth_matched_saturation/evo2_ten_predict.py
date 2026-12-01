@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run saved ten-training-repeat Evo2 ABMIL models using existing inference helpers."""
+"""Predict PacBio environments with the depth-matched Evo2 ABMIL models."""
 import argparse,json,sys
 from pathlib import Path
 import numpy as np

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify PacBio taxonomy FASTA positions equal packed Evo2 embedding row positions."""
+"""Verify PacBio fragment FASTA positions equal packed Evo2 embedding row positions."""
 from __future__ import annotations
 
 import csv
@@ -28,7 +28,7 @@ def read(path: Path):
 
 
 def main():
-    panel = read(PANEL / "taxonomy/kraken2_frag4000_biosample_manifest.tsv")
+    panel = read(PANEL / "fragment_manifest.tsv")
     by_sample = {row["biosample_accession"]: row for row in panel}
     packed = read(PANEL / "packed_panel/samples.tsv")
     with np.load(OUT / "subset_indices.npz", allow_pickle=False) as handle:
@@ -52,7 +52,7 @@ def main():
         if len(ids) != 2000 or len(embeddings) != 2000 or any(
             item["row_idx"] != index or item["record_id"] != ids[index]
             for index, item in enumerate(embeddings)):
-            raise RuntimeError(f"Embedding row order differs from Kraken FASTA: {sample}")
+            raise RuntimeError(f"Embedding row order differs from fragment FASTA: {sample}")
         sources[sample] = {"fasta_sha256": sha(fasta), "embedding_rows_sha256": sha(path)}
     OUT.joinpath("READ_ALIGNMENT.json").write_text(json.dumps({
         "n_samples": len(packed), "reads_per_sample": 2000,

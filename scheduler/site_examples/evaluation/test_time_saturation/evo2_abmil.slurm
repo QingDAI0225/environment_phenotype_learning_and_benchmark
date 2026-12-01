@@ -17,5 +17,5 @@ export PYTHONPATH="${BENCHMARK_REPO}/evo2_abmil/reference_source/shared"
 export LD_LIBRARY_PATH="$PROJECT/conda_envs/method_benchmark_attention_optuna_v1/lib:${LD_LIBRARY_PATH:-}"
 "$PROJECT/conda_envs/method_benchmark_attention_optuna_v1/bin/python" \
   "${BENCHMARK_REPO}/evo2_abmil/seed_ensemble/run_saturation.py" \
-  --task-manifest "$PROJECT/embedding_results/method_benchmark_data_20260503/analyses/final_test_time_saturation_v1/evo2_abmil_tasks.tsv" \
+  --task-manifest "$PROJECT/embedding_results/method_benchmark_data_20260503/analyses/ont_seed_ensemble/saturation_tasks.tsv" \
   --task-id "$SLURM_ARRAY_TASK_ID" --device cuda

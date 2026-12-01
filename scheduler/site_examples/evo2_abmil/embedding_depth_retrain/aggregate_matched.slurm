@@ -16,6 +16,6 @@ export PYTHONNOUSERSITE=1
 export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
 unset PYTHONPATH
 exec "$ROOT/conda_envs/method_benchmark_ml_v2/bin/python" \
-  "${BENCHMARK_REPO}/evo2_abmil/embedding_depth_retrain/aggregate_matched.py" \
+  "${BENCHMARK_REPO}/evaluation/aggregate_matched_depth.py" \
   --method evo2_abmil \
-  --out-dir "$ROOT/embedding_results/method_benchmark_data_20260503/analyses/matched_training_ten_model_v1"
+  --out-dir "$ROOT/embedding_results/method_benchmark_data_20260503/analyses/ont_matched_depth"

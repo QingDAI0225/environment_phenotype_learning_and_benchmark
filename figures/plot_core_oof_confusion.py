@@ -16,9 +16,8 @@ sys.path.insert(0, str(ROOT))
 from evaluation.summarize_core_oof_confusion import CLASSES, tsv
 
 OUTPUTS = ROOT / "results"
-STEM = "core_oof_confusion_matrices_current"
+STEM = "core_oof_confusion_matrices"
 TABLE = OUTPUTS / "tables" / f"{STEM}.tsv"
-LABELS = {"Evo2 anchor allocation": "Evo2 GMM soft assignment"}
 
 
 def plot(table, prefix):
@@ -48,7 +47,7 @@ def plot(table, prefix):
         mean_f1 = float(row["main_table_f1"])
         score = (f"mean F1 {mean_f1:.4f} · matrix F1 {matrix_f1:.4f}"
                  if method == "Evo2 K-means + LDA" else f"macro F1 = {matrix_f1:.4f}")
-        ax.set_title(f"{LABELS.get(method, method)}\n{score}", fontsize=11, pad=8)
+        ax.set_title(f"{method}\n{score}", fontsize=11, pad=8)
         ax.set_xticks(range(len(CLASSES)), short_labels, fontsize=9)
         ax.set_yticks(range(len(CLASSES)), short_labels, fontsize=9)
         ax.set_xlabel("Predicted environment", fontsize=9)

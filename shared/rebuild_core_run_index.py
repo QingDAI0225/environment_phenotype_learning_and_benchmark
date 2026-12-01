@@ -92,7 +92,7 @@ def main() -> None:
     if args.output.exists():
         if sha256(temporary) != sha256(args.output):
             temporary.unlink()
-            raise RuntimeError(f"Existing index differs from validated reconstruction: {args.output}")
+            raise RuntimeError(f"Existing index differs from the sample manifest: {args.output}")
         temporary.unlink()
     else:
         temporary.replace(args.output)
@@ -102,7 +102,7 @@ def main() -> None:
         "validated_samples": len(rows),
         "validated_embedding_assets": sum(asset_counts.values()),
     }
-    args.output.with_suffix(args.output.suffix + ".reconstruction.json").write_text(
+    args.output.with_suffix(args.output.suffix + ".inputs.json").write_text(
         json.dumps(provenance, indent=2, sort_keys=True) + "\n"
     )
     print(json.dumps(provenance, indent=2, sort_keys=True))

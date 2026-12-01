@@ -23,7 +23,7 @@ projects = {(r['panel'], r['environment'], r['bioproject']): r
             for r in read('deep_review_project_evidence.tsv')}
 reads = {r['run']: r for r in read('read_prefix_audit.tsv')}
 samples = []
-for panel, environment in (('canonical', 'soil'), ('challenging', 'wastewater')):
+for panel, environment in (('typical', 'soil'), ('challenging', 'wastewater')):
     for row in read(f'post_screen_{panel}_remaining.tsv'):
         if row['environment'] != environment:
             continue
@@ -46,7 +46,7 @@ write('deep_review_samples.tsv', samples)
 write('deep_review_accepted.tsv', [r for r in samples if r['decision'] == 'accept'])
 write('deep_review_unresolved.tsv', [r for r in samples if r['decision'] == 'unresolved'])
 summary = []
-for panel, environment in (('canonical', 'soil'), ('challenging', 'wastewater')):
+for panel, environment in (('typical', 'soil'), ('challenging', 'wastewater')):
     subset = [r for r in samples if (r['panel'], r['environment']) == (panel, environment)]
     for decision in ('accept', 'unresolved', 'exclude'):
         group = [r for r in subset if r['decision'] == decision]

@@ -1,9 +1,9 @@
 panel	environment	confirmed_biosamples	confirmed_bioprojects	unresolved_biosamples	unresolved_bioprojects	excluded_biosamples	excluded_bioprojects
-canonical	freshwater	0	0	0	0	1	1
-canonical	gut	54	11	103	5	14	2
-canonical	marine	69	18	0	0	0	0
-canonical	soil	4	3	3	3	2	2
-canonical	wastewater	24	17	19	4	5	2
+typical	freshwater	0	0	0	0	1	1
+typical	gut	54	11	103	5	14	2
+typical	marine	69	18	0	0	0	0
+typical	soil	4	3	3	3	2	2
+typical	wastewater	24	17	19	4	5	2
 challenging	freshwater	5	1	0	0	0	0
 challenging	gut	51	17	40	4	0	0
 challenging	marine	55	4	1	1	0	0

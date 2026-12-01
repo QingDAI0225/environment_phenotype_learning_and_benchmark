@@ -11,9 +11,9 @@ from sklearn.metrics import accuracy_score, balanced_accuracy_score, f1_score
 
 from evo2_inference import CLASSES, DEPTHS, OUT, PANEL, digest, read_tsv
 
-METHODS = ("xgb_family", "enet_species", "taxonomy_abmil_genus", "evo2_abmil", "gmm_anchor")
+METHODS = ("xgb_family", "enet_species", "taxonomy_abmil_genus", "evo2_abmil", "gmm_soft_assignment")
 SEEDS = {"xgb_family": 1, "enet_species": 1, "taxonomy_abmil_genus": 3,
-         "evo2_abmil": 3, "gmm_anchor": 3}
+         "evo2_abmil": 3, "gmm_soft_assignment": 3}
 
 
 def write_tsv(path: Path, rows: list[dict]) -> None:

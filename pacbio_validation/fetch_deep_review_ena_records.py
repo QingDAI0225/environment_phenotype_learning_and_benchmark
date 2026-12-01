@@ -8,7 +8,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parent / 'data' / 'screen_20261005'
 rows = []
-for panel, environment in (('canonical', 'soil'), ('challenging', 'wastewater')):
+for panel, environment in (('typical', 'soil'), ('challenging', 'wastewater')):
     with (ROOT / f'post_screen_{panel}_remaining.tsv').open(newline='') as f:
         rows += [r for r in csv.DictReader(f, delimiter='\t') if r['environment'] == environment]
 

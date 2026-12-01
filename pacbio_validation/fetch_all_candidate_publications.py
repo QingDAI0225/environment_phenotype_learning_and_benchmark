@@ -14,7 +14,7 @@ def read(path):
         return list(csv.DictReader(handle, delimiter='\t'))
 
 
-rows = [r for panel in ('canonical', 'challenging')
+rows = [r for panel in ('typical', 'challenging')
         for r in read(ROOT / f'post_screen_{panel}_remaining.tsv')
         if panel == 'challenging' or r['environment'] != 'freshwater']
 projects = sorted({r['bioproject'] for r in rows})

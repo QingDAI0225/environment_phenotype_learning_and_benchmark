@@ -20,7 +20,7 @@ from common import ENVIRONMENTS, ENV_TO_INDEX, prediction_rows, read_tsv, sha256
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--method", choices=("kmeans_xgb", "kmeans_lda", "gmm_anchor"), required=True)
+    parser.add_argument("--method", choices=("kmeans_xgb", "kmeans_lda", "gmm_soft_assignment"), required=True)
     parser.add_argument("--task-manifest", type=Path, required=True)
     parser.add_argument("--task-id", type=int, required=True)
     parser.add_argument("--core-packed", type=Path, required=True)

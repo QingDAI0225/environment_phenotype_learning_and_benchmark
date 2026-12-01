@@ -7,12 +7,12 @@
     "matched_depth": {
       "cache": "pacbio_validation/external_test/results/matched_depth",
       "output": "pacbio_validation/external_test/reports/matched_depth",
-      "seeds": {"xgb_family": 1, "enet_species": 1, "taxonomy_abmil_genus": 3, "evo2_abmil": 3, "gmm_anchor": 3}
+      "seeds": {"xgb_family": 1, "enet_species": 1, "taxonomy_abmil_genus": 3, "evo2_abmil": 3, "gmm_soft_assignment": 3}
     },
     "test_time": {
       "cache": "pacbio_validation/external_test/results/test_time",
       "output": "pacbio_validation/external_test/reports/test_time",
-      "seeds": {"xgb_family": 3, "enet_species": 3, "taxonomy_abmil_species": 3, "taxonomy_abmil_genus": 3, "evo2_abmil_3seed": 3, "evo2_abmil_10seed": 10, "gmm_anchor": 3}
+      "seeds": {"xgb_family": 3, "enet_species": 3, "taxonomy_abmil_species": 3, "taxonomy_abmil_genus": 3, "evo2_abmil_3seed": 3, "evo2_abmil_10seed": 10, "gmm_soft_assignment": 3}
     }
   }
 }

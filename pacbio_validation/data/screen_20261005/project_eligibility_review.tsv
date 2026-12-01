@@ -1,0 +1,36 @@
+panel	environment	bioproject	metadata_decision	reason
+typical	soil	PRJEB108436	supported_metadata	Forest organic and mineral soil; original submitted files are CCS reads.
+typical	soil	PRJEB50284	needs_review	CCS file, but artificial mixture of mangrove and palm-tree soils made for a library-kit comparison.
+typical	soil	PRJEB88618	supported_metadata	Soil benchmark sample; original submitted file says HiFi.
+typical	soil	PRJEB97182	supported_metadata	Direct crop-row soil sample; study explicitly describes HiFi sequencing; original filename is generic.
+typical	soil	PRJNA1210843	exclude	Experiment says sample was enriched and screened from soil.
+typical	soil	PRJNA1315483	needs_review	CCS file, but title centers one cyanobacterium and co-occurring heterotrophs; direct bulk-soil origin unclear.
+typical	soil	PRJNA1404836	needs_review	Rice-field sample in a project dominated by vernal-pool samples; typical soil boundary needs review.
+typical	soil	PRJNA364550	needs_review	RS II original filename generic; CCS identity and shotgun source need confirmation.
+typical	soil	PRJNA651859	needs_review	RS II original filename generic; CCS identity needs confirmation.
+typical	soil	PRJNA658179	exclude	All five selected original files explicitly say filtered_subreads; SRA LibrarySource is GENOMIC.
+challenging	marine	PRJEB41592	supported_metadata	Three filtered Fram Strait seawater samples; publication reports CCS HiFi reads.
+challenging	marine	PRJEB52171	supported_metadata	Eight seawater samples; study title and abstract explicitly describe PacBio HiFi metagenomes.
+challenging	marine	PRJEB58071	supported_metadata	One seawater sample; sample description explicitly states Sequel IIe HiFi reads.
+challenging	marine	PRJEB67368	supported_metadata	Forty-four seawater samples; study title and abstract explicitly describe PacBio HiFi metagenomes.
+challenging	wastewater	PRJDB17171	needs_review	Anaerobic-digester sludge; wastewater-treatment provenance and CCS identity not explicit.
+challenging	wastewater	PRJEB39861	needs_review	Industrial anaerobic digesters; wastewater feedstock and CCS identity not explicit.
+challenging	wastewater	PRJEB48021	supported_metadata	Full-scale wastewater treatment plant digester; listed as HiFi activated-sludge data in PacBio catalog.
+challenging	wastewater	PRJEB83306	supported_metadata	Nine wastewater influent, effluent, and dried-sludge samples; original submitted files identify CCS/HiFi.
+challenging	wastewater	PRJNA1029226	supported_metadata	WWTP acid-phase anaerobic digester biomass; original file identifies CCS/HiFi.
+challenging	wastewater	PRJNA1029228	supported_metadata	WWTP acid-phase anaerobic digester biomass; original file identifies CCS/HiFi.
+challenging	wastewater	PRJNA1029229	supported_metadata	WWTP acid-phase anaerobic digester biomass; original file identifies CCS/HiFi.
+challenging	wastewater	PRJNA1029230	supported_metadata	WWTP acid-phase anaerobic digester biomass; original file identifies CCS/HiFi.
+challenging	wastewater	PRJNA1029233	supported_metadata	WWTP acid-phase anaerobic digester biomass; original file identifies CCS/HiFi.
+challenging	wastewater	PRJNA1174264	exclude	Fermentation-bioreactor inoculum, not a wastewater-treatment specimen.
+challenging	wastewater	PRJNA1174267	exclude	Fermentation-bioreactor inoculum, not a wastewater-treatment specimen.
+challenging	wastewater	PRJNA1174272	exclude	Fermentation-bioreactor inoculum, not a wastewater-treatment specimen.
+challenging	wastewater	PRJNA1174818	exclude	Biogas-facility digester fluid; no wastewater source documented.
+challenging	wastewater	PRJNA1175651	exclude	Biofuel-facility liquid digestate; no wastewater source documented.
+challenging	wastewater	PRJNA1189308	needs_review	WWTP sludge source, but SRA LibrarySource is GENOMIC and CCS identity is not explicit.
+challenging	wastewater	PRJNA1339901	supported_metadata	WWTP acid-phase anaerobic digester biomass; original file identifies CCS/HiFi.
+challenging	wastewater	PRJNA1340259	supported_metadata	WWTP acid-phase anaerobic digester biomass; original file identifies CCS/HiFi.
+challenging	wastewater	PRJNA501900	exclude	Anaerobic solid-organic-waste digester, not documented as wastewater treatment.
+challenging	wastewater	PRJNA768576	supported_metadata	WWTP digester activated sludge; original file identifies CCS/HiFi.
+challenging	wastewater	PRJNA768577	supported_metadata	WWTP digester activated sludge; original file identifies CCS/HiFi.
+challenging	wastewater	PRJNA879921	exclude	Food-waste biogas plant digestate, not documented as wastewater treatment.

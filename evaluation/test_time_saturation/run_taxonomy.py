@@ -20,7 +20,7 @@ sys.path[:0] = [str(PACKAGE / "taxonomy/matched_depth_retrain"),
 from common import ENVIRONMENTS, kraken_counts, panel, sha256, write_json_immutable, write_tsv_immutable
 
 ANALYSES = PROJECT / "embedding_results/method_benchmark_data_20260503/analyses"
-TAX = ANALYSES / "taxonomy_training_matched_fullpluspfp_v1"
+TAX = ANALYSES / "ont_taxonomy_matched_depth"
 ABMIL = ANALYSES / "ont_taxonomy_full_depth"
 SUBSETS = ANALYSES / "ont_read_subsets/subsets_nine.tsv"
 DEPTHS = (5, 10, 20, 50, 100, 300, 500, 1000, 1500)

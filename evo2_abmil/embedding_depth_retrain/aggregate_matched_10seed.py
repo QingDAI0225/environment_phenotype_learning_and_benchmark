@@ -111,13 +111,13 @@ def main():
                 scores.append(dict(method="evo2_abmil_10seed", depth=depth,
                                    train_replicate=train_rep, test_replicate=rep,
                                    macro_f1=value, n_samples=150))
-    ten = sorted((ANALYSES / "environment_attention_optuna_expanded56_v2/embedding_seed10_saturation/saturation_units").glob(
+    ten = sorted((ANALYSES / "ont_seed_ensemble/saturation_units").glob(
         "outer_fold_*/predictions.tsv"))
     if len(ten) != 6:
         raise ValueError("Missing full-depth ten-seed predictions")
     from sys import path as syspath
     syspath.insert(0, str(Path(__file__).resolve().parents[2] / "evaluation"))
-    from build_manuscript_results import load_ten_seed
+    from summarize_ont_benchmark import load_ten_seed
     full = load_ten_seed(ten)
     if len(full) != 150:
         raise ValueError("Incomplete full-depth OOF panel")

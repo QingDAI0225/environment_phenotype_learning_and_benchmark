@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check packaged file identities, code syntax, coverage and current sample groups."""
+"""Check packaged file identities, code syntax, coverage and benchmark sample groups."""
 import ast
 import csv
 import hashlib
@@ -74,8 +74,8 @@ for name, expected in functions.items():
         issues.append(f"Numerical function changed: {name}")
 groups = rows(ROOT / "pacbio_validation/external_test/metadata/evaluation_groups.tsv")
 counts = Counter(r["evaluation_panel"] for r in groups)
-if counts["canonical"] != 48 or counts["challenging"] != 85 or len(groups) != 150:
+if counts["typical"] != 48 or counts["challenging"] != 85 or len(groups) != 150:
     issues.append(f"Unexpected PacBio groups: {counts}")
-result = {"status": "passed" if not issues else "failed", "python_files": sum(f.suffix == ".py" for f in files), "files": len(files), "pacbio_evaluation_samples": counts["canonical"] + counts["challenging"], "pacbio_typical": counts["canonical"], "pacbio_challenging": counts["challenging"], "issues": issues}
+result = {"status": "passed" if not issues else "failed", "python_files": sum(f.suffix == ".py" for f in files), "files": len(files), "pacbio_evaluation_samples": counts["typical"] + counts["challenging"], "pacbio_typical": counts["typical"], "pacbio_challenging": counts["challenging"], "issues": issues}
 print(json.dumps(result, indent=2))
 raise SystemExit(bool(issues))

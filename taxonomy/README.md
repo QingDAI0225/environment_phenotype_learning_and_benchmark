@@ -17,7 +17,7 @@ For the full-depth taxonomy ABMIL folds, use `fullcore_refit/convert_abmil_rank_
 For example, fit species elastic net on outer fold 1 at five reads per sample. Run this after building the ONT depth reports. The fold predictions are written under the specified results directory.
 
 ```bash
-reports="$BENCHMARK_WORKSPACE/embedding_results/method_benchmark_data_20260503/analyses/taxonomy_training_matched_fullpluspfp_v1"
+reports="$BENCHMARK_WORKSPACE/embedding_results/method_benchmark_data_20260503/analyses/ont_taxonomy_matched_depth"
 python taxonomy/matched_depth_retrain/classical.py \
   --method elastic_net --rank species --depth 5 --outer-fold 1 --train-replicate 1 \
   --align-main --enet-max-iter 20000 --report-root "$reports/reports_low9" \

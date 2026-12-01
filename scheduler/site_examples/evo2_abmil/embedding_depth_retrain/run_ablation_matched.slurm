@@ -41,5 +41,5 @@ exec "$ENV_PATH/bin/python" "$ROOT/embedding_depth_retrain/run_ablation_matched.
   --selected-root "$BASE/ont_evo2_depth/matched_10_train" \
   --subset-manifest "$SUBSET" \
   --tnf-root "$BASE/tnf_abmil_matched_ablation_v1" \
-  --out-dir "$BASE/ont_evo2_depth/ablation_matched_10_train_v1" \
+  --out-dir "$BASE/ont_evo2_depth/matched_controls" \
   --outer-fold "$FOLD" --depth "$DEPTH" --train-replicate "$TRAIN_REP" --device cuda

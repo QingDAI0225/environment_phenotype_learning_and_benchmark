@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Current GMM anchor refit on all core samples and external panel inference."""
+"""Fit GMM soft assignment on the ONT core and predict PacBio environments."""
 from __future__ import annotations
 
 import json
@@ -12,8 +12,8 @@ import sklearn
 
 PROJECT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[3])))
 CODE = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(CODE / "gmm_anchor/shared"))
-sys.path.insert(0, str(CODE / "gmm_anchor/anchor_allocation"))
+sys.path.insert(0, str(CODE / "gmm_soft_assignment/shared"))
+sys.path.insert(0, str(CODE / "gmm_soft_assignment/mixture_model"))
 from run_nested_cv import (Candidate, ENV_TO_INDEX, downstream_probabilities,
                            fit_downstream_classifier, fit_gmm, gmm_memberships, stable_seed)  # noqa: E402
 from common import fullcore_root, prediction_rows, read_tsv, sha256_file, write_json, write_tsv  # noqa: E402
@@ -24,7 +24,7 @@ OUT = fullcore_root(PROJECT)
 
 def main() -> None:
     task_id = int(sys.argv[1])
-    tasks = read_tsv(OUT / "inputs/gmm_anchor_members.tsv")
+    tasks = read_tsv(OUT / "inputs/gmm_soft_assignment_members.tsv")
     task = tasks[task_id - 1]
     if int(task["task_id"]) != task_id: raise RuntimeError("GMM manifest task mismatch")
     fold = int(task["source_outer_fold"])
@@ -57,7 +57,7 @@ def main() -> None:
                                   selected.n_anchors, task["seed"])
     transform, classifier = fit_downstream_classifier(train_x, labels, selected, 1e-6, classifier_seed)
     probabilities = downstream_probabilities(transform, classifier, panel_x)
-    out = OUT / "gmm_anchor/members" / f"member_{task['member_id']}"
+    out = OUT / "gmm_soft_assignment/members" / f"member_{task['member_id']}"
     out.mkdir(parents=True, exist_ok=True)
     with (out / "model.pkl").open("wb") as handle:
         pickle.dump({"gmm": gmm, "transform": transform, "classifier": classifier,
@@ -70,7 +70,7 @@ def main() -> None:
         "model_sha256": sha256_file(out / "model.pkl"),
         "predictions_sha256": sha256_file(out / "predictions.tsv"),
         "implementation_sha256": sha256_file(Path(__file__)),
-        "gmm_source_sha256": sha256_file(CODE / "gmm_anchor/anchor_allocation/run_nested_cv.py"),
+        "gmm_source_sha256": sha256_file(CODE / "gmm_soft_assignment/mixture_model/run_nested_cv.py"),
         "sklearn_version": sklearn.__version__, "n_core": 150, "n_panel": 50})
     print(f"[COMPLETE] {out}")
 

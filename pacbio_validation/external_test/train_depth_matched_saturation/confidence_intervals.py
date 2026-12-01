@@ -9,8 +9,8 @@ SEED=314159
 
 def add_intervals(summary,samples,groups,ids,truth,predictions):
  rng=np.random.default_rng(SEED);design={};weights={};panels={}
- for panel in ('canonical','challenging','all'):
-  chosen=[i for i,s in enumerate(ids) if groups[s] in (('canonical','challenging') if panel=='all' else (panel,))]
+ for panel in ('typical','challenging','all'):
+  chosen=[i for i,s in enumerate(ids) if groups[s] in (('typical','challenging') if panel=='all' else (panel,))]
   by_project=defaultdict(list)
   for i in chosen:by_project[samples[i]['source_bioproject_accession']].append(i)
   projects=sorted(by_project);strata=defaultdict(list)

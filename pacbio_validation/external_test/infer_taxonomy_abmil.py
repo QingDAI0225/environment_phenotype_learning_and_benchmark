@@ -44,7 +44,7 @@ def main() -> None:
         int(candidate["classifier_hidden_dim"]))
     model.load_state_dict(checkpoint["state_dict"])
     model.eval()
-    metadata = OUT / "taxonomy/kraken2_frag4000_biosample_manifest.tsv"
+    metadata = OUT / "fragment_manifest.tsv"
     reports = OUT / "abmil_reports" / args.rank
     target = OUT / f"taxonomy_abmil_{args.rank}/members" / member
     samples = taxonomy_samples(metadata, reports)

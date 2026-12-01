@@ -14,7 +14,7 @@ ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file_
 OUT = ROOT / "pacbio_validation/external_test"
 CLASSES = ("Freshwater", "Gut", "Marine", "Soil", "Wastewater")
 METHODS = ("xgb_family", "enet_species", "taxonomy_abmil_species", "taxonomy_abmil_genus", "evo2_abmil_3seed",
-           "evo2_abmil_10seed", "gmm_anchor", "kmeans_xgb", "kmeans_lda")
+           "evo2_abmil_10seed", "gmm_soft_assignment", "kmeans_xgb", "kmeans_lda")
 
 
 def read(path: Path) -> list[dict[str, str]]:
@@ -53,7 +53,7 @@ def lda_replications(identifiers: list[str]) -> list[list[str]]:
 
 
 def main() -> None:
-    manifest = read(OUT / "taxonomy/kraken2_frag4000_biosample_manifest.tsv")
+    manifest = read(OUT / "fragment_manifest.tsv")
     group_path = OUT / "evaluation_groups.tsv"
     if not group_path.is_file():
         group_path = Path(__file__).with_name("metadata") / "evaluation_groups.tsv"
@@ -62,7 +62,7 @@ def main() -> None:
     if set(identifiers) != set(grouping) or len(set(identifiers)) != len(manifest):
         raise RuntimeError("Sample manifest and PacBio group labels differ")
     truth = [row["environment"] for row in manifest]
-    if any(grouping[row["biosample_accession"]]["source_panel"] != row["panel"]
+    if any(grouping[row["biosample_accession"]]["source_panel"] != row["source_panel"]
            or grouping[row["biosample_accession"]]["environment"].capitalize() != row["environment"]
            or grouping[row["biosample_accession"]]["bioproject"] != row["source_bioproject_accession"]
            for row in manifest):
@@ -80,9 +80,9 @@ def main() -> None:
         predictions[method] = lda_replications(identifiers) if method == "kmeans_lda" else [to_predictions(rows, identifiers)]
     scores = []
     for method, reps in predictions.items():
-        for panel in ("all", "canonical", "challenging"):
+        for panel in ("all", "typical", "challenging"):
             take = [i for i, value in enumerate(panels)
-                    if value in ("canonical", "challenging") and (panel == "all" or value == panel)]
+                    if value in ("typical", "challenging") and (panel == "all" or value == panel)]
             y = [truth[i] for i in take]
             observed = [label for label in CLASSES if label in y]
             one = []
@@ -102,7 +102,7 @@ def main() -> None:
     project_rows = []
     groups = defaultdict(list)
     for index, row in enumerate(manifest):
-        if panels[index] in ("canonical", "challenging"):
+        if panels[index] in ("typical", "challenging"):
             groups[(panels[index], row["source_bioproject_accession"], row["environment"])].append(index)
     for (panel, project, environment), indices in sorted(groups.items()):
         titles = sorted({grouping[identifiers[i]]["sample_title"] for i in indices if grouping[identifiers[i]]["sample_title"]})

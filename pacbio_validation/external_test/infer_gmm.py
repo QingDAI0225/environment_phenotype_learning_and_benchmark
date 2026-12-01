@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply frozen full-core GMM anchors to the PacBio panel."""
+"""Apply the full-core ONT GMM soft assignment models to PacBio reads."""
 from __future__ import annotations
 
 import argparse
@@ -12,7 +12,7 @@ import numpy as np
 
 ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[4])))
 CODE = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(CODE / "fullcore_refit"), str(CODE / "gmm_anchor/shared"), str(CODE / "gmm_anchor/anchor_allocation")]
+sys.path[:0] = [str(CODE / "fullcore_refit"), str(CODE / "gmm_soft_assignment/shared"), str(CODE / "gmm_soft_assignment/mixture_model")]
 from common import fullcore_root, prediction_rows, read_tsv, sha256_file, write_json, write_tsv  # noqa: E402
 from run_nested_cv import downstream_probabilities  # noqa: E402
 
@@ -25,7 +25,7 @@ def main() -> None:
         raise ValueError(args.task_id)
     fold, seed = divmod(args.task_id - 1, 3)
     member = f"member_fold{fold + 1:02d}_seed{seed + 1:02d}"
-    member_dir = fullcore_root(ROOT) / "gmm_anchor/members" / member
+    member_dir = fullcore_root(ROOT) / "gmm_soft_assignment/members" / member
     source = member_dir / "model.pkl"
     previous = json.loads((member_dir / "COMPLETE.json").read_text())
     if sha256_file(source) != previous["model_sha256"]:
@@ -39,7 +39,7 @@ def main() -> None:
         raise RuntimeError("Unexpected transformed panel shape")
     membership = np.vstack([fitted["gmm"].predict_proba(np.asarray(sample)).mean(axis=0) for sample in matrix])
     probabilities = downstream_probabilities(fitted["transform"], fitted["classifier"], membership)
-    out = ROOT / "pacbio_validation/external_test/gmm_anchor/members" / member
+    out = ROOT / "pacbio_validation/external_test/gmm_soft_assignment/members" / member
     out.mkdir(parents=True, exist_ok=True)
     write_tsv(out / "predictions.tsv", prediction_rows(rows, probabilities))
     write_json(out / "COMPLETE.json", {"n_panel": len(rows), "source_model_sha256": sha256_file(source),

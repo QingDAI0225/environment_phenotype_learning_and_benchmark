@@ -1,0 +1,28 @@
+\begin{table*}[htbp]
+\centering
+\caption{Core prediction performance.
+Fold columns report mean $\pm$ SE across six test folds.
+ABMIL (3 or 10 seeds) averages predictions from models trained with different random seeds.
+For K-means + LDA, pooled macro-F1 and fold summaries average nine protocol replications.}
+\label{tab:core}
+\fontsize{6.6}{7.6}\selectfont
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+Method & Pooled macro-F1 & Fold macro-F1 & Fold macro-precision & Fold accuracy\\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{Taxonomic representations}}\\[-1pt]
+Family XGBoost & 0.91 & $0.90 \pm 0.02$ & $0.93 \pm 0.01$ & $0.91 \pm 0.02$\\
+Species elastic net & 0.97 & $0.97 \pm 0.01$ & $0.98 \pm 0.01$ & $0.97 \pm 0.01$\\
+Genus ABMIL (3 seeds) & 0.91 & $0.91 \pm 0.04$ & $0.92 \pm 0.03$ & $0.91 \pm 0.03$\\
+\addlinespace[2pt]
+\multicolumn{5}{@{}l}{\textbf{Read-level representations (Evo2)}}\\[-1pt]
+ABMIL (3 seeds) & 0.93 & $0.92 \pm 0.04$ & $0.96 \pm 0.02$ & $0.93 \pm 0.04$\\
+ABMIL (10 seeds) & 0.97 & $0.96 \pm 0.04$ & $0.98 \pm 0.02$ & $0.97 \pm 0.03$\\
+GMM soft assignment & 0.93 & $0.92 \pm 0.04$ & $0.92 \pm 0.05$ & $0.93 \pm 0.04$\\
+K-means + XGBoost & 0.74 & $0.72 \pm 0.04$ & $0.74 \pm 0.05$ & $0.74 \pm 0.03$\\
+K-means + LDA & 0.72 & $0.71 \pm 0.06$ & $0.75 \pm 0.05$ & $0.72 \pm 0.06$\\
+\bottomrule
+\end{tabular*}
+\end{table*}

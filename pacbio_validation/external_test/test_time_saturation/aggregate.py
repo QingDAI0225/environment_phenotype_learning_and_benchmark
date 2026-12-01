@@ -18,7 +18,7 @@ CLASSES = ("Freshwater", "Gut", "Marine", "Soil", "Wastewater")
 DEPTHS = (5, 10, 20, 50, 100, 300, 500, 1000, 1500)
 METHODS = (
     "xgb_family", "enet_species", "taxonomy_abmil_species", "taxonomy_abmil_genus",
-    "evo2_abmil_3seed", "evo2_abmil_10seed", "gmm_anchor", "kmeans_xgb", "kmeans_lda",
+    "evo2_abmil_3seed", "evo2_abmil_10seed", "gmm_soft_assignment", "kmeans_xgb", "kmeans_lda",
 )
 
 
@@ -59,6 +59,21 @@ def score(truth, probs, panel):
             "macro_f1_observed": float(f1_score(actual, prediction, labels=observed, average="macro", zero_division=0))}
 
 
+def write_run_summary(output, methods, panel, groups_path):
+    record = {
+        "analysis": "fixed full-core ONT models; test-time read-depth saturation",
+        "methods": list(methods),
+        "typical_samples": panel.count("typical"),
+        "challenging_samples": panel.count("challenging"),
+        "test_subsets_per_low_depth": 10,
+        "full_depth_subsets": 1,
+        "predictions_sha256": sha(output / "predictions.tsv"),
+        "summary_sha256": sha(output / "summary.tsv"),
+        "evaluation_groups_sha256": sha(groups_path),
+    }
+    (output / "FIXED_SATURATION_COMPLETE.json").write_text(json.dumps(record, indent=2) + "\n")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--methods", nargs="+", choices=METHODS, default=METHODS[:-2])
@@ -66,15 +81,18 @@ def main():
     prepared = json.loads((OUT / "PREPARED.json").read_text())
     if prepared["identity"]["base_seed"] != 1729 or list(prepared["identity"]["depths"]) != list(DEPTHS):
         raise RuntimeError("Unexpected frozen PacBio subset protocol")
-    metadata = sorted(read(PANEL / "taxonomy/kraken2_frag4000_biosample_manifest.tsv"),
+    metadata = sorted(read(PANEL / "fragment_manifest.tsv"),
                       key=lambda row: (row["environment"], row["benchmark_project_id"], row["biosample_accession"]))
     samples = [row["biosample_accession"] for row in metadata]
     index = {sample: i for i, sample in enumerate(samples)}
     truth = [row["environment"] for row in metadata]
-    source_panel = [row["panel"] for row in metadata]
-    evaluation_groups = {row["biosample"]: row for row in read((PANEL / "evaluation_groups.tsv" if (PANEL / "evaluation_groups.tsv").is_file() else Path(__file__).resolve().parents[1] / "metadata/evaluation_groups.tsv"))}
+    source_panel = [row["source_panel"] for row in metadata]
+    groups_path = PANEL / "evaluation_groups.tsv"
+    if not groups_path.is_file():
+        groups_path = Path(__file__).resolve().parents[1] / "metadata/evaluation_groups.tsv"
+    evaluation_groups = {row["biosample"]: row for row in read(groups_path)}
     if set(evaluation_groups) != set(samples) or any(
-        evaluation_groups[row["biosample_accession"]]["source_panel"] != row["panel"]
+        evaluation_groups[row["biosample_accession"]]["source_panel"] != row["source_panel"]
         or evaluation_groups[row["biosample_accession"]]["environment"].capitalize() != row["environment"]
         or evaluation_groups[row["biosample_accession"]]["bioproject"] != row["source_bioproject_accession"]
         for row in metadata
@@ -108,7 +126,7 @@ def main():
                 for row in csv.DictReader(handle, delimiter="\t"):
                     condition = condition_index[(int(row["depth"]), int(row["replicate"]))]
                     sample = index[row["biosample_accession"]]
-                    if seen[condition, sample] or row["true_label"] != truth[sample] or row["panel"] != source_panel[sample]:
+                    if seen[condition, sample] or row["true_label"] != truth[sample] or row["source_panel"] != source_panel[sample]:
                         raise RuntimeError(f"Invalid member row: {member} {condition} {sample}")
                     seen[condition, sample] = 1
                     if lda_replications:
@@ -129,12 +147,12 @@ def main():
                         "panel": panel_label, "source_panel": source_label, "true_label": truth_label,
                         "predicted_label": CLASSES[int(value.argmax())],
                         **{f"prob_{label}": float(prob) for label, prob in zip(CLASSES, value, strict=True)}})
-                for group in ("all", "canonical", "challenging"):
-                    selected = [group if label in ("canonical", "challenging")
+                for group in ("all", "typical", "challenging"):
+                    selected = [group if label in ("typical", "challenging")
                                 and (group == "all" or label == group) else "none" for label in panel]
                     metric_rows.append({"method": method, "panel": group, "depth": depth, "replicate": rep,
                                         "model_replication": model_replication, **score(truth, values, selected)})
-        for group in ("all", "canonical", "challenging"):
+        for group in ("all", "typical", "challenging"):
             for depth in (*DEPTHS, 2000):
                 subset = [row for row in metric_rows if row["method"] == method and row["panel"] == group and row["depth"] == depth]
                 by_test_replicate = sorted({row["replicate"] for row in subset})
@@ -151,6 +169,7 @@ def main():
     write(OUT / "predictions.tsv", prediction_rows)
     write(OUT / "metrics.tsv", metric_rows)
     write(OUT / "summary.tsv", summary_rows)
+    write_run_summary(OUT, methods, panel, groups_path)
     print("[COMPLETE]", OUT / "summary.tsv")
 
 

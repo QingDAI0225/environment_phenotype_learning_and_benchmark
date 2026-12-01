@@ -16,7 +16,7 @@ from collections import Counter
 
 WORKSPACE = Path(os.environ.get("BENCHMARK_WORKSPACE", "."))
 ANALYSES = WORKSPACE / "embedding_results/method_benchmark_data_20260503/analyses"
-ROOT = ANALYSES / "taxonomy_training_matched_fullpluspfp_v1"
+ROOT = ANALYSES / "ont_taxonomy_matched_depth"
 PER_READ = Path(os.environ.get("ONT_KRAKEN_ROOT", ANALYSES / "ont_kraken2")) / "per_read_output_manifest.tsv"
 INPUTS = {"2000": ANALYSES / "ont_read_subsets/subsets_2000.tsv", "low9": ANALYSES / "ont_read_subsets/subsets_nine.tsv"}
 READ_ID = re.compile(r"read\d+")

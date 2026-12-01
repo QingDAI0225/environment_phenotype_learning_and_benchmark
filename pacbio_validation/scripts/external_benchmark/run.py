@@ -18,7 +18,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[3]
 BASE = ROOT / "pacbio_validation/external_test"
 METRICS = ("accuracy", "balanced_accuracy", "macro_f1_all5", "macro_f1_observed")
-PANELS = ("all", "canonical", "challenging")
+PANELS = ("all", "typical", "challenging")
 
 
 def load_module(name, path):
@@ -30,7 +30,7 @@ def load_module(name, path):
 
 # Reuse the established scoring function.
 sys.path.insert(0, str(BASE / "test_time_saturation"))
-# Canonical panels omit Freshwater; predictions may still include that class.
+# Typical panels omit Freshwater; predictions may still include that class.
 warnings.filterwarnings("ignore", message="y_pred contains classes not in y_true", category=UserWarning)
 SCORING = load_module("pacbio_fixed_scoring", BASE / "test_time_saturation/aggregate.py")
 
@@ -103,7 +103,7 @@ def aggregate(config, name, groups, prediction_path=None):
                 target = bootstrap_predictions[group_key][(training_rep - 1) * repeats + test_rep - 1]
                 target[[positions[s] for s in ids]] = probabilities.argmax(axis=1)
             for panel in PANELS:
-                selection = [panel if groups[s]["evaluation_panel"] in ("canonical", "challenging")
+                selection = [panel if groups[s]["evaluation_panel"] in ("typical", "challenging")
                              and (panel == "all" or groups[s]["evaluation_panel"] == panel) else "none" for s in ids]
                 metrics.append({"method": condition["method"], "panel": panel,
                                 **{k: condition[k] for k in condition_keys[1:]},

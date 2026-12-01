@@ -45,7 +45,7 @@ def main():
     parser.add_argument('--output', required=True, type=Path)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    projects = sorted({r['bioproject'] for panel in ('canonical', 'challenging')
+    projects = sorted({r['bioproject'] for panel in ('typical', 'challenging')
                        for r in csv.DictReader((args.candidates / f'{panel}_candidates.tsv').open(), delimiter='\t')})
     with ThreadPoolExecutor(max_workers=3) as pool:
         futures = [pool.submit(fetch, p, args.output) for p in projects]

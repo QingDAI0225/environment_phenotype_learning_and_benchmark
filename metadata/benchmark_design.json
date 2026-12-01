@@ -24,7 +24,7 @@
   },
   "model_seeds": {
     "evo2_abmil": "Training repeats use the same model and Optuna seeds. Each repeat draws a different training-read subset.",
-    "gmm_anchor": "At train_rep=r, GMM seed tuple is (20260819+r-1, 20260820+r-1, 20260821+r-1); r=1 matches the 2,000 baseline. The same tuple for a given r is used at every lower depth.",
+    "gmm_soft_assignment": "At train_rep=r, GMM seed tuple is (20260819+r-1, 20260820+r-1, 20260821+r-1); r=1 matches the 2,000 baseline. The same tuple for a given r is used at every lower depth.",
     "taxonomy_abmil": "Three seed indices 20260827/20260828/20260829; inner and outer training seed each adds (train_rep-1)*100000, and Optuna wave sampler adds train_rep-1. r=1 matches the 2,000 baseline.",
     "taxonomy_elastic_net": "Seed 1729 with fold offsets; train_rep r adds (r-1)*100000 for model fits; same r-specific seeds at all nine depths. max_iter=20000.",
     "taxonomy_xgb": "64 random candidate configurations from one default_rng(20260601), plus 2 reference trials. XGB fit seeds use 20260601 + fold offsets + (train_rep-1)*100000; same r-specific seeds at all nine depths."

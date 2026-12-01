@@ -33,7 +33,7 @@ def predict_full_depth(fold):
   model=TaxonAttentionMIL(len(v),int(c['embedding_dim']),int(c['attention_hidden_dim']),5,float(c['dropout']),str(c['attention_type']),str(c['classifier_head_type']),int(c['classifier_hidden_dim']))
   model.load_state_dict(ck['state_dict']);model.eval()
   ref=rows(src/'outer_predictions.tsv')
-  ont=[sample(r['sample_id'],r['true_label'],BASE/'taxonomy_training_matched_fullpluspfp_v1/reports_2000/reports'/f"{r['sample_id']}.k2000.r1.report.tsv") for r in ref]
+  ont=[sample(r['sample_id'],r['true_label'],BASE/'ont_taxonomy_matched_depth/reports_2000/reports'/f"{r['sample_id']}.k2000.r1.report.tsv") for r in ref]
   obs,_=predict(model,make_bags(ont,v),torch.device('cpu'))
   expected=np.array([[float(r[f'prob_{cl}']) for cl in CLASSES] for r in ref]);err=float(np.abs(obs-expected).max());errors.append(err)
   if err>5e-5:raise RuntimeError(f'Genus 2000 parity failed: {err}')

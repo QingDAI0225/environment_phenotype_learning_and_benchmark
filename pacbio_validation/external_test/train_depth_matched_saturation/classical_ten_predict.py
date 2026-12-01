@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay archived ONT outer refits, verify parity, and test PacBio subsets."""
+"""Fit the selected ONT taxonomy classifiers and predict the PacBio subsets."""
 from __future__ import annotations
 
 import argparse
@@ -20,7 +20,7 @@ PANEL = ROOT / "pacbio_validation/external_test"
 FIXED = PANEL / "test_time_saturation"
 OUT = ROOT / "pacbio_validation/external_test/train_depth_matched_saturation"
 ANALYSES = ROOT / "embedding_results/method_benchmark_data_20260503/analyses"
-SOURCE = ANALYSES / "environment_attention_optuna_expanded56_v2/embedding"
+SOURCE = ANALYSES / "ont_full_depth/embedding"
 CLASSES = ("Freshwater", "Gut", "Marine", "Soil", "Wastewater")
 TRAIN_ORDER = ("Gut", "Soil", "Marine", "Freshwater", "Wastewater")
 DEPTHS = (5, 10, 20, 50, 100, 300, 500, 1000, 1500, 2000)
@@ -71,8 +71,9 @@ def main() -> None:
     parser.add_argument("--depth", type=int, choices=DEPTHS, required=True)
     parser.add_argument("--fold", type=int, choices=range(1, 7), required=True)
     parser.add_argument("--train-rep", type=int, choices=range(1,11), required=True)
+    parser.add_argument("--run-index", type=Path, help="Index used to train the ONT taxonomy fold")
     args = parser.parse_args()
-    root = ANALYSES / "taxonomy_training_matched_fullpluspfp_v1"
+    root = ANALYSES / "ont_taxonomy_matched_depth"
     sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "taxonomy/matched_depth_retrain"))
     from classical import fit_predict  # noqa: E402
     from common import kraken_counts, parse_report  # noqa: E402
@@ -97,8 +98,23 @@ def main() -> None:
     report_root = root / ("reports_2000" if args.depth==2000 else "reports_low9")
     train_raw, _ = kraken_counts(report_root, args.depth, outer_train, rank, range(args.train_rep, args.train_rep+1))
     test_raw, _ = kraken_counts(report_root, args.depth, outer_test, rank, range(1, 2))
-    index_path = next(Path(p) for p in marker["identity"]["inputs"] if p.endswith("core_run_index_subset.tsv"))
-    if sha(index_path)!=marker["identity"]["inputs"][str(index_path)]:raise RuntimeError("Run index changed")
+    inputs = marker["identity"]["inputs"]
+    if args.run_index is not None:
+        index_path = args.run_index
+    else:
+        candidates = []
+        for name in inputs:
+            path = Path(name)
+            if path.suffix == ".tsv" and path.is_file():
+                with path.open() as handle:
+                    fields = handle.readline().rstrip().split("\t")
+                if {"run_accession", "biosample_accession", "embedding_path_l20_frag4000"} <= set(fields):
+                    candidates.append(path)
+        if len(candidates) != 1:
+            raise ValueError("Pass the ONT training index with --run-index")
+        index_path = candidates[0]
+    if sha(index_path) not in inputs.values():
+        raise ValueError("Run index differs from the ONT training inputs")
     order={r["biosample_accession"]:i for i,r in enumerate(read_tsv(index_path))}
     train_order = sorted(outer_train,key=order.__getitem__)
     test_order = sorted(outer_test,key=order.__getitem__)

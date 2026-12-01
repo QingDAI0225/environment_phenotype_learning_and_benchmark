@@ -19,11 +19,11 @@ def write(name, rows, fields):
 
 
 weak = {(r['panel'], r['environment'], r['bioproject']): r
-        for r in read('weak_group_project_review.tsv')}
+        for r in read('project_eligibility_review.tsv')}
 extra = read('additional_metadata_exclusions.tsv')
 files = {(r['panel'], r['environment'], r['run']): r
          for r in read('file_identity_audit.tsv')}
-all_rows = read('canonical_candidates.tsv') + read('challenging_candidates.tsv')
+all_rows = read('typical_candidates.tsv') + read('challenging_candidates.tsv')
 assert len(all_rows) == len(files), 'File audit must cover every candidate run'
 
 reviewed = []
@@ -50,7 +50,7 @@ for row in all_rows:
 
 write('post_screen_all_decisions.tsv', reviewed, list(reviewed[0]))
 summary = []
-for panel in ('canonical', 'challenging'):
+for panel in ('typical', 'challenging'):
     kept = [r for r in reviewed if r['panel'] == panel and r['post_screen_decision'] != 'exclude']
     write(f'post_screen_{panel}_remaining.tsv', kept, list(kept[0]))
     for env in ('gut', 'marine', 'soil', 'wastewater'):

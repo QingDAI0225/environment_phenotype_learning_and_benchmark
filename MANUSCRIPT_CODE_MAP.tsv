@@ -1,17 +1,20 @@
 analysis	manuscript_location	entrypoint	frozen_reference
 Data curation and fragment sampling	Methods 4.1; Table S1	raw_read_preparation/sample_fixed_length_fragments_shift0_rc.py	metadata/core_samples_publication.tsv
-Evaluation splits and core scores	Methods 4.2; Fig. S1	evaluation/build_manuscript_results.py	results/tables/core_main_table_current.tsv
+Core prediction performance	Methods 4.2; Table 1	evaluation/export_table_1.py	results/tables/table_1.tsv
 Evo2 embeddings	Methods 4.3	embedding/embed_group.py	metadata/core_run_index_subset.tsv
-Evo2 ABMIL	Methods 4.3; Supplementary Methods S1.2; Table S6	evo2_abmil/embedding_depth_retrain/run.py	results/tables/core_main_table_current.tsv
-GMM soft assignment	Methods 4.3; Table S7	gmm_anchor/gmm_anchor_reproduction/run.py	results/tables/core_main_table_current.tsv
-K-means XGBoost	Methods 4.3; Table S8	kmeans_xgb/kmeans/run_nested_cv.py	results/tables/core_main_table_current.tsv
-K-means LDA	Methods 4.3; Table S9	kmeans_lda/lda/run_nested_cv.py	results/tables/core_main_table_current.tsv
-Taxonomy models	Methods 4.4; Supplementary Methods S1.1; Table S11	taxonomy/matched_depth_retrain/main_optuna.py	results/tables/core_main_table_current.tsv
+Evo2 ABMIL	Methods 4.3; Supplementary Methods S1.2; Table S6	evo2_abmil/embedding_depth_retrain/run.py	results/tables/core_model_scores.tsv
+GMM soft assignment	Methods 4.3; Table S7	gmm_soft_assignment/depth_models/run.py	results/tables/core_model_scores.tsv
+K-means XGBoost	Methods 4.3; Table S8	kmeans_xgb/kmeans/run_nested_cv.py	results/tables/core_model_scores.tsv
+K-means LDA	Methods 4.3; Table S9	kmeans_lda/lda/run_nested_cv.py	results/tables/core_model_scores.tsv
+Taxonomy models	Methods 4.4; Supplementary Methods S1.1; Table S11	taxonomy/matched_depth_retrain/main_optuna.py	results/tables/core_model_scores.tsv
 Read classification coverage	Methods 4.4; Fig. S2	figures/plot_classification_coverage.py	results/tables/kraken2_rank_classified_fraction_by_environment.tsv
-ONT depth-matched training and testing	Methods 4.5; Fig. 1A	evo2_abmil/embedding_depth_retrain/run_matched.py	results/ont_depth/matched_retraining_fragment_depth_saturation_current.tsv
-ONT reduced test depth	Methods 4.5; Fig. 1B	evaluation/test_time_saturation/aggregate.py	results/ont_depth/test_time_fragment_depth_saturation_current.tsv
+ONT depth-matched training and testing	Methods 4.5; Fig. 1A	evo2_abmil/embedding_depth_retrain/run_matched.py	results/ont_depth/depth_matched.tsv
+ONT reduced test depth	Methods 4.5; Fig. 1B	evaluation/test_time_saturation/aggregate.py	results/ont_depth/reduced_test_depth.tsv
 Within-taxon environment prediction	Methods 4.6; Supplementary Methods S2; Fig. 2A; Table S12	within_taxon/run.py	results/within_taxon/per_taxon_results.tsv
 Within-taxon joint permutations	Methods 4.6; Supplementary Methods S2; Fig. 2B,C	within_taxon/run.py	results/within_taxon/global_test.tsv
 Segment length analysis	Methods 4.7; Fig. 3	read_length_ablation/evaluate.py	read_length_ablation/results/evaluation/interaction_effects.tsv
 PacBio depth-matched testing	Methods 4.8; Supplementary Methods S3; Fig. 4A,B	pacbio_validation/external_test/train_depth_matched_saturation/aggregate_ten.py	pacbio_validation/external_test/results/matched_depth/summary.tsv
 PacBio reduced test depth	Methods 4.8; Supplementary Methods S3; Fig. 4C,D	pacbio_validation/external_test/test_time_saturation/evo2_members.py	pacbio_validation/external_test/results/test_time/summary.tsv
+ONT confusion matrices	Fig. S1	figures/plot_core_oof_confusion.py	results/tables/core_oof_confusion_matrices.tsv
+PacBio sample accessions	Table S15	pacbio_validation/external_test/build_evaluation_groups.py	pacbio_validation/external_test/metadata/samples_publication.tsv
+PacBio paired method comparisons	Tables S17 and S18	pacbio_validation/external_test/train_depth_matched_saturation/paired_method_comparisons.py	pacbio_validation/external_test/results/matched_depth/paired_method_comparisons.tsv

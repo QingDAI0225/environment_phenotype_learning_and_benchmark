@@ -15,7 +15,7 @@ For example, fit the 512-component PCA on the ONT reads and project the PacBio r
 ```bash
 analyses="$BENCHMARK_WORKSPACE/embedding_results/method_benchmark_data_20260503/analyses"
 python fullcore_refit/build_embedding_pca_cache.py \
-  --core-packed "$analyses/gmm_anchor_deterministic_v1/assets/packed" \
+  --core-packed "$analyses/ont_gmm_full_depth/assets/packed" \
   --panel-packed "$BENCHMARK_WORKSPACE/pacbio_validation/external_test/packed_panel" \
   --pca-dim 512 --out-dir "$BENCHMARK_WORKSPACE/fullcore_models/embedding_pca_cache"
 ```

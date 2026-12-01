@@ -11,7 +11,7 @@ from common import fullcore_root, FIXED_SEEDS, sha256_file, write_json, write_ts
 PROJECT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[3])))
 DATA = PROJECT / "embedding_results/method_benchmark_data_20260503/analyses"
 OUT = fullcore_root(PROJECT) / "inputs"
-XGB = DATA / "taxonomy_training_matched_fullpluspfp_v1/results/xgb"
+XGB = DATA / "ont_taxonomy_matched_depth/results/xgb"
 ENET = DATA / "ont_taxonomy_full_depth/elastic_net"
 
 

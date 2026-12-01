@@ -10,7 +10,7 @@
   "uncertainty": "external BioProject sampling conditional on the fitted ONT models and frozen read subsets",
   "singleton_strata_limitation": "Between-project variability is not identifiable for environment signatures represented by a single BioProject; that project is retained in every draw.",
   "panels": {
-    "canonical": {
+    "typical": {
       "n_samples": 48,
       "n_projects": 32,
       "projects": [
@@ -422,10 +422,10 @@
       ]
     }
   },
-  "sample_metadata_sha256": "64b1a72d497b8db46694f00000266cec2907c3039437cb07ed4ef61df970c313",
-  "evaluation_groups_sha256": "688ee8ee90168b5edeb9da64777281fd979214b557f9f36e0d450d9cdedf234e",
-  "predictions_sha256": "4fa9a02f3e01fdeaeea8c94485e9fed042976d7018fd75ad84570763175aaa6f",
-  "confidence_intervals_sha256": "66300ab0f9e2100ce20d8eedbb1a50ada656132ff5c3420aab817a902da5804e",
-  "bootstrap_weights_sha256": "ca2f5c14f7b567a66895eef746c72294f28491b61a078a2a8a9c6a29c999330e",
-  "script_sha256": "6c49779ee5e463b6a61f84b7b752ed1264593434a9bff146548e5f3efe487872"
+  "sample_metadata_sha256": "a76c5dcbb4579770a3a2d8623adc15d0dde89a16f6726e24491691131a3e07e5",
+  "evaluation_groups_sha256": "094e8f3e9456b0b30c33d02493c3bbad44590cc7cc1e58904ecdbcc5d432aff7",
+  "predictions_sha256": "aa2473508e2baad8ad172ff2f21aad855b8f95e3acdf7625f313445af4197882",
+  "confidence_intervals_sha256": "450b800bb04efab8e47b9293d8a248681fdbdf286ce3bc2280b0a8804b90fce4",
+  "bootstrap_weights_sha256": "9ba154014ed698eadea0aa4e003c5e6c2f2860383b808dc641b92cab770694ea",
+  "script_sha256": "829d2366d42589d10f3a8aeec1cd71e42aaccb0a53259bc6a2cf48a47ae8770e"
 }

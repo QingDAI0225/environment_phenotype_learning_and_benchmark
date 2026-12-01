@@ -1,7 +1,7 @@
 panel	environment	decision	biosamples	bioprojects
-canonical	soil	accept	4	3
-canonical	soil	unresolved	3	3
-canonical	soil	exclude	2	2
+typical	soil	accept	4	3
+typical	soil	unresolved	3	3
+typical	soil	exclude	2	2
 challenging	wastewater	accept	19	11
 challenging	wastewater	unresolved	2	1
 challenging	wastewater	exclude	4	2

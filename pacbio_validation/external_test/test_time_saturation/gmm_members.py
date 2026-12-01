@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply frozen ONT anchor-allocation members to PacBio read subsets."""
+"""Apply ONT GMM soft assignment models to PacBio read subsets."""
 from __future__ import annotations
 
 import argparse
@@ -12,8 +12,8 @@ import numpy as np
 
 ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[5])))
 CODE = Path(__file__).resolve().parents[3]
-sys.path[:0] = [str(CODE / "fullcore_refit"), str(CODE / "gmm_anchor/shared"),
-                str(CODE / "gmm_anchor/anchor_allocation")]
+sys.path[:0] = [str(CODE / "fullcore_refit"), str(CODE / "gmm_soft_assignment/shared"),
+                str(CODE / "gmm_soft_assignment/mixture_model")]
 from common import fullcore_root, ENVIRONMENTS, read_tsv, sha256_file, write_json, write_tsv  # noqa: E402
 from run_nested_cv import downstream_probabilities  # noqa: E402
 
@@ -30,7 +30,7 @@ def main():
         raise ValueError(args.task_id)
     fold, seed = divmod(args.task_id - 1, 3)
     member = f"member_fold{fold + 1:02d}_seed{seed + 1:02d}"
-    source = MODELS / "gmm_anchor/members" / member
+    source = MODELS / "gmm_soft_assignment/members" / member
     model_path = source / "model.pkl"
     if sha256_file(model_path) != json.loads((source / "COMPLETE.json").read_text())["model_sha256"]:
         raise RuntimeError("Frozen GMM model changed")
@@ -53,7 +53,7 @@ def main():
     if subset_samples != [row["biosample_accession"] for row in samples]:
         raise RuntimeError("GMM PCA row order differs from shared subsets")
     responsibilities = [fitted["gmm"].predict_proba(np.asarray(sample)) for sample in matrix]
-    output = OUT / "gmm_anchor/members" / member
+    output = OUT / "gmm_soft_assignment/members" / member
     output.mkdir(parents=True, exist_ok=True)
     result = []
     for condition, (depth, replicate) in enumerate(zip(depths, replicates, strict=True)):
@@ -61,9 +61,9 @@ def main():
                                 for index, r in enumerate(responsibilities)])
         probabilities = downstream_probabilities(fitted["transform"], fitted["classifier"], membership)
         for sample, prob in zip(samples, probabilities, strict=True):
-            result.append({"method": "gmm_anchor", "member": member,
+            result.append({"method": "gmm_soft_assignment", "member": member,
                 "depth": depth, "replicate": replicate, "biosample_accession": sample["biosample_accession"],
-                "panel": sample["panel"], "true_label": sample["environment"],
+                "source_panel": sample["source_panel"], "true_label": sample["environment"],
                 **{f"prob_{label}": float(value) for label, value in zip(ENVIRONMENTS, prob, strict=True)}})
     write_tsv(output / "predictions.tsv", result)
     write_json(output / "COMPLETE.json", {"source_model_sha256": sha256_file(model_path),

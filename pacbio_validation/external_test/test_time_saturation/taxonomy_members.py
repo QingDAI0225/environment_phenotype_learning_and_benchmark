@@ -94,10 +94,12 @@ def main():
     source = MODELS / args.method / "members" / member
     target = OUT / args.method / "members" / member
     target.mkdir(parents=True, exist_ok=True)
-    prepared = json.loads((OUT / "PREPARED.json").read_text())
+    prepared = json.loads((OUT / "TAXONOMY_PREPARED.json").read_text())
+    if prepared["subset_indices_sha256"] != sha256_file(OUT / "subset_indices.npz"):
+        raise ValueError("Taxonomy counts differ from the selected read subsets")
     if prepared["taxonomy_counts_sha256"] != sha256_file(OUT / "taxonomy_counts.jsonl.gz"):
         raise RuntimeError("Frozen rank counts changed")
-    metadata = sorted(read_tsv(PANEL / "taxonomy/kraken2_frag4000_biosample_manifest.tsv"),
+    metadata = sorted(read_tsv(PANEL / "fragment_manifest.tsv"),
                       key=lambda row: (row["environment"], row["benchmark_project_id"], row["biosample_accession"]))
     if not metadata or len({r["biosample_accession"] for r in metadata}) != len(metadata):
         raise RuntimeError("Unexpected PacBio panel size")
@@ -135,7 +137,7 @@ def main():
             for row, values in zip(metadata, probabilities, strict=True):
                 result.append({"method": args.method, "member": member, "depth": depth,
                     "replicate": rep, "biosample_accession": row["biosample_accession"],
-                    "panel": row["panel"], "true_label": row["environment"],
+                    "source_panel": row["source_panel"], "true_label": row["environment"],
                     **{f"prob_{label}": float(value) for label, value in zip(ENVIRONMENTS, values, strict=True)}})
     write_tsv(target / "predictions.tsv", result)
     write_json(target / "COMPLETE.json", {"source_model": str(source_model),

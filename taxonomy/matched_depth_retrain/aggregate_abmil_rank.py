@@ -14,7 +14,7 @@ from sklearn.metrics import f1_score
 
 PROJECT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[4])))
 ANALYSES = PROJECT / "embedding_results/method_benchmark_data_20260503/analyses"
-RESULTS = ANALYSES / "taxonomy_training_matched_fullpluspfp_v1/results/taxonomy_abmil"
+RESULTS = ANALYSES / "ont_taxonomy_matched_depth/results/taxonomy_abmil"
 PINNED = ANALYSES / "ont_taxonomy_full_depth/abmil"
 SUBSETS = ANALYSES / "ont_read_subsets/subsets_nine.tsv"
 DEPTHS = (5, 10, 20, 50, 100, 300, 500, 1000, 1500)

@@ -36,7 +36,7 @@ OVERRIDE = {
     'PRJEB85938': ('unresolved', 'Sewage sludge source plausible; generic FASTQ does not distinguish PacBio CCS from polymerase reads.', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12853721/'),
     'PRJDB10427': ('exclude', 'BioProject describes cultured antimicrobial-resistant bacterial isolates, not direct community metagenomes.', 'https://www.ncbi.nlm.nih.gov/bioproject/PRJDB10427'),
     'PRJDB13037': ('unresolved', 'Activated-sludge source, but generic reads lack CCS/HiFi identity.', ''),
-    'PRJNA1122930': ('exclude', 'DNA stable-isotope-probing fractions are experimentally selected, not direct canonical mixed liquor.', 'https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1122930'),
+    'PRJNA1122930': ('exclude', 'DNA stable-isotope-probing fractions are experimentally selected, not direct typical mixed liquor.', 'https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1122930'),
     'PRJNA1508251': ('unresolved', 'Original filenames identify HiFi, but ENA supplies no public FASTQ to verify 2,000 reads >=4 kb per sample.', ''),
     'PRJEB111923': ('unresolved', 'Wastewater samples include 48-hour incubations; direct untreated-community source and phage enrichment are not resolved.', ''),
     'PRJNA1405957': ('unresolved', 'Red panda fecal source; no public ENA FASTQ for individual length validation and no CCS filename.', ''),
@@ -67,7 +67,7 @@ PAPER_CCS = {
     'PRJEB67368': 'https://doi.org/10.1038/s41467-025-56203-3',
 }
 
-candidate = read('post_screen_canonical_remaining.tsv') + read('post_screen_challenging_remaining.tsv')
+candidate = read('post_screen_typical_remaining.tsv') + read('post_screen_challenging_remaining.tsv')
 read_checks = {r['run']: r for r in read('all_four_environment_read_audit.tsv')}
 papers = {r['bioproject']: r for r in read('all_candidate_publication_search.tsv')}
 deep = {(r['panel'], r['environment'], r['run']): r for r in read('deep_review_samples.tsv')}
@@ -85,8 +85,8 @@ for row in candidate:
     marker = ('/ccs' in run['first_header'].lower() or
               row['file_identity_evidence'] == 'filename_hifi_or_ccs' or
               project in PAPER_CCS)
-    if row['panel'] == 'canonical' and row['environment'] == 'freshwater':
-        decision, reason = 'excluded', 'Canonical freshwater intentionally left empty by the agreed panel definition.'
+    if row['panel'] == 'typical' and row['environment'] == 'freshwater':
+        decision, reason = 'excluded', 'Typical freshwater intentionally left empty by the agreed panel definition.'
     elif key in deep:
         decision = {'accept': 'confirmed', 'exclude': 'excluded', 'unresolved': 'unresolved'}[deep[key]['decision']]
         reason = deep[key]['evidence_note']
@@ -129,7 +129,7 @@ for status, name in [('confirmed', 'final_confirmed_samples.tsv'),
                      ('unresolved', 'final_unresolved_samples.tsv'),
                      ('excluded', 'final_excluded_samples.tsv')]:
     write(name, [r for r in results if r['decision'] == status], fields)
-for panel in ('canonical', 'challenging'):
+for panel in ('typical', 'challenging'):
     write(f'final_{panel}.tsv',
           [r for r in results if r['decision'] == 'confirmed' and r['panel'] == panel], fields)
 
@@ -137,7 +137,7 @@ groups = defaultdict(list)
 for row in results:
     groups[(row['panel'], row['environment'])].append(row)
 summary = []
-for panel in ('canonical', 'challenging'):
+for panel in ('typical', 'challenging'):
     for env in ('freshwater', 'gut', 'marine', 'soil', 'wastewater'):
         group = groups[(panel, env)]
         line = {'panel': panel, 'environment': env}

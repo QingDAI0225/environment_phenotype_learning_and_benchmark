@@ -20,6 +20,6 @@ export PYTHONNOUSERSITE=1 TORCH_DISABLE_DYNAMO=1
 export PYTHONPATH="$ROOT/reference_source/shared:$ROOT/reference_source/attention_mil:$ROOT/reference_source/environment_attention_optuna"
 exec "$ENV_PATH/bin/python" "$ROOT/embedding_depth_retrain/aggregate_ablation_matched.py" \
   --method "$METHOD" \
-  --units-root "$BASE/ont_evo2_depth/ablation_matched_10_train_v1" \
+  --units-root "$BASE/ont_evo2_depth/matched_controls" \
   --source-root "$BASE/ont_evo2_depth/matched_10_train" \
-  --out-dir "$BASE/ont_evo2_depth/ablation_matched_10_train_v1/aggregate"
+  --out-dir "$BASE/ont_evo2_depth/matched_controls/aggregate"

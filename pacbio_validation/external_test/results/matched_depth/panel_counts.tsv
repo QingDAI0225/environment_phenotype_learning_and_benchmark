@@ -1,4 +1,4 @@
-environment	canonical_biosamples	canonical_bioprojects	challenging_biosamples	challenging_bioprojects
+environment	typical_biosamples	typical_bioprojects	challenging_biosamples	challenging_bioprojects
 gut	21	12	20	16
 marine	19	17	21	5
 soil	5	3	20	19

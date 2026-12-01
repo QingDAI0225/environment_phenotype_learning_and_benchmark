@@ -1,68 +1,68 @@
 biosample	run	bioproject	environment	source_panel	evaluation_panel	specimen_type	sample_title	isolation_source
-SAMD00154044	DRR520503	PRJDB17221	gut	canonical	canonical	not_wastewater		
-SAMD00154081	DRR520504	PRJDB17221	gut	canonical	canonical	not_wastewater		
-SAMEA12616356	ERR8157883	PRJEB50473	gut	canonical	canonical	not_wastewater	human gut metagenome	
-SAMEA118767328	ERR15289675	PRJEB88618	gut	canonical	canonical	not_wastewater	Human Gut	
-SAMEA118581495	ERR15479332	PRJEB90666	gut	canonical	canonical	not_wastewater	23BR135s1	
-SAMEA118581496	ERR15479331	PRJEB90666	gut	canonical	canonical	not_wastewater	23BR140s1	
-SAMEA118581497	ERR15479329	PRJEB90666	gut	canonical	canonical	not_wastewater	22BR809s1	
-SAMN38817337	SRR27281031	PRJNA1052403	gut	canonical	canonical	not_wastewater		feces
-SAMN38817356	SRR27281029	PRJNA1052403	gut	canonical	canonical	not_wastewater		feces
-SAMN46410701	SRR32170769	PRJNA1207694	gut	canonical	canonical	not_wastewater	Infant 2 T2	stool sample
-SAMN46410702	SRR32170768	PRJNA1207694	gut	canonical	canonical	not_wastewater	Infant 2 T3	stool sample
-SAMN46410707	SRR32170779	PRJNA1207694	gut	canonical	canonical	not_wastewater	HP_xy001	stool sample
-SAMN56788540	SRR37880796	PRJNA1445377	gut	canonical	canonical	not_wastewater	Human donor feces metagenome	human donor feces
-SAMN62375819	SRR40145764	PRJNA1512081	gut	canonical	canonical	not_wastewater	MI_3	feces
-SAMN62375820	SRR40145756	PRJNA1512081	gut	canonical	canonical	not_wastewater	MI_4	feces
-SAMN62375821	SRR40145755	PRJNA1512081	gut	canonical	canonical	not_wastewater	MI_5	feces
-SAMN20775162	SRR15489016	PRJNA754443	gut	canonical	canonical	not_wastewater		
-SAMN20775167	SRR15489010	PRJNA754443	gut	canonical	canonical	not_wastewater		
-SAMN25050908	SRR17687125	PRJNA798244	gut	canonical	canonical	not_wastewater	PacBio HiFi sequencing on a fecal sample of a healthy Korean omnivore volunteer with Sequel II platform	
-SAMN31445146	SRR22042376	PRJNA893826	gut	canonical	canonical	not_wastewater	bc1017_PacBio_LI	feces
-SAMD00271742	DRR267102	PRJDB11069	marine	canonical	canonical	not_wastewater	marine water sample collected from 5m depth at CM1 site	
-SAMEA6002362	ERR16662440	PRJEB107967	marine	canonical	canonical	not_wastewater	TARA_SAMPLE_20161001T1654Z_OA058-I00-S00-C000_O-SRF_MICROB_SEQ-S20_R02_OA-0002189	
-SAMEA14431081	ERR9769276	PRJEB52999	marine	canonical	canonical	not_wastewater	2020-03-10_0.2μm	
-SAMEA114493751	ERR12120029	PRJEB66156	marine	canonical	challenging	not_wastewater	HER19_SLC_50 surface seawater sample	
-SAMEA115359318	ERR12716959	PRJEB71397	marine	canonical	canonical	not_wastewater	SO245-06-20m	
-SAMEA115359321	ERR12716960	PRJEB71397	marine	canonical	canonical	not_wastewater	SO245-08-20m	
-SAMN40517306	SRR28395889	PRJNA1088973	marine	canonical	canonical	not_wastewater	Med-OCT2021-75m-CCS	
-SAMN45945053	SRR31805821	PRJNA1201851	marine	canonical	canonical	not_wastewater	Surface ocean microbial communities from the Hawaii Diel Sampling (HaDS)	
-SAMN46724718	SRR32280818	PRJNA1220790	marine	canonical	canonical	not_wastewater	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_191002.NPB	Coastal surface water
-SAMN46724802	SRR32280804	PRJNA1220791	marine	canonical	canonical	not_wastewater	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_190717.NPB	Coastal surface water
-SAMN46724772	SRR32280803	PRJNA1220797	marine	canonical	canonical	not_wastewater	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_110112.NPB	Coastal surface water
-SAMN46724779	SRR32280806	PRJNA1220803	marine	canonical	canonical	not_wastewater	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_120718.NP1	Coastal surface water
-SAMN46724738	SRR32280801	PRJNA1220805	marine	canonical	canonical	not_wastewater	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_190410.NPB	Coastal surface water
-SAMN46724638	SRR32280797	PRJNA1220921	marine	canonical	canonical	not_wastewater	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_110427.NPB	Coastal surface water
-SAMN46725100	SRR32280805	PRJNA1220941	marine	canonical	canonical	not_wastewater	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_111019.NPB	Coastal surface water
-SAMN46724652	SRR32280800	PRJNA1220977	marine	canonical	canonical	not_wastewater	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_200108.NPB	Coastal surface water
-SAMN48507310	SRR33572886	PRJNA1263017	marine	canonical	canonical	not_wastewater		Surface seawater
-SAMN49011031	SRR34002084	PRJNA1275043	marine	canonical	canonical	not_wastewater	Seawater microbial communities from Station ALOHA in the North Pacific Subtropical Gyre (NPSG), Pacific Ocean - ChrysoV_050419_NPSG	oceanic water
-SAMN29384517	SRR19888800	PRJNA853328	marine	canonical	canonical	not_wastewater		
-SAMN29384519	SRR19888798	PRJNA853328	marine	canonical	canonical	not_wastewater		
-SAMEA122182859	ERR17228980	PRJEB108436	soil	canonical	canonical	not_wastewater	Organic sample shotgun genomics	
-SAMEA122182860	ERR17228981	PRJEB108436	soil	canonical	canonical	not_wastewater	Mineral1 sample shotgun genomics	
-SAMEA118770165	ERR15289804	PRJEB88618	soil	canonical	canonical	not_wastewater	Soil	
-SAMEA120139550	ERR15660930	PRJEB97182	soil	canonical	canonical	not_wastewater	Salade_Interrang	
-SAMN37864924	SRR26424858	PRJNA1029199	wastewater	canonical	excluded	activated_sludge	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2019-10-09_SampleA	wastewater activated sludge
-SAMN37864931	SRR26424707	PRJNA1029200	wastewater	canonical	excluded	activated_sludge	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2019-10-23_SampleA	wastewater activated sludge
-SAMN37864935	SRR26425191	PRJNA1029205	wastewater	canonical	challenging	activated_sludge	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2021-01-27_SampleA	sludge collected from a pilot-scale biological nutrient removal reactor
-SAMN37864937	SRR26425193	PRJNA1029208	wastewater	canonical	excluded	activated_sludge	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2021-06-24_SampleB	wastewater activated sludge
-SAMN37864951	SRR26425195	PRJNA1029209	wastewater	canonical	excluded	activated_sludge	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2021-08-26_SampleA	wastewater activated sludge
-SAMN37864946	SRR26425194	PRJNA1029211	wastewater	canonical	excluded	activated_sludge	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2021-10-05_SampleB	sludge collected from a pilot-scale biological nutrient removal reactor
-SAMN37864934	SRR26425197	PRJNA1029214	wastewater	canonical	challenging	activated_sludge	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2020-02-12_SampleA	sludge collected from a pilot-scale biological nutrient removal reactor
-SAMN37864947	SRR26425196	PRJNA1029215	wastewater	canonical	excluded	activated_sludge	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2020-02-12_SampleB	sludge collected from a pilot-scale biological nutrient removal reactor
-SAMN37864939	SRR26424693	PRJNA1029216	wastewater	canonical	excluded	activated_sludge	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2020-07-02_SampleA	sludge collected from a pilot-scale biological nutrient removal reactor
-SAMN37864954	SRR26424692	PRJNA1029217	wastewater	canonical	excluded	activated_sludge	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2020-07-02_SampleB	wastewater activated sludge
-SAMN37864923	SRR26424593	PRJNA1029218	wastewater	canonical	excluded	activated_sludge	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2021-01-20_SampleA	wastewater activated sludge
-SAMN37864945	SRR26424591	PRJNA1029219	wastewater	canonical	excluded	activated_sludge	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2021-01-20_SampleB	sludge collected from a pilot-scale biological nutrient removal reactor
-SAMN37864928	SRR26424561	PRJNA1029220	wastewater	canonical	excluded	activated_sludge	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2021-07-01_SampleA	wastewater activated sludge
-SAMN37864927	SRR26424592	PRJNA1029222	wastewater	canonical	excluded	activated_sludge	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2021-08-19_SampleA	sludge collected from a pilot-scale biological nutrient removal reactor
-SAMN37864949	SRR26424594	PRJNA1029224	wastewater	canonical	challenging	activated_sludge	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2021-10-20_SampleA	sludge collected from a pilot-scale biological nutrient removal reactor
-SAMN43497300	SRR30545108	PRJNA1156690	wastewater	canonical	excluded	pilot_plant_material_unspecified		wastewater
-SAMN43497301	SRR30545107	PRJNA1156690	wastewater	canonical	excluded	pilot_plant_material_unspecified		wastewater
-SAMN43497302	SRR30545106	PRJNA1156690	wastewater	canonical	excluded	pilot_plant_material_unspecified		wastewater
-SAMN51796248	SRR35571892	PRJNA1333415	wastewater	canonical	excluded	pilot_plant_material_unspecified		wastewater
-SAMN51796249	SRR35571891	PRJNA1333415	wastewater	canonical	excluded	pilot_plant_material_unspecified		wastewater
+SAMD00154044	DRR520503	PRJDB17221	gut	typical	typical	not_wastewater		
+SAMD00154081	DRR520504	PRJDB17221	gut	typical	typical	not_wastewater		
+SAMEA12616356	ERR8157883	PRJEB50473	gut	typical	typical	not_wastewater	human gut metagenome	
+SAMEA118767328	ERR15289675	PRJEB88618	gut	typical	typical	not_wastewater	Human Gut	
+SAMEA118581495	ERR15479332	PRJEB90666	gut	typical	typical	not_wastewater	23BR135s1	
+SAMEA118581496	ERR15479331	PRJEB90666	gut	typical	typical	not_wastewater	23BR140s1	
+SAMEA118581497	ERR15479329	PRJEB90666	gut	typical	typical	not_wastewater	22BR809s1	
+SAMN38817337	SRR27281031	PRJNA1052403	gut	typical	typical	not_wastewater		feces
+SAMN38817356	SRR27281029	PRJNA1052403	gut	typical	typical	not_wastewater		feces
+SAMN46410701	SRR32170769	PRJNA1207694	gut	typical	typical	not_wastewater	Infant 2 T2	stool sample
+SAMN46410702	SRR32170768	PRJNA1207694	gut	typical	typical	not_wastewater	Infant 2 T3	stool sample
+SAMN46410707	SRR32170779	PRJNA1207694	gut	typical	typical	not_wastewater	HP_xy001	stool sample
+SAMN56788540	SRR37880796	PRJNA1445377	gut	typical	typical	not_wastewater	Human donor feces metagenome	human donor feces
+SAMN62375819	SRR40145764	PRJNA1512081	gut	typical	typical	not_wastewater	MI_3	feces
+SAMN62375820	SRR40145756	PRJNA1512081	gut	typical	typical	not_wastewater	MI_4	feces
+SAMN62375821	SRR40145755	PRJNA1512081	gut	typical	typical	not_wastewater	MI_5	feces
+SAMN20775162	SRR15489016	PRJNA754443	gut	typical	typical	not_wastewater		
+SAMN20775167	SRR15489010	PRJNA754443	gut	typical	typical	not_wastewater		
+SAMN25050908	SRR17687125	PRJNA798244	gut	typical	typical	not_wastewater	PacBio HiFi sequencing on a fecal sample of a healthy Korean omnivore volunteer with Sequel II platform	
+SAMN31445146	SRR22042376	PRJNA893826	gut	typical	typical	not_wastewater	bc1017_PacBio_LI	feces
+SAMD00271742	DRR267102	PRJDB11069	marine	typical	typical	not_wastewater	marine water sample collected from 5m depth at CM1 site	
+SAMEA6002362	ERR16662440	PRJEB107967	marine	typical	typical	not_wastewater	TARA_SAMPLE_20161001T1654Z_OA058-I00-S00-C000_O-SRF_MICROB_SEQ-S20_R02_OA-0002189	
+SAMEA14431081	ERR9769276	PRJEB52999	marine	typical	typical	not_wastewater	2020-03-10_0.2μm	
+SAMEA114493751	ERR12120029	PRJEB66156	marine	typical	challenging	not_wastewater	HER19_SLC_50 surface seawater sample	
+SAMEA115359318	ERR12716959	PRJEB71397	marine	typical	typical	not_wastewater	SO245-06-20m	
+SAMEA115359321	ERR12716960	PRJEB71397	marine	typical	typical	not_wastewater	SO245-08-20m	
+SAMN40517306	SRR28395889	PRJNA1088973	marine	typical	typical	not_wastewater	Med-OCT2021-75m-CCS	
+SAMN45945053	SRR31805821	PRJNA1201851	marine	typical	typical	not_wastewater	Surface ocean microbial communities from the Hawaii Diel Sampling (HaDS)	
+SAMN46724718	SRR32280818	PRJNA1220790	marine	typical	typical	not_wastewater	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_191002.NPB	Coastal surface water
+SAMN46724802	SRR32280804	PRJNA1220791	marine	typical	typical	not_wastewater	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_190717.NPB	Coastal surface water
+SAMN46724772	SRR32280803	PRJNA1220797	marine	typical	typical	not_wastewater	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_110112.NPB	Coastal surface water
+SAMN46724779	SRR32280806	PRJNA1220803	marine	typical	typical	not_wastewater	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_120718.NP1	Coastal surface water
+SAMN46724738	SRR32280801	PRJNA1220805	marine	typical	typical	not_wastewater	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_190410.NPB	Coastal surface water
+SAMN46724638	SRR32280797	PRJNA1220921	marine	typical	typical	not_wastewater	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_110427.NPB	Coastal surface water
+SAMN46725100	SRR32280805	PRJNA1220941	marine	typical	typical	not_wastewater	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_111019.NPB	Coastal surface water
+SAMN46724652	SRR32280800	PRJNA1220977	marine	typical	typical	not_wastewater	Seawater microbial communities from Southern California Bight, CA, United States - Newport_PBmetag_200108.NPB	Coastal surface water
+SAMN48507310	SRR33572886	PRJNA1263017	marine	typical	typical	not_wastewater		Surface seawater
+SAMN49011031	SRR34002084	PRJNA1275043	marine	typical	typical	not_wastewater	Seawater microbial communities from Station ALOHA in the North Pacific Subtropical Gyre (NPSG), Pacific Ocean - ChrysoV_050419_NPSG	oceanic water
+SAMN29384517	SRR19888800	PRJNA853328	marine	typical	typical	not_wastewater		
+SAMN29384519	SRR19888798	PRJNA853328	marine	typical	typical	not_wastewater		
+SAMEA122182859	ERR17228980	PRJEB108436	soil	typical	typical	not_wastewater	Organic sample shotgun genomics	
+SAMEA122182860	ERR17228981	PRJEB108436	soil	typical	typical	not_wastewater	Mineral1 sample shotgun genomics	
+SAMEA118770165	ERR15289804	PRJEB88618	soil	typical	typical	not_wastewater	Soil	
+SAMEA120139550	ERR15660930	PRJEB97182	soil	typical	typical	not_wastewater	Salade_Interrang	
+SAMN37864924	SRR26424858	PRJNA1029199	wastewater	typical	excluded	activated_sludge	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2019-10-09_SampleA	wastewater activated sludge
+SAMN37864931	SRR26424707	PRJNA1029200	wastewater	typical	excluded	activated_sludge	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2019-10-23_SampleA	wastewater activated sludge
+SAMN37864935	SRR26425191	PRJNA1029205	wastewater	typical	challenging	activated_sludge	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2021-01-27_SampleA	sludge collected from a pilot-scale biological nutrient removal reactor
+SAMN37864937	SRR26425193	PRJNA1029208	wastewater	typical	excluded	activated_sludge	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2021-06-24_SampleB	wastewater activated sludge
+SAMN37864951	SRR26425195	PRJNA1029209	wastewater	typical	excluded	activated_sludge	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2021-08-26_SampleA	wastewater activated sludge
+SAMN37864946	SRR26425194	PRJNA1029211	wastewater	typical	excluded	activated_sludge	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2021-10-05_SampleB	sludge collected from a pilot-scale biological nutrient removal reactor
+SAMN37864934	SRR26425197	PRJNA1029214	wastewater	typical	challenging	activated_sludge	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2020-02-12_SampleA	sludge collected from a pilot-scale biological nutrient removal reactor
+SAMN37864947	SRR26425196	PRJNA1029215	wastewater	typical	excluded	activated_sludge	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2020-02-12_SampleB	sludge collected from a pilot-scale biological nutrient removal reactor
+SAMN37864939	SRR26424693	PRJNA1029216	wastewater	typical	excluded	activated_sludge	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2020-07-02_SampleA	sludge collected from a pilot-scale biological nutrient removal reactor
+SAMN37864954	SRR26424692	PRJNA1029217	wastewater	typical	excluded	activated_sludge	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2020-07-02_SampleB	wastewater activated sludge
+SAMN37864923	SRR26424593	PRJNA1029218	wastewater	typical	excluded	activated_sludge	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2021-01-20_SampleA	wastewater activated sludge
+SAMN37864945	SRR26424591	PRJNA1029219	wastewater	typical	excluded	activated_sludge	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2021-01-20_SampleB	sludge collected from a pilot-scale biological nutrient removal reactor
+SAMN37864928	SRR26424561	PRJNA1029220	wastewater	typical	excluded	activated_sludge	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2021-07-01_SampleA	wastewater activated sludge
+SAMN37864927	SRR26424592	PRJNA1029222	wastewater	typical	excluded	activated_sludge	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2021-08-19_SampleA	sludge collected from a pilot-scale biological nutrient removal reactor
+SAMN37864949	SRR26424594	PRJNA1029224	wastewater	typical	challenging	activated_sludge	Activated sludge microbial communities from bioreactor in WWTP, Madison, WI, USA - RS_2021-10-20_SampleA	sludge collected from a pilot-scale biological nutrient removal reactor
+SAMN43497300	SRR30545108	PRJNA1156690	wastewater	typical	excluded	pilot_plant_material_unspecified		wastewater
+SAMN43497301	SRR30545107	PRJNA1156690	wastewater	typical	excluded	pilot_plant_material_unspecified		wastewater
+SAMN43497302	SRR30545106	PRJNA1156690	wastewater	typical	excluded	pilot_plant_material_unspecified		wastewater
+SAMN51796248	SRR35571892	PRJNA1333415	wastewater	typical	excluded	pilot_plant_material_unspecified		wastewater
+SAMN51796249	SRR35571891	PRJNA1333415	wastewater	typical	excluded	pilot_plant_material_unspecified		wastewater
 SAMN55638432	SRR37290268	PRJNA1425911	freshwater	challenging	challenging	not_wastewater		Wetland: Water
 SAMN55638433	SRR37290267	PRJNA1425911	freshwater	challenging	challenging	not_wastewater		Wetland: Water
 SAMN55638434	SRR37290266	PRJNA1425911	freshwater	challenging	challenging	not_wastewater		Wetland: Water
@@ -85,7 +85,7 @@ SAMN52639453	SRR35949622	PRJNA1343987	gut	challenging	challenging	not_wastewater
 SAMN55414495	SRR37275304	PRJNA1425444	gut	challenging	challenging	not_wastewater		hindgut
 SAMN56788538	SRR37880802	PRJNA1445377	gut	challenging	challenging	not_wastewater	Cattle gut metagenome	cattle feces
 SAMN56788539	SRR37880799	PRJNA1445377	gut	challenging	challenging	not_wastewater	Pig gut metagenome	pig feces
-SAMN61046828	SRR39275277	PRJNA1480958	gut	challenging	canonical	not_wastewater	post-FMT1	Human Gut
+SAMN61046828	SRR39275277	PRJNA1480958	gut	challenging	typical	not_wastewater	post-FMT1	Human Gut
 SAMN13561983	SRR10963010	PRJNA595610	gut	challenging	challenging	not_wastewater	Sheep fecal metagenome sample from parasite-infected wether	fecal material
 SAMN29146368	SRR19683891	PRJNA748109	gut	challenging	challenging	not_wastewater		Chicken Duodenum
 SAMEA7670921	ERR4920901	PRJEB41592	marine	challenging	challenging	not_wastewater	Seawater sample from 12 m depth, Fram Strait	
@@ -108,7 +108,7 @@ SAMEA114492598	ERR12117684	PRJEB67368	marine	challenging	challenging	not_wastewa
 SAMEA114492620	ERR12117706	PRJEB67368	marine	challenging	challenging	not_wastewater	FRAM_RAS_F4_08_1819_4 seawater sample	
 SAMEA114492626	ERR12117712	PRJEB67368	marine	challenging	challenging	not_wastewater	FRAM_RAS_F4_10_1920_1 seawater sample	
 SAMEA114492631	ERR12117717	PRJEB67368	marine	challenging	challenging	not_wastewater	FRAM_RAS_F4_12_2016_1 seawater sample	
-SAMEA122182863	ERR17228984	PRJEB108436	soil	challenging	canonical	not_wastewater	Litter, organic and mineral1 pool shotgun genomics	
+SAMEA122182863	ERR17228984	PRJEB108436	soil	challenging	typical	not_wastewater	Litter, organic and mineral1 pool shotgun genomics	
 SAMN41942390	SRR29483437	PRJNA1126331	soil	challenging	challenging	not_wastewater		
 SAMN43207372	SRR30280131	PRJNA1148538	soil	challenging	challenging	not_wastewater	Peat soil microbial communities from Stordalen Mire, Sweden - 719 P1 20-24	Permafrost peat
 SAMN43207250	SRR30280143	PRJNA1148567	soil	challenging	challenging	not_wastewater	Peat soil microbial communities from Stordalen Mire, Sweden - 719 S1 20-24	Permafrost peat
@@ -129,9 +129,9 @@ SAMN51270148	SRR35808621	PRJNA1324923	soil	challenging	challenging	not_wastewate
 SAMN51271163	SRR35808874	PRJNA1325016	soil	challenging	challenging	not_wastewater	Desert biocrust microbial communities from Utah, USA - HSN013	Desert biocrust
 SAMN57408499	SRR38223762	PRJNA1456484	soil	challenging	challenging	not_wastewater	Cambridge Bay 05	Arctic tundra soil
 SAMEA9994818	ERR7015089	PRJEB48021	wastewater	challenging	challenging	digester	Read sequences from full scale mesophilic anaerobic digester at Fredericia WWTP in Denmark	
-SAMEA117491905	ERR14064710	PRJEB83306	wastewater	challenging	canonical	influent	INF1	
-SAMEA117491906	ERR14064711	PRJEB83306	wastewater	challenging	canonical	influent	INF2	
-SAMEA117491907	ERR14064712	PRJEB83306	wastewater	challenging	canonical	influent	INF3	
+SAMEA117491905	ERR14064710	PRJEB83306	wastewater	challenging	typical	influent	INF1	
+SAMEA117491906	ERR14064711	PRJEB83306	wastewater	challenging	typical	influent	INF2	
+SAMEA117491907	ERR14064712	PRJEB83306	wastewater	challenging	typical	influent	INF3	
 SAMEA117491908	ERR14064713	PRJEB83306	wastewater	challenging	challenging	effluent	EFF1	
 SAMEA117491909	ERR14064714	PRJEB83306	wastewater	challenging	challenging	effluent	EFF2	
 SAMEA117491910	ERR14064715	PRJEB83306	wastewater	challenging	challenging	effluent	EFF3	

@@ -12,7 +12,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parents[1]
 ENVIRONMENTS = ("freshwater", "gut", "marine", "soil", "wastewater")
 QUOTAS = {
-    "canonical": {"freshwater": 0, "gut": 20, "marine": 20, "soil": 4, "wastewater": 20},
+    "typical": {"freshwater": 0, "gut": 20, "marine": 20, "soil": 4, "wastewater": 20},
     "challenging": {"freshwater": 5, "gut": 20, "marine": 20, "soil": 20, "wastewater": 19},
 }
 
@@ -39,10 +39,11 @@ def choose_project_diverse(rows: list[dict[str, str]], limit: int, seed: int,
     projects: dict[str, list[dict[str, str]]] = defaultdict(list)
     for row in rows:
         projects[row["bioproject"]].append(row)
-    order = sorted(projects, key=lambda project: (rank_key(seed, panel, environment, "project", project), project))
+    namespace = {"typical": "canonical", "challenging": "challenging"}[panel]
+    order = sorted(projects, key=lambda project: (rank_key(seed, namespace, environment, "project", project), project))
     for project in order:
         projects[project].sort(key=lambda row: (
-            rank_key(seed, panel, environment, "sample", row["biosample"], row["run"]), row["biosample"],
+            rank_key(seed, namespace, environment, "sample", row["biosample"], row["run"]), row["biosample"],
         ))
     selected: list[dict[str, str]] = []
     depth = 0

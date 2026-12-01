@@ -47,7 +47,7 @@ def distinct(rows, key):
 
 
 confirmed = read(BASE / 'final_confirmed_samples.tsv')
-candidates = {r['run']: r for name in ('post_screen_canonical_remaining.tsv',
+candidates = {r['run']: r for name in ('post_screen_typical_remaining.tsv',
                                        'post_screen_challenging_remaining.tsv')
               for r in read(BASE / name)}
 accepted = {r['biosample'] for r in confirmed}

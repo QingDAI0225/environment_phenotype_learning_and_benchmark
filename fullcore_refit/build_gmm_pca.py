@@ -11,13 +11,13 @@ import numpy as np
 
 PROJECT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[3])))
 CODE = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(CODE / "gmm_anchor/shared"))
-sys.path.insert(0, str(CODE / "gmm_anchor/anchor_allocation"))
+sys.path.insert(0, str(CODE / "gmm_soft_assignment/shared"))
+sys.path.insert(0, str(CODE / "gmm_soft_assignment/mixture_model"))
 from run_nested_cv import fit_pca_bags, stable_seed  # noqa: E402
 from common import fullcore_root, read_tsv, sha256_file, write_json  # noqa: E402
 
 DATA = PROJECT / "embedding_results/method_benchmark_data_20260503"
-CORE = DATA / "feature_cache/anchor_allocation_shift0_l20_4kb_l2_seed20260819_schema2"
+CORE = DATA / "analyses/ont_gmm_full_depth/assets/packed"
 PANEL = PROJECT / "pacbio_validation/external_test/packed_panel"
 OUT = fullcore_root(PROJECT) / "gmm_pca_cache"
 
@@ -36,7 +36,7 @@ def main() -> None:
                 "fit_read_cap": 50000, "max_dim": 256, "n_core": 150, "n_panel": len(panel_rows),
                 "core_complete_sha256": sha256_file(args.core_packed / "COMPLETE.json"),
                 "panel_complete_sha256": sha256_file(args.panel_packed / "COMPLETE.json"),
-                "pca_source_sha256": sha256_file(CODE / "gmm_anchor/anchor_allocation/run_nested_cv.py"),
+                "pca_source_sha256": sha256_file(CODE / "gmm_soft_assignment/mixture_model/run_nested_cv.py"),
                 "implementation_sha256": sha256_file(Path(__file__))}
     if (out / "COMPLETE.json").exists():
         previous = json.loads((out / "COMPLETE.json").read_text())

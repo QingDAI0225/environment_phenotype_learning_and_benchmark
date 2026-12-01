@@ -72,7 +72,7 @@ def main() -> None:
         for sample, prob in zip(samples, probabilities, strict=True):
             result.append({"method": "evo2_abmil_10seed", "member": member,
                 "depth": depth, "replicate": replicate, "biosample_accession": sample["biosample_accession"],
-                "panel": sample["panel"], "true_label": sample["environment"],
+                "source_panel": sample["source_panel"], "true_label": sample["environment"],
                 **{f"prob_{label}": float(value) for label, value in zip(ENVIRONMENTS, prob, strict=True)}})
         if replicate == 10:
             print(f"[PROGRESS] {member} depth={depth}", flush=True)

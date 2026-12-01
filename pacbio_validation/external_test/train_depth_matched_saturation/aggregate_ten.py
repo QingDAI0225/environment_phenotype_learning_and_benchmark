@@ -4,12 +4,12 @@ from pathlib import Path
 import argparse,json
 import numpy as np
 from scoring import OUT,PANEL,CLASSES,DEPTHS,SEEDS,read_tsv,digest,score,write_tsv
-ALL=('xgb_family','enet_species','taxonomy_abmil_genus','evo2_abmil','gmm_anchor')
+ALL=('xgb_family','enet_species','taxonomy_abmil_genus','evo2_abmil','gmm_soft_assignment')
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--methods',nargs='+',choices=ALL,default=list(ALL));args=ap.parse_args()
  samples=read_tsv(PANEL/'packed_panel/samples.tsv');ids=[r['biosample_accession'] for r in samples];truth=[r['environment'] for r in samples]
  groups={r['biosample']:r['evaluation_panel'] for r in read_tsv((PANEL / "evaluation_groups.tsv" if (PANEL / "evaluation_groups.tsv").is_file() else Path(__file__).resolve().parents[1] / "metadata/evaluation_groups.tsv"))}
- selections={panel:np.array([i for i,s in enumerate(ids) if groups[s] in (('canonical','challenging') if panel=='all' else (panel,))]) for panel in ('all','canonical','challenging')}
+ selections={panel:np.array([i for i,s in enumerate(ids) if groups[s] in (('typical','challenging') if panel=='all' else (panel,))]) for panel in ('all','typical','challenging')}
  metrics=[];training=[];summaries=[];predictions=[];parity=[]
  for method in args.methods:
   for depth in DEPTHS:
@@ -43,7 +43,7 @@ def main():
     for k in ('accuracy','balanced_accuracy','macro_f1_all5','macro_f1_observed'):
      v=np.array([r[k] for r in subset]);row[k+'_mean']=float(v.mean());row[k+'_se']=float(v.std(ddof=1)/np.sqrt(ntrain)) if ntrain>1 else 0.0
     summaries.append(row)
- for name,data in [('predictions',predictions),('metrics',metrics),('training_repeat_metrics',training),('summary',summaries),('ten_repeat_parity',parity)]:
+ for name,data in [('predictions',predictions),('metrics',metrics),('training_repeat_metrics',training),('summary',summaries),('ont_prediction_checks',parity)]:
   if data: write_tsv(OUT/f'{name}.tsv',data)
  import confidence_intervals
  confidence_intervals.compute()

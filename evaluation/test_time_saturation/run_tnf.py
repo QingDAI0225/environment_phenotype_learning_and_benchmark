@@ -26,7 +26,7 @@ from run_read_level_inference import ENV_ORDER, apply_read_space, evaluate_bags
 DATA = PROJECT / "embedding_results/method_benchmark_data_20260503"
 ANALYSES = DATA / "analyses"
 TNF = ANALYSES / "tnf_abmil_matched_ablation_v1"
-FINAL = ANALYSES / "ont_evo2_depth/ablation_matched_10_train_v1/tnf_abmil/depth_2000/train_rep_01"
+FINAL = ANALYSES / "ont_evo2_depth/matched_controls/tnf_abmil/depth_2000/train_rep_01"
 SUBSETS = ANALYSES / "ont_read_subsets/subsets_nine.tsv"
 SPLITS = PACKAGE / "metadata/core_project_nested_splits.tsv"
 METADATA = PACKAGE / "metadata/core_samples.tsv"
@@ -51,7 +51,7 @@ def main():
     parser.add_argument("--fold", type=int, choices=range(1, 7), required=True)
     parser.add_argument("--out-root", type=Path, required=True)
     args = parser.parse_args()
-    output = args.out_root / "tnf_abmil_accepted" / f"outer_fold_{args.fold:02d}"
+    output = args.out_root / "tnf_abmil" / f"outer_fold_{args.fold:02d}"
     output.mkdir(parents=True, exist_ok=True)
     test_ids = {row["biosample_accession"] for row in read_tsv(SPLITS)
                 if int(row["outer_fold"]) == args.fold

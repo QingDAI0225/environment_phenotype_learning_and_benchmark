@@ -16,4 +16,4 @@ export PYTHONNOUSERSITE=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREA
 exec "${PYTHON:-python}" \
   "${BENCHMARK_REPO}/taxonomy/matched_depth_retrain/aggregate_abmil_rank.py" \
   --rank "${RANK:-genus}" \
-  --out-dir "$PROJECT/embedding_results/method_benchmark_data_20260503/analyses/matched_training_ten_model_v1"
+  --out-dir "$PROJECT/embedding_results/method_benchmark_data_20260503/analyses/ont_matched_depth"

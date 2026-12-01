@@ -16,11 +16,11 @@ def run(relative, *args):
     subprocess.run([sys.executable, str(ROOT / relative), *args], cwd=ROOT, env=env, check=True)
 if a.analysis == "core":
     if rest: p.error("core takes no extra arguments")
-    run("evaluation/build_manuscript_results.py")
+    run("evaluation/summarize_ont_benchmark.py")
     run("evaluation/summarize_core_oof_confusion.py")
-    run("evaluation/export_overleaf_core_table.py")
-elif a.analysis == "gmm-pack": run("gmm_anchor/anchor_allocation/prepare_packed_embeddings.py", *rest)
-elif a.analysis == "gmm": run("gmm_anchor/gmm_anchor_reproduction/run_matched.py", *rest)
+    run("evaluation/export_table_1.py")
+elif a.analysis == "gmm-pack": run("gmm_soft_assignment/mixture_model/prepare_packed_embeddings.py", *rest)
+elif a.analysis == "gmm": run("gmm_soft_assignment/depth_models/run_matched.py", *rest)
 elif a.analysis == "ont-test-time": run("evaluation/test_time_saturation/aggregate.py", *rest)
 elif a.analysis == "ont-subsets": run("shared/prepare_ont_subsets.py", *rest)
 elif a.analysis == "pacbio-kraken": run("pacbio_validation/external_test/classify_fragments.py", *rest)
@@ -43,5 +43,4 @@ elif a.analysis == "read-length-figure":
 elif a.analysis == "within-taxon":
     if rest: p.error("within-taxon takes no extra arguments")
     run("figures/plot_within_taxon.py")
-    run("within_taxon/publication.py")
 else: run("tools/verify_release.py", *rest)
