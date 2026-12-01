@@ -86,7 +86,7 @@ def main() -> None:
                 if arr.shape != ((4096,) if method == "evo2" else (136,)) or not np.isfinite(arr).all():
                     raise RuntimeError(f"Invalid feature: {path}")
                 features.append(arr)
-                feature_hashes[str(path)] = digest
+                feature_hashes[path.relative_to(WORK / "features").as_posix()] = digest
             X = np.asarray(features, dtype=np.float32)
             pred = np.full(len(sample_ids), -1, dtype=np.int64)
             prob = np.zeros((len(sample_ids), 5), dtype=np.float64)

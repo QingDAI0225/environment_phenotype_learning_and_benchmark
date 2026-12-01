@@ -1,4 +1,3 @@
-import os
 """Identify bacterial family/genus/species exact-taxid groups with nested plans."""
 from collections import Counter,defaultdict
 import gzip,re,json
@@ -20,7 +19,7 @@ def main():
   return False
  pool=defaultdict(list);files={};metadata=read(CLEAN/'metadata/core_samples.tsv');mapping={r['source_bioproject_accession']:r['environment'] for r in metadata};rx=re.compile(r'read(\d{6})')
  for sample in metadata:
-  sid=sample['biosample_accession'];path=KRAKEN/'classifications'/f'{sid}.kraken.tsv.gz';files[os.path.relpath(path,ROOT)]=sha(path)
+  sid=sample['biosample_accession'];path=KRAKEN/'classifications'/f'{sid}.kraken.tsv.gz';files[path.name]=sha(path)
   with gzip.open(path,'rt') as f:
    for line in f:
     x=line.rstrip('\n').split('\t');tid=x[2]

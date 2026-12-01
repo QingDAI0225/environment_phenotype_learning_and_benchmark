@@ -6,7 +6,17 @@ Run Evo2 7B on the forward fragments and extract layer `blocks.20.mlp.l3`. From 
 python embedding/build_embedding_groups.py --sampled-fasta-dir "$BENCHMARK_WORKSPACE/ont_forward" --fasta-suffix .fragments.fasta --out-dir "$BENCHMARK_WORKSPACE/ont_embedding"
 ```
 
-Set `EMBEDDING_ROOT` to this output directory, `GROUP_INDEX` to its generated `group_index.tsv`, `EVO2_CONTAINER` to the Evo2 image, and `OUT_ROOT` to the directory for the per-run embeddings. Submit [the embedding array](../scheduler/site_examples/embedding/run_embedding_array.sh) with one task per group. Pass `--input-manifest FILE` to the group builder when the FASTAs and accessions are in a table, as for PacBio.
+Set `EVO2_CONTAINER` to the Evo2 image. Submit one task per group from the repository root. The array writes one directory per sequencing run under `OUT_ROOT`.
+
+```bash
+export EMBEDDING_ROOT="$BENCHMARK_WORKSPACE/ont_embedding"
+export GROUP_INDEX="$EMBEDDING_ROOT/group_index.tsv"
+export OUT_ROOT="$EMBEDDING_ROOT/blocks20_mlp_l3/frag4000_evo2_l20/output_batch32"
+mkdir -p logs
+sbatch --array="1-$(($(wc -l < "$GROUP_INDEX") - 1))" scheduler/site_examples/embedding/run_embedding_array.sh
+```
+
+Pass `--input-manifest FILE` to the group builder when the FASTAs and accessions are in a table, as for PacBio.
 
 Use the ONT outputs to build the model inputs:
 

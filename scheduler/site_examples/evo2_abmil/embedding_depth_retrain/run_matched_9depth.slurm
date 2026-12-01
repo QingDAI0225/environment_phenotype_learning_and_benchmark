@@ -14,7 +14,7 @@ export PROJECT_ROOT
 PROJECT=${PROJECT_ROOT}
 BASE="$PROJECT/embedding_results/method_benchmark_data_20260503"
 ROOT="${BENCHMARK_REPO}/evo2_abmil"
-ENV_PATH="$PROJECT/conda_envs/method_benchmark_attention_optuna_v1"
+ENV_PATH="${ENV_PATH:-${CONDA_PREFIX:-$PROJECT/conda_envs/method_benchmark_attention_optuna_v1}}"
 TASK_ID="${SLURM_ARRAY_TASK_ID:?}"
 (( TASK_ID >= 1 && TASK_ID <= 540 )) || exit 2
 DEPTHS=(5 10 20 50 100 300 500 1000 1500)

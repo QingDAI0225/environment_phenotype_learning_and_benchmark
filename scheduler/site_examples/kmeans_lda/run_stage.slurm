@@ -7,8 +7,8 @@ export PROJECT_ROOT
 ROOT=${PROJECT_ROOT}
 RUN_ROOT="$ROOT/embedding_results/method_benchmark_data_20260503/analyses/kmeans_lda_reproduction_v1"
 CODE="${BENCHMARK_REPO}/kmeans_lda"
-PY="$ROOT/conda_envs/method_benchmark_ml_v2/bin/python"
-PACKED="$ROOT/embedding_results/method_benchmark_data_20260503/feature_cache/anchor_allocation_shift0_l20_4kb_l2_seed20260819_schema2"
+PY="${KMEANS_PYTHON:-python}"
+PACKED="${PACKED_DIR:-$ROOT/embedding_results/method_benchmark_data_20260503/analyses/gmm_anchor_deterministic_v1/assets/packed}"
 export PYTHONPATH="$CODE/shared${PYTHONPATH:+:$PYTHONPATH}"
 export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
 export OPENBLAS_NUM_THREADS=1

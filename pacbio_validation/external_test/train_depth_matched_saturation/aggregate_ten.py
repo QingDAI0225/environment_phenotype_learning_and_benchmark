@@ -27,7 +27,7 @@ def main():
      arrays.append(a)
      errors=marker.get('ont_parity_max_abs_error_by_seed')
      if errors is None and 'parity_max_abs_error' in marker: errors=[marker['parity_max_abs_error']]
-     if errors: parity.append({'method':method,'depth':depth,'training_replicate':trainrep,'fold':fold,'max_abs_error':max(errors),'source':marker.get('source',marker.get('identity',{}).get('source',''))})
+     if errors: parity.append({'method':method,'depth':depth,'training_replicate':trainrep,'fold':fold,'max_abs_error':max(errors)})
     # Ensemble only the six folds and within-training-repeat model seeds.
     mean=np.stack(arrays).mean(axis=(0,1))
     for rep,prob in enumerate(mean,1):

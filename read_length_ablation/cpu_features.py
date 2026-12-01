@@ -9,7 +9,7 @@ import sys
 
 import numpy as np
 
-from common import LAYER, LENGTHS, PACKAGE, WORK, core, fasta_path, feature_path, sample_row, sha
+from common import LAYER, LENGTHS, PACKAGE, ROOT, WORK, core, fasta_path, feature_path, sample_row, sha
 
 sys.path.insert(0, str(PACKAGE / "shared"))
 from method_benchmark_common import parse_read_id, shift0_files  # noqa: E402
@@ -52,7 +52,7 @@ def do_tnf(sample: str, length: int) -> None:
 def do_cached_evo2(sample: str) -> None:
     source = fasta_path(sample, 4000)
     row = sample_row(sample)
-    run_dir = __import__("pathlib").Path(row["embedding_path_l20_frag4000"])
+    run_dir = ROOT / row["embedding_path_l20_frag4000"]
     paths = shift0_files(run_dir, "L20")
     expected = {READ.search(header).group(1) for header, sequence in fasta_records(source)
                 if READ.search(header) and len(sequence) == 4000}

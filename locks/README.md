@@ -1,5 +1,11 @@
-# Software environment locks
+# Software environments
 
-Input: the six explicit Conda package lists in this directory.
+To draw the figures or score the published predictions, create the reporting environment and run from the repository root.
 
-Output: local environments for taxonomy classical/ABMIL, Evo2 ABMIL, GMM, K-means XGB and K-means LDA. Run, for example, `conda create --prefix /path/to/env --file locks/taxonomy_ml_conda_explicit.txt` from the package root. Use the lock matching the method; `BENCHMARK_INPUTS.json` records additional GPU and reference requirements.
+```bash
+conda create -n metagenome-report -c conda-forge python=3.12 numpy=2.5.3 matplotlib-base=3.11.1 scikit-learn=1.9.0
+conda activate metagenome-report
+python reproduce.py figures --output-dir ../paper_figures
+```
+
+For model training, install the Linux lock for the method. For example, run `conda create -n evo2-abmil --file locks/evo2_abmil_conda_explicit.txt` for Evo2 ABMIL. Evo2 read embedding runs on a GPU using the [embedding instructions](../embedding/README.md).

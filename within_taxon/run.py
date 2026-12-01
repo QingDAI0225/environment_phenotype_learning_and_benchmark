@@ -59,7 +59,8 @@ def prepare():
  path=HERE/'features.py'
  wanted={(r['biosample_accession'],r['read_id']):r['feature_row'] for r in pool}
  assets={}
- for r in read(BASE/'environment_attention_optuna_expanded56_v2/embedding/embedding_asset_manifest.tsv'):
+ manifest=Path(os.environ.get('ASSET_MANIFEST', BASE/'environment_attention_optuna_expanded56_v2/embedding/embedding_asset_manifest.tsv'))
+ for r in read(manifest):
   match=rx.search(Path(r['embedding_path']).name)
   if match:
    key=r['biosample_accession'],'read'+match.group(1)
@@ -86,7 +87,7 @@ def prepare():
    v=np.asarray(np.load(p),dtype=np.float32).reshape(-1)
    assert v.shape==(4096,) and np.isfinite(v).all() and np.linalg.norm(v)>0
    evo[i]=v/np.linalg.norm(v);tnf[i]=mod.tnf(seq)
-   feature_sources.append(dict(feature_row=i,biosample_accession=sid,read_id=rid,embedding_path=str(p),embedding_sha256=asset['sha256'],sequence_sha256=hashlib.sha256(seq.encode()).hexdigest()))
+   feature_sources.append(dict(feature_row=i,biosample_accession=sid,read_id=rid,embedding_sha256=asset['sha256'],sequence_sha256=hashlib.sha256(seq.encode()).hexdigest()))
   print('features',sid,len(seqs),flush=True)
  assert len(feature_sources)==len(pool) and np.all(np.linalg.norm(evo,axis=1)>.99)
  np.save(OUT/'evo2_l2.npy',evo);np.save(OUT/'tnf_canonical_4mer.npy',tnf)

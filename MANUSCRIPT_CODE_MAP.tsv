@@ -1,7 +1,7 @@
 analysis	manuscript_location	entrypoint	frozen_reference
 Data curation and fragment sampling	Methods 4.1; Table S1	raw_read_preparation/sample_fixed_length_fragments_shift0_rc.py	metadata/core_samples_publication.tsv
 Evaluation splits and core scores	Methods 4.2; Fig. S1	evaluation/build_manuscript_results.py	results/tables/core_main_table_current.tsv
-Evo2 embeddings	Methods 4.3	embedding/embed_group.py	BENCHMARK_INPUTS.json
+Evo2 embeddings	Methods 4.3	embedding/embed_group.py	metadata/core_run_index_subset.tsv
 Evo2 ABMIL	Methods 4.3; Supplementary Methods S1.2; Table S6	evo2_abmil/embedding_depth_retrain/run.py	results/tables/core_main_table_current.tsv
 GMM soft assignment	Methods 4.3; Table S7	gmm_anchor/gmm_anchor_reproduction/run.py	results/tables/core_main_table_current.tsv
 K-means XGBoost	Methods 4.3; Table S8	kmeans_xgb/kmeans/run_nested_cv.py	results/tables/core_main_table_current.tsv

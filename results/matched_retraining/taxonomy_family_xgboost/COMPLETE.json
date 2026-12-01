@@ -1,8 +1,0 @@
-{
-  "full_depth_saved_model_manifest_sha256": "46e784b112e17e58569c627ed60a89c96c5751c7b42f57e4ef2299c8b0a583ea",
-  "lower_depth_source_complete_sha256": "811366d10f38009e24c95c5572740e53799c5f8fc8c57ab5414949ff816a08b3",
-  "method": "Taxonomy family XGBoost",
-  "schema_version": 1,
-  "scores_sha256": "5fc7bc7fa2cbcbd3029228591b0e59bb9ae2f87e539421dca91957d3fefe6cc6",
-  "summary_sha256": "7198d33c60d51f5f7cb94307949ef06d7a67fabaa98e23a264a2988262c4a4d2"
-}

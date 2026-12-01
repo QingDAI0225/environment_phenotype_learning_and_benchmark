@@ -317,7 +317,9 @@ def main() -> None:
                 "n_table_methods": len(table), "n_depth_methods": 9,
                 "metric_note": "OOF pooled 150-sample scores. LDA metrics are the mean of nine separately scored models. Depth<2000: ten trained models each on ten test subsets; depth 2000: one accepted model and one test set."
                 }
-    (results / "tables/core_main_table_current.provenance.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+    run_records = ROOT / "evaluation"
+    run_records.mkdir(parents=True, exist_ok=True)
+    (run_records / "core_main_table_current.provenance.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
     print(f"Wrote the {len(table)}-row main table and the {len(depth)}-point depth summary")
 
 

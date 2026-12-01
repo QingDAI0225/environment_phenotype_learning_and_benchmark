@@ -29,9 +29,10 @@ python reproduce.py read-length-figure
 
 ## Run from sequence inputs
 
-Set `BENCHMARK_WORKSPACE` to the input-asset root. `READ_LENGTH_WORK` optionally sets the analysis output directory. The source FASTAs are under `embedding_results/method_benchmark_data_20260503/analyses/core_kraken2_per_read_frag4000_shift0_v1/fastas/`.
+Set `BENCHMARK_WORKSPACE` to the benchmark data directory. The example writes the features, predictions and summaries under `$READ_LENGTH_WORK`. The forward FASTAs default to `$BENCHMARK_WORKSPACE/ont_fastas`. Set `RUN_INDEX` to the [sample index](../embedding/README.md) written when preparing the ONT embeddings if you used another embedding directory.
 
 ```bash
+export READ_LENGTH_WORK="$BENCHMARK_WORKSPACE/read_length"
 python read_length_ablation/prepare_segments.py
 python read_length_ablation/cpu_features.py --method tnf
 python read_length_ablation/cpu_features.py --method evo2_cached
@@ -44,7 +45,7 @@ After embedding completes:
 ```bash
 python read_length_ablation/aggregate_parents.py --method evo2
 python read_length_ablation/evaluate.py
-python reproduce.py read-length-figure
+python figures/plot_read_length.py
 ```
 
 Use the Evo2 GPU environment for embedding and the benchmark ML environment for feature aggregation and evaluation. The embedding array has 450 tasks (three lengths by 150 BioSamples). Adapt the Slurm account, partition and environment paths to your cluster. Packed shorter-fragment embeddings require approximately 108 GB.

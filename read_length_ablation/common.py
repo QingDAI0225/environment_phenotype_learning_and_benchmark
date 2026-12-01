@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(os.environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[3])))
 PACKAGE = Path(__file__).resolve().parents[1]
 WORK = Path(os.environ.get("READ_LENGTH_WORK", str(ROOT / "embedding_results/method_benchmark_data_20260503/analyses/ont_core_read_length_ablation_v1")))
-CORE = PACKAGE / "metadata/core_samples.tsv"
+CORE = Path(os.environ.get("RUN_INDEX", PACKAGE / "metadata/core_samples.tsv"))
 SPLITS = PACKAGE / "metadata/core_project_nested_splits.tsv"
 SOURCE_FASTAS = Path(os.environ.get("SOURCE_FASTAS", ROOT / "ont_fastas"))
 LENGTHS = (250, 1000, 2000, 4000)

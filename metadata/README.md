@@ -10,3 +10,5 @@ Each environment has six groups of five BioSamples. In outer fold 1, Group 1 fro
 | [Model inputs](core_samples.tsv) and [run index](core_run_index_subset.tsv) | Sample metadata and paths to the read embeddings |
 
 In model inputs and predictions, `benchmark_project_id` includes the environment, for example `Marine / Group 1`. The NCBI accession is in `source_bioproject_accession`.
+
+The [benchmark design](benchmark_design.json) lists the read depths, training repeats and model seeds.

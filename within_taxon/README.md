@@ -14,7 +14,7 @@ The [results](../results/within_taxon/) are included. Panels B and C of Fig. 2 u
 
 ## Reproduce discovery and model fitting
 
-Set `BENCHMARK_WORKSPACE` to the external asset directory in `EXTERNAL_ASSETS.tsv`. The `method_benchmark_ml_v2` environment (`locks/taxonomy_ml_conda_explicit.txt`) is required for discovery, feature preparation and fitting. Use one BLAS thread per process.
+Set `BENCHMARK_WORKSPACE` to the data directory used to prepare the ONT fragments, Kraken2 classifications and Evo2 embeddings. Use the same `ASSET_MANIFEST` as in the [embedding workflow](../embedding/README.md). The `method_benchmark_ml_v2` environment (`locks/taxonomy_ml_conda_explicit.txt`) is required for discovery, feature preparation and fitting. Use one BLAS thread per process.
 
 ```bash
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
@@ -28,8 +28,6 @@ python within_taxon/run.py fit --permutation 0 --representation tnf
 Fit permutations 1–5,000 separately for each representation with the same `fit` command. Scheduler examples are in `scheduler/site_examples/within_taxon/`.
 
 `WITHIN_TAXON_WORK` selects the work directory and defaults to `embedding_results/method_benchmark_data_20260503/analyses/within_exact_taxid_project_nested` under the asset workspace. Completed units are reused. `WITHIN_TAXON_FIT_ROOT` can select a separate fitted-unit output directory. After fitting, `python within_taxon/report.py` checks the fits and aggregates results. `WITHIN_TAXON_REPORT` can select another results directory.
-
-To aggregate the completed external fits directly, set `WITHIN_TAXON_WORK` to `embedding_results/method_benchmark_data_20260503/analyses/within_exact_taxid_9_project_nested_converged_v1` under the asset workspace.
 
 The L-BFGS ceiling is 20,000 iterations. On a convergence warning, the identical standardized values are recast to float64 and the optimization is repeated with the same C and tolerance. Reports require zero final convergence warnings. This optimization rule applies to observed and permuted plans, and no accepted label map is dropped because of an optimizer failure.
 
