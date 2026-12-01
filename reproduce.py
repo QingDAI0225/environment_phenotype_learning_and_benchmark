@@ -8,7 +8,7 @@ import subprocess
 import sys
 ROOT = Path(__file__).resolve().parent
 p = argparse.ArgumentParser(description=__doc__)
-p.add_argument("analysis", choices=("core", "ont-test-time", "pacbio", "read-length-figure", "within-taxon", "verify"))
+p.add_argument("analysis", choices=("core", "ont-test-time", "pacbio", "depth-figures", "read-length-figure", "within-taxon", "verify"))
 a, rest = p.parse_known_args()
 env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
 if "BENCHMARK_WORKSPACE" in env: env.setdefault("PROJECT_ROOT", env["BENCHMARK_WORKSPACE"])
@@ -21,6 +21,9 @@ if a.analysis == "core":
     run("manuscript_evaluation/export_overleaf_core_table.py")
 elif a.analysis == "ont-test-time": run("manuscript_evaluation/test_time_saturation/aggregate.py", *rest)
 elif a.analysis == "pacbio": run("pacbio_validation/scripts/external_benchmark/run.py", *rest)
+elif a.analysis == "depth-figures":
+    if rest: p.error("depth-figures takes no extra arguments")
+    run("manuscript_evaluation/plot_depth_figures.py")
 elif a.analysis == "read-length-figure":
     if rest: p.error("read-length-figure takes no extra arguments")
     env["READ_LENGTH_WORK"] = str(ROOT / "read_length_ablation/results")

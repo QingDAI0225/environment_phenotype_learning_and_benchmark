@@ -3,7 +3,7 @@ Data preparation	4.1 / S1-S3	raw_read_preparation/sample_fixed_length_fragments_
 Evo2 embeddings	4.3 / S5	embedding/embed_group.py	BENCHMARK_INPUTS.json	4096-dimensional L20 read embeddings
 Taxonomy classical / ABMIL	4.2 / S4	taxonomy/matched_depth_retrain/main_optuna.py	manuscript_outputs/tables/core_main_table_current.tsv	full depth and depth-specific fits
 Evo2 ABMIL	4.3 / S5.1	evo2_abmil/embedding_depth_retrain/run.py	manuscript_outputs/tables/core_main_table_current.tsv	3-seed and 10-seed results
-Anchor allocation	4.3 / S5.2	gmm_anchor/gmm_anchor_reproduction/run.py	manuscript_outputs/tables/core_main_table_current.tsv	GMM anchor classifier
+GMM soft assignment	4.3 / S5.2	gmm_anchor/gmm_anchor_reproduction/run.py	manuscript_outputs/tables/core_main_table_current.tsv	Classifier using pooled GMM component probabilities
 K-means XGBoost	4.3 / S5.3	kmeans_xgb/kmeans/run_nested_cv.py	manuscript_outputs/tables/core_main_table_current.tsv	codeword frequencies
 K-means LDA	4.3 / S5.4	kmeans_lda/lda/run_nested_cv.py	manuscript_outputs/tables/core_main_table_current.tsv	nine protocol models
 ONT matched saturation	Fig 2 / 4.4 / S6	evo2_abmil/embedding_depth_retrain/run_matched.py	manuscript_outputs/figures/matched_retraining_fragment_depth_saturation_current.tsv	original per-method training and read subsets

@@ -51,7 +51,7 @@ def source_models():
          [load_predictions([a / "abmil_reconstructed_index_parity_v1/summary_2000/oof_ensemble_predictions.tsv"], filters={"depth": "2000", "replicate": "1"})]),
         ("Evo2 Embedding", "ABMIL (10 seeds)", "Evo2 ABMIL (10 seeds)", "Evo2 ABMIL (10 seeds)",
          [load_ten_seed(ten)]),
-        ("Evo2 Embedding", "Anchor allocation", "Evo2 GMM anchors", "Evo2 anchor allocation",
+        ("Evo2 Embedding", "GMM soft assignment", "Evo2 GMM anchors", "Evo2 anchor allocation",
          [load_predictions([a / "gmm_anchor_deterministic_v1/results/unsupervised/outer_predictions.tsv"])]),
         ("Evo2 Embedding", "K-means XGBoost", "Evo2 K-means + XGBoost", "Evo2 K-means + XGBoost",
          [load_predictions([a / "kmeans_xgb_reproduction_v1/results/predictions.tsv"], sample="biosample_accession")]),

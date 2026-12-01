@@ -9,6 +9,7 @@ import re
 from pathlib import Path
 
 from build_manuscript_results import CLASSES, load_ten_seed, read_tsv, sha256
+from plot_depth_figures import FORMATS, ONT_STEM, PACBIO_STEM, main as plot_depth_figures
 
 PACKAGE = Path(__file__).resolve().parents[1]
 PROJECT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(PACKAGE.parents[1])))
@@ -85,6 +86,7 @@ def main() -> None:
             copy_result(source, Path("within_taxon") / source.name, records, "within_taxon")
     for source in sorted((OUT / "tables").glob("within_taxon*")):
         copy_result(source, Path("tables") / source.name, records, "within_taxon")
+    plot_depth_figures()
     for name in (
         "core_main_macro_f1_current.pdf", "core_main_macro_f1_current.png",
         "matched_retraining_fragment_depth_saturation_current.pdf",
@@ -93,6 +95,7 @@ def main() -> None:
         "test_time_fragment_depth_saturation_current.pdf",
         "test_time_fragment_depth_saturation_current.png",
         "test_time_fragment_depth_saturation_current.tsv",
+        *(f"{stem}.{ext}" for stem in (ONT_STEM, PACBIO_STEM) for ext in FORMATS),
         "kraken2_rank_classified_fraction_by_environment.pdf",
         "kraken2_rank_classified_fraction_by_environment.png",
         "kraken2_rank_classified_fraction_by_environment.svg",

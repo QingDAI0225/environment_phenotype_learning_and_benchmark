@@ -62,7 +62,7 @@ def write_latex(path: Path, rows: list[dict]) -> None:
         for row in rows:
             if row["group"] != group:
                 continue
-            name = row["method"].replace("XGBoost", "XGBoost").replace("K-means", "K-means")
+            name = row["method"].replace("Evo2 GMM anchors", "Evo2 GMM soft assignment")
             se = float(row["fold_sd_macro_f1"]) / np.sqrt(6)
             lines.append(
                 f"{name} & {float(row['macro_f1']):.2f} & "

@@ -2,6 +2,8 @@
 
 Code and results for environmental-origin prediction from metagenomic reads.
 
+This repository accompanies the [bioRxiv preprint](https://www.biorxiv.org/content/10.64898/2026.11.30.770276v1).
+
 ## Analyses
 
 - Taxonomy and Evo2 classifiers on 150 ONT BioSamples under BioProject holdout.
@@ -9,7 +11,7 @@ Code and results for environmental-origin prediction from metagenomic reads.
 - Within-taxon Evo2/TNF probes and joint project-label permutations.
 - ONT sequence-length ablation at 250 bp, 1 kb, 2 kb and 4 kb.
 
-The PacBio evaluation includes **133 samples: 48 canonical and 85 challenging**.
+The PacBio evaluation includes **133 BioSamples** in two groups, **48 Typical** and **85 Challenging**.
 
 ## Reproduce tables and figures
 
@@ -17,13 +19,16 @@ Create the method-specific environments from `locks/`, then run:
 
 ```bash
 python reproduce.py pacbio
+python reproduce.py depth-figures
 python reproduce.py read-length-figure
 python reproduce.py verify
 ```
 
 PacBio reports are written to `pacbio_validation/external_test/reports/`. Read-length figures use the evaluation tables in `read_length_ablation/results/`.
 
-The core table and ONT saturation figures require the prediction assets listed in `BENCHMARK_INPUTS.json`:
+The combined [ONT depth figure](manuscript_outputs/figures/ont_depth_saturation_AB.pdf) and [PacBio depth figure](manuscript_outputs/figures/pacbio_depth_saturation_ABCD.pdf) use the packaged summary tables.
+
+Recomputing the core table and ONT depth summaries requires the prediction assets listed in `BENCHMARK_INPUTS.json`:
 
 ```bash
 export BENCHMARK_WORKSPACE=/path/to/benchmark-workspace
@@ -38,7 +43,7 @@ python reproduce.py ont-test-time
 | --- | --- |
 | Taxonomy XGBoost, elastic net and ABMIL | `taxonomy/` |
 | Evo2 ABMIL and mean-pooling/TNF controls | `evo2_abmil/` |
-| GMM anchor allocation | `gmm_anchor/` |
+| GMM soft assignment | `gmm_anchor/` |
 | K-means XGBoost and LDA | `kmeans_xgb/`, `kmeans_lda/` |
 | PacBio matched-depth evaluation | `pacbio_validation/external_test/train_depth_matched_saturation/` |
 | PacBio fixed-model test-time evaluation | `fullcore_refit/`, `pacbio_validation/external_test/test_time_saturation/` |
