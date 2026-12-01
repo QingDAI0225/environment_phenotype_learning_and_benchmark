@@ -8,17 +8,20 @@ We train models to predict the source environment of a metagenome from Oxford Na
 
 ```mermaid
 flowchart TD
-    ont["ONT core reads"] --> parents["2,000 forward 4-kb fragments per BioSample"]
-    parents --> features["Kraken2 assignments and Evo2 embeddings"]
-    features --> folds["Train ONT models in six BioProject folds"]
-    folds --> ontDepth["Held-out ONT predictions (Fig. 1)"]
-    folds -->|Depth-matched models| pbDepth["PacBio predictions (Fig. 4)"]
-    folds -->|Selected model settings| refit["Refit on all 150 ONT samples at full depth"]
-    refit -->|Vary PacBio test depth| pbDepth
-    pb["PacBio reads"] --> pbFeatures["Sample 4-kb fragments, classify and embed"]
-    pbFeatures --> pbDepth
-    features --> taxa["Within-taxon prediction (Fig. 2)"]
-    parents --> length["Segment-length comparison (Fig. 3)"]
+    ont["ONT core: 2,000 4-kb fragments per BioSample"]
+    ont --> evo["Evo2 embeddings"]
+    ont --> tnf["4-mer frequencies (TNF)"]
+    ont --> kraken["Kraken2 read assignments<br/>and counts by family, genus or species"]
+    evo --> fit["Fit separate sample-level models<br/>in six ONT BioProject folds"]
+    tnf --> fit
+    kraken --> fit
+    fit --> ontTest["Held-out ONT depth curves (Fig. 1)"]
+    fit -->|Depth-matched models or full-core refits| pbTest["PacBio depth curves (Fig. 4)"]
+    pb["PacBio 4-kb fragments"] -->|Evo2 embeddings or taxon counts| pbTest
+    evo --> within["Predict environment within each taxon<br/>using Evo2 or TNF (Fig. 2)"]
+    tnf --> within
+    kraken -.->|Group reads by exact taxid| within
+    ont --> length["Split each fragment into segments<br/>and compare Evo2 with TNF by length (Fig. 3)"]
 ```
 
 | Analysis | How the data are used | Run instructions |
@@ -52,6 +55,6 @@ export PROJECT_ROOT="$BENCHMARK_WORKSPACE"
 ```
 
 1. Start with the [ONT sample and BioProject table](metadata/README.md). [Prepare the forward fragments](raw_read_preparation/README.md), then run `python reproduce.py ont-subsets` to write the read IDs used at each depth.
-2. From the same fragments, [classify reads with Kraken2 and build rank counts](read_attention_taxonomy/README.md) and [compute Evo2 read embeddings](embedding/README.md). These steps can run in parallel.
+2. Prepare the input for the model you want to run. [Evo2 models](embedding/README.md) embed the fragment sequences directly. The [TNF baseline](evo2_abmil/README.md) counts 4-mers in those sequences. [Taxonomy models](read_attention_taxonomy/README.md) use counts from Kraken2 classifications.
 3. Train the [taxonomy classifiers](taxonomy/README.md) and the embedding-based models ([Evo2 ABMIL](evo2_abmil/README.md), [GMM soft assignment](gmm_anchor/README.md), [K-means with XGBoost](kmeans_xgb/README.md) and [K-means with LDA](kmeans_lda/README.md)). Once the fold predictions are available, `python reproduce.py core` summarizes the full-depth and depth-matched ONT results. After scoring the reduced-depth ONT test subsets, run `python reproduce.py ont-test-time`.
 4. Prepare the PacBio reads independently, then apply the ONT models as shown above. The within-taxon and segment-length experiments can start as soon as their ONT inputs are ready.
