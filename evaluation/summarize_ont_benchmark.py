@@ -6,12 +6,18 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
 from sklearn.metrics import accuracy_score, f1_score, precision_score, roc_auc_score
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "taxonomy"))
+from aggregate_xgb64_main import fit_rows as xgb_fold_rows
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from kmeans_xgb.kmeans.aggregate_nested_cv import read_oof_predictions as read_kmeans_xgb_oof
 
 ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[3])))
 ANALYSES = ROOT / "embedding_results/method_benchmark_data_20260503/analyses"
@@ -50,6 +56,16 @@ def gmm_predictions(analyses: Path) -> list[Path]:
     return [root / "outer_predictions.tsv"]
 
 
+def lda_prediction_paths(analyses: Path) -> list[Path]:
+    root = analyses / "ont_kmeans_lda/replications"
+    expected = {f"codebook_{codebook}_lda_{lda}" for codebook in range(1, 4) for lda in range(1, 4)}
+    paths = {p.parent.name: p for p in root.glob("codebook_*_lda_*/outer_predictions.tsv") if p.is_file()}
+    if paths.keys() != expected:
+        raise ValueError(f"Incorrect K-means + LDA replications in {root}: "
+                         f"missing {sorted(expected - paths.keys())}, unexpected {sorted(paths.keys() - expected)}")
+    return [paths[name] for name in sorted(expected)]
+
+
 def family_xgb_paths() -> list[Path]:
     root = ANALYSES / "ont_test_time_depth/xgb"
     paths = [root / f"outer_fold_{fold:02d}/predictions.tsv" for fold in range(1, 7)]
@@ -64,6 +80,21 @@ def family_xgb_paths() -> list[Path]:
     return paths
 
 
+def prediction_record(row, path, sample="sample_id", fold="outer_fold", truth="true_label", prefix="prob_"):
+    key = row[sample]
+    probabilities = np.array([float(row[f"{prefix}{label}"]) for label in CLASSES])
+    if not np.isfinite(probabilities).all() or not np.isclose(probabilities.sum(), 1, atol=1e-5):
+        raise ValueError(f"Invalid probabilities: {path}, {key}")
+    fold_id = row[fold] if fold in row else path.parent.name.removeprefix("outer_fold_")
+    return key, (int(fold_id), row[truth], probabilities)
+
+
+def kmeans_xgb_predictions(analyses: Path):
+    root = analyses / "ont_kmeans_xgb/results"
+    rows, paths = read_kmeans_xgb_oof(root)
+    return dict(prediction_record(row, root, sample="biosample_accession") for row in rows), paths
+
+
 def load_predictions(paths: list[Path], *, sample: str = "sample_id",
                      fold: str = "outer_fold", truth: str = "true_label",
                      prefix: str = "prob_", filters: dict[str, str] | None = None) -> dict:
@@ -74,14 +105,10 @@ def load_predictions(paths: list[Path], *, sample: str = "sample_id",
         for row in read_tsv(path):
             if filters and any(row[key] != value for key, value in filters.items()):
                 continue
-            key = row[sample]
+            key, value = prediction_record(row, path, sample, fold, truth, prefix)
             if key in found:
                 raise ValueError(f"Duplicate BioSample {key}: {path}")
-            probabilities = np.array([float(row[f"{prefix}{label}"]) for label in CLASSES])
-            if not np.isfinite(probabilities).all() or not np.isclose(probabilities.sum(), 1, atol=1e-5):
-                raise ValueError(f"Invalid probabilities: {path}, {key}")
-            fold_id = row[fold] if fold in row else path.parent.name.removeprefix("outer_fold_")
-            found[key] = (int(fold_id), row[truth], probabilities)
+            found[key] = value
     return found
 
 
@@ -130,39 +157,43 @@ def score(predictions: dict, reference: dict, subset: list[str] | None = None) -
 
 def build_table(reference: dict) -> tuple[list[dict], dict[str, dict]]:
     a = ANALYSES
+    kmeans, kmeans_sources = kmeans_xgb_predictions(a)
     tax = a / "ont_taxonomy_full_depth/performance"
-    xgb = a / "ont_taxonomy_matched_depth/performance"
-    family_xgb = family_xgb_paths()
-    specs = []
+    xgb = a / "ont_taxonomy_matched_depth"
+    provenance = {}
+    loaded = {}
     for model in ("XGBoost", "Elastic net", "ABMIL"):
         for rank in ("family", "genus", "species"):
-            if model == "XGBoost":
-                paths = (family_xgb if rank == "family" else
-                         [xgb / f"xgb64_{rank}_oof_predictions.tsv"])
-                options = {"filters": {"depth": "2000", "replicate": "1"}}
+            if model == "XGBoost" and rank == "family":
+                paths = family_xgb_paths()
+                values = load_predictions(paths, filters={"depth": "2000", "replicate": "1"})
+            elif model == "XGBoost":
+                saved = xgb / "performance" / f"xgb64_{rank}_oof_predictions.tsv"
+                selected, sources = xgb_fold_rows(xgb / "results", rank, saved)
+                paths = [Path(source) for source in sources]
+                values = dict(prediction_record(row, xgb) for row in selected)
             else:
                 stem = "elastic_net" if model == "Elastic net" else "abmil"
                 paths = [tax / f"{stem}_{rank}_oof_predictions.tsv"]
-                options = {"sample": "biosample_accession", "fold": "fold"}
-            specs.append((f"Taxonomy {rank} + {model}", "Taxonomy", paths, options))
-    specs += [
+                values = load_predictions(paths, sample="biosample_accession", fold="fold")
+            label = f"Taxonomy {rank} + {model}"
+            loaded[label] = ("Taxonomy", [values])
+            provenance[label] = paths
+    specs = [
         ("Evo2 ABMIL (3 seeds)", "Evo2", [a / f"ont_evo2_depth/units/depth_2000/outer_fold_{fold:02d}/ensemble_predictions.tsv" for fold in range(1, 7)], {"filters": {"depth": "2000", "replicate": "1"}}),
         ("Evo2 GMM soft assignment", "Evo2", gmm_predictions(a), {}),
-        ("Evo2 K-means + XGBoost", "Evo2", [a / "ont_kmeans_xgb/results/predictions.tsv"], {"sample": "biosample_accession"}),
     ]
-    provenance = {}
-    loaded = {}
     for label, group, paths, options in specs:
         loaded[label] = (group, [load_predictions(paths, **options)])
         provenance[label] = paths
+    provenance["Evo2 K-means + XGBoost"] = kmeans_sources
+    loaded["Evo2 K-means + XGBoost"] = ("Evo2", [kmeans])
     ten_paths = sorted((a / "ont_seed_ensemble/saturation_units").glob("outer_fold_*/predictions.tsv"))
     if len(ten_paths) != 6:
         raise ValueError("Expected six ten-seed outer-fold prediction files")
     loaded["Evo2 ABMIL (10 seeds)"] = ("Evo2", [load_ten_seed(ten_paths)])
     provenance["Evo2 ABMIL (10 seeds)"] = ten_paths
-    lda_paths = sorted((a / "ont_kmeans_lda/replications").glob("codebook_*_lda_*/outer_predictions.tsv"))
-    if len(lda_paths) != 9:
-        raise ValueError("Expected nine LDA protocol models")
+    lda_paths = lda_prediction_paths(a)
     loaded["Evo2 K-means + LDA"] = ("Evo2", [load_predictions([p], sample="biosample_accession", truth="environment", prefix="probability_") for p in lda_paths])
     provenance["Evo2 K-means + LDA"] = lda_paths
     rows = []

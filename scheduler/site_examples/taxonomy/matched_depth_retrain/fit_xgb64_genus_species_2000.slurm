@@ -10,7 +10,7 @@
 #SBATCH --error=slurm_logs/xgb64_genus_species_2000_%A_%a.err
 set -euo pipefail
 BENCHMARK_REPO="${BENCHMARK_REPO:-${SLURM_SUBMIT_DIR:-$PWD}}"
-PROJECT_ROOT="${PROJECT_ROOT:-${SLURM_SUBMIT_DIR:-$PWD}}"
+PROJECT_ROOT="${PROJECT_ROOT:-${BENCHMARK_WORKSPACE:-${SLURM_SUBMIT_DIR:-$PWD}}}"
 export PROJECT_ROOT
 
 PROJECT=${PROJECT_ROOT}
@@ -23,7 +23,8 @@ test -f "$ROOT/reports_2000/REPORTS_COMPLETE.json"
 
 export PYTHONNOUSERSITE=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=4
 unset PYTHONPATH
-exec "$PROJECT/conda_envs/method_benchmark_ml_v2/bin/python" \
+ENV_PATH="${ENV_PATH:-$(bash "$BENCHMARK_REPO/scheduler/site_examples/shared/resolve_method_benchmark_env.sh" xgb_only)}"
+exec "$ENV_PATH/bin/python" \
   "${BENCHMARK_REPO}/taxonomy/matched_depth_retrain/classical.py" \
   --method xgb --rank "$RANK" --depth 2000 --outer-fold "$FOLD" \
   --train-replicate 1 \

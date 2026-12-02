@@ -9,9 +9,32 @@ The 150 ONT core BioSamples each contribute the same 2,000 4-kb parent fragments
 | 2 kb | 4,000 | 2 |
 | 4 kb | 2,000 | 1 |
 
+## Fig. 3. Segment length
+
+```mermaid
+---
+config:
+  flowchart:
+    rankSpacing: 26
+    nodeSpacing: 24
+    padding: 9
+    wrappingWidth: 240
+---
+flowchart TB
+    seg["Same ONT parents split at<br/>250 bp, 1 kb, 2 kb or 4 kb"]
+    evo["Evo2 embeddings"]
+    tnf["4-mer frequencies (TNF)"]
+    pool["Average within parents,<br/>then within samples"]
+    fit["Logistic regression<br/>at each length"]
+    out["Macro-F1 by segment length"]
+    seg --> evo & tnf
+    evo & tnf --> pool --> fit --> out
+    classDef default fill:#e1eef9,stroke:#3c709b,color:#153754
+```
+
 ## Features and evaluation
 
-`cpu_features.py` calculates 136 reverse-complement-collapsed tetranucleotide frequencies using `dependencies/precompute_sample.py`. The 4-kb Evo2 condition uses the stored read embeddings matched by read ID. `embed_mean.py` computes shorter-fragment features using the official `evo2_7b` model, token means at `blocks.20.mlp.l3` and per-fragment L2 normalization.
+`cpu_features.py` calculates 136 reverse-complement-collapsed tetranucleotide frequencies using `dependencies/precompute_sample.py`. The 4-kb Evo2 features come from the [ONT parent-read embeddings](../embedding/README.md), matched by read ID. For shorter fragments, `embed_mean.py` uses `evo2_7b`, averages token embeddings at `blocks.20.mlp.l3` and L2-normalizes each fragment vector.
 
 `aggregate_parents.py` averages child vectors within each parent, then averages the 2,000 parent vectors per sample. It verifies parent identities, intervals and child counts. Saved parent-level matrices have 2,000 rows per BioSample at every length.
 
@@ -47,5 +70,7 @@ python read_length_ablation/aggregate_parents.py --method evo2
 python read_length_ablation/evaluate.py
 python figures/plot_read_length.py
 ```
+
+The full evaluation writes to `$READ_LENGTH_WORK/evaluation`. A single condition such as `--method tnf --lengths 250` writes to `evaluation_tnf_250/` under the same directory. Use `--out-dir` to choose a different location.
 
 Use the Evo2 GPU environment for embedding and the benchmark ML environment for feature aggregation and evaluation. The embedding array has 450 tasks (three lengths by 150 BioSamples). Adapt the Slurm account, partition and environment paths to your cluster. Packed shorter-fragment embeddings require approximately 108 GB.

@@ -1,5 +1,6 @@
 {
   "evaluation_groups": "pacbio_validation/external_test/metadata/evaluation_groups.tsv",
+  "sample_manifest": "pacbio_validation/external_test/metadata/samples.tsv",
   "depths": [5, 10, 20, 50, 100, 300, 500, 1000, 1500, 2000],
   "folds": 6,
   "low_depth_repeats": 10,

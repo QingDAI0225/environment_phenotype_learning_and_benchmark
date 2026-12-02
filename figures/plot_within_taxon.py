@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Render the nine exact-taxid results from the frozen manuscript tables."""
+"""Plot held-out balanced accuracy and the joint permutation results by exact taxid."""
 
 import csv
 from pathlib import Path
+import sys
 
 import matplotlib
 matplotlib.use("Agg")
@@ -13,13 +14,12 @@ import numpy as np
 import within_taxon_style as style
 from output import figure_directory
 
-OUT = Path(__file__).resolve().parent
-ROOT = OUT.parent
-DATA = ROOT / "results" / "within_taxon"
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from within_taxon.paths import report_directory
 
 
 def read(name):
-    with (DATA / name).open(newline="") as handle:
+    with (report_directory() / name).open(newline="") as handle:
         return list(csv.DictReader(handle, delimiter="\t"))
 
 
@@ -31,6 +31,10 @@ def main():
     tests = {row["representation"]: row for row in read("global_test.tsv")}
     assert len(rows) == 9
     for row in rows:
+        for rep in ("evo2", "tnf"):
+            key = f"{rep}_null_mean_ba_minus_chance"
+            if key not in row:
+                row[key] = row.pop(f"{rep}_null_accuracy")
         for key in row:
             if key == "chance" or key.startswith(("evo2_", "tnf_")):
                 row[key] = float(row[key])

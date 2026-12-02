@@ -23,6 +23,7 @@ def arguments() -> argparse.Namespace:
     parser.add_argument("--source-root", type=Path)
     parser.add_argument("--run-index", type=Path)
     parser.add_argument("--asset-manifest", type=Path)
+    parser.add_argument('--full-depth-root', type=Path, help='Full-depth units written by run.py')
     parser.add_argument('--selected-root', type=Path, required=True)
     parser.add_argument('--subset-manifest', type=Path, required=True)
     parser.add_argument('--tnf-root', type=Path, required=True)
@@ -62,9 +63,19 @@ def load_tnf(root: Path, required: dict[str, set[str]]) -> tuple[dict[str, dict[
     return bags, hashes
 
 
+def selection_unit(matched_root: Path, full_depth_root: Path | None, depth: int, replicate: int, fold: int) -> Path:
+    directory = matched_root / f'depth_{depth:04d}' / f'train_rep_{replicate:02d}'
+    if depth == 2000:
+        if replicate != 1:
+            raise ValueError("Full depth has one training set")
+        full = (full_depth_root or matched_root.parent / "units") / "depth_2000"
+        if full_depth_root is not None or full.exists() or not directory.exists():
+            directory = full
+    return directory / f'outer_fold_{fold:02d}'
+
+
 def checked_source(args: argparse.Namespace):
-    src = (args.selected_root / f'depth_{args.depth:04d}' /
-           f'train_rep_{args.train_replicate:02d}' / f'outer_fold_{args.outer_fold:02d}')
+    src = selection_unit(args.selected_root, args.full_depth_root, args.depth, args.train_replicate, args.outer_fold)
     done = json.loads((src / 'COMPLETE.json').read_text())
     run_path = src / 'run_manifest.json'
     selected_path = src / 'selected_candidate.json'

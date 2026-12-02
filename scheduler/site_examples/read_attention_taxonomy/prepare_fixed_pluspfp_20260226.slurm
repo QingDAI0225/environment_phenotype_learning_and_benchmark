@@ -8,12 +8,12 @@
 #SBATCH --mem=64G
 #SBATCH -t 24:00:00
 set -euo pipefail
-PROJECT_ROOT="${PROJECT_ROOT:-${SLURM_SUBMIT_DIR:-$PWD}}"
+PROJECT_ROOT="${BENCHMARK_WORKSPACE:-${PROJECT_ROOT:-${SLURM_SUBMIT_DIR:-$PWD}}}"
 export PROJECT_ROOT
 PROJECT=${PROJECT_ROOT}
 URL=https://genome-idx.s3.amazonaws.com/kraken/k2_pluspfp_20260226.tar.gz
 ROOT=${DB_STORE:-$PROJECT/reference/kraken2}
-DB=${DB_ROOT:-$ROOT/k2_pluspfp_full_20260226}
+DB=${DB_ROOT:-${KRAKEN2_DB:-$ROOT/k2_pluspfp_full_20260226}}
 EXISTING=${PROJECT_ROOT}/reference/kraken2/k2_pluspfp_20260226.tar.gz
 DOWNLOADED=$ROOT/k2_pluspfp_20260226.tar.gz
 EXPECTED_ARCHIVE_MD5=33cf0638cfa9cdf331a80ec493bcff08

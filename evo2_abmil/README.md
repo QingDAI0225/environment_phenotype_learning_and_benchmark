@@ -4,14 +4,37 @@ Train Evo2 ABMIL on the read embeddings using the six [ONT BioProject splits](..
 
 | Analysis | How to run it |
 | --- | --- |
-| 2,000 reads per BioSample | Run `embedding_depth_retrain/run.py` with `--align-main --out-dir "$BENCHMARK_WORKSPACE/embedding_results/method_benchmark_data_20260503/analyses/ont_evo2_depth/units"`, the full-depth subset manifest and one task per fold, or use `scheduler/site_examples/evo2_abmil/embedding_depth_retrain/run_array.slurm` with `DEPTH_LIST=2000`. |
-| Depth-matched training | Submit `scheduler/site_examples/evo2_abmil/embedding_depth_retrain/run_matched_9depth.slurm`, then `aggregate_matched.slurm` from the same directory. The array covers nine depths, six folds and ten training subsets. |
-| Ten-seed ensembles | Submit `scheduler/site_examples/evo2_abmil/embedding_depth_retrain/extend_matched_ensemble.slurm` for array tasks 1–540. It fits seeds 4–10 for each selected configuration. The first three seeds are read from `matched_10_train`. See the [seed ensemble instructions](seed_ensemble/README.md) for full-depth runs. |
-| Mean-pooling and TNF comparisons | Submit `scheduler/site_examples/evo2_abmil/embedding_depth_retrain/run_ablation_matched.slurm`, then `aggregate_ablation_matched.slurm` from the same directory. |
+| Full-depth ensemble (2,000 reads) | [Fit the six ONT folds and prepare the ten-seed ensemble](seed_ensemble/README.md). These folds also supply the full-depth mean-pooling control for reduced test depth. |
+| Depth-matched training at 2,000 reads | Fit the six folds with the Slurm command below. |
+| Depth-matched training below 2,000 reads | Submit `sbatch --array=1-540 scheduler/site_examples/evo2_abmil/embedding_depth_retrain/run_matched_9depth.slurm`. The array covers nine depths, six folds and ten training subsets. The [ONT evaluation](../evaluation/README.md) pools the held-out predictions. |
+| Ten-seed ensembles at reduced depths | The depth-matched training array fits seeds 1–3 for each configuration. Submit the [ensemble array](../scheduler/site_examples/evo2_abmil/embedding_depth_retrain/extend_matched_ensemble.slurm) for tasks 1–540 to fit seeds 4–10, then submit [the ten-seed summary job](../scheduler/site_examples/evo2_abmil/embedding_depth_retrain/aggregate_matched_10seed.slurm). For the 2,000-read models, see [full-depth ensembles](seed_ensemble/README.md). |
+| Mean-pooling and TNF comparisons | Use the selected ABMIL configurations at the corresponding depth and training repeat. Run the control arrays below after the ABMIL fits finish. |
 
-For TNF, first run `embedding_depth_retrain/precompute_tnf_sample.py` for task IDs 1–150 with `--metadata`, `--fasta-dir` and `--out-dir`. Each task computes features for one BioSample's 2,000 reads.
+For the six full-depth fits, activate the Evo2 ABMIL environment and use the `RUN_INDEX` and `ASSET_MANIFEST` from the [embedding step](../embedding/README.md).
 
-For example, fit the five-read model for outer fold 1 and training replicate 1 on a GPU. Use the run index and feature manifest produced by the [embedding step](../embedding/README.md). Add `--validate-only` to check the fold and read inputs before fitting.
+```bash
+analyses="$BENCHMARK_WORKSPACE/embedding_results/method_benchmark_data_20260503/analyses"
+jobs=scheduler/site_examples/evo2_abmil/embedding_depth_retrain
+mkdir -p slurm_logs
+ENV_PATH="$CONDA_PREFIX" DEPTH_LIST=2000 SUBSET_MANIFEST="$analyses/ont_read_subsets/subsets_2000.tsv" \
+  OUT_DIR="$analyses/ont_evo2_depth/units" sbatch --array=1-6 "$jobs/run_array.slurm"
+```
+
+For the controls, compute TNF once per BioSample. Each array then fits one control at all ten depths and scores its held-out samples.
+
+```bash
+for i in $(seq 1 150); do
+  python evo2_abmil/embedding_depth_retrain/precompute_tnf_sample.py --task-id "$i" \
+    --metadata metadata/core_samples.tsv --fasta-dir "$BENCHMARK_WORKSPACE/ont_fastas" \
+    --out-dir "$analyses/tnf_abmil_matched_ablation_v1" || exit 1
+done
+for method in mean_pooling tnf_abmil; do
+  job=$(ABLATION_METHOD="$method" sbatch --parsable --array=1-546 "$jobs/run_ablation_matched.slurm") || exit 1
+  ABLATION_METHOD="$method" sbatch --dependency="afterok:${job%%;*}" "$jobs/aggregate_ablation_matched.slurm" || exit 1
+done
+```
+
+To run a single depth-matched fit, select its read depth, outer fold and training repeat. This example fits the five-read model for fold 1 and repeat 1 on a GPU.
 
 ```bash
 analyses="$BENCHMARK_WORKSPACE/embedding_results/method_benchmark_data_20260503/analyses"

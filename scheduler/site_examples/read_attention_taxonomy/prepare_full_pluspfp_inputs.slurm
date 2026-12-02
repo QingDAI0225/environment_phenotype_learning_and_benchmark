@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#SBATCH --job-name=mbK2OldRep
+#SBATCH --job-name=ontKrakenInputs
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=8G
 #SBATCH --time=04:00:00

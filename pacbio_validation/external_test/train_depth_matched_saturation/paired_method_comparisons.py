@@ -3,13 +3,18 @@
 import csv,json
 from collections import defaultdict
 import numpy as np
-from scoring import OUT,PANEL,CLASSES,read_tsv,write_tsv,digest
+from matched_panel import MANIFEST, METADATA, evaluation_groups_path, evaluation_panels, ordered_samples
+from scoring import OUT,CLASSES,read_tsv,write_tsv,digest
 
 def main():
  manifest=json.loads((OUT/'CI_COMPLETE.json').read_text())
- for field,path in [('predictions_sha256',OUT/'predictions.tsv'),('bootstrap_weights_sha256',OUT/'bioproject_bootstrap_weights.npz'),('sample_metadata_sha256',PANEL/'packed_panel/samples.tsv')]:
-  assert digest(path)==manifest[field],path
- summary=read_tsv(OUT/'summary.tsv');samples=read_tsv(PANEL/'packed_panel/samples.tsv')
+ metadata_key = 'fragment_manifest_sha256' if 'fragment_manifest_sha256' in manifest else 'sample_metadata_sha256'
+ metadata_path = MANIFEST if metadata_key == 'fragment_manifest_sha256' else METADATA/'samples.tsv'
+ groups_path = evaluation_groups_path()
+ for field,path in [('predictions_sha256',OUT/'predictions.tsv'),('bootstrap_weights_sha256',OUT/'bioproject_bootstrap_weights.npz'),(metadata_key,metadata_path),('evaluation_groups_sha256',groups_path)]:
+  if digest(path)!=manifest[field]:raise ValueError(f"Bootstrap input changed: {path}")
+ summary=read_tsv(OUT/'summary.tsv');samples=ordered_samples(metadata_path)
+ groups=evaluation_panels(samples)
  lookup={r['biosample_accession']:i for i,r in enumerate(samples)};labels={s:i for i,s in enumerate(CLASSES)}
  truth=np.array([labels[r['environment']] for r in samples])
  wanted={(r['method'],int(r['depth'])) for r in summary if r['panel']=='challenging'}
@@ -24,7 +29,7 @@ def main():
  for row in summary:
   panel=row['panel'];depth=int(row['depth']);method=row['method']
   if panel=='all' or (panel=='typical' and depth!=5):continue
-  projects=manifest['panels'][panel]['projects'];groups={r['biosample']:r['evaluation_panel'] for r in read_tsv(PANEL/'evaluation_groups.tsv')}
+  projects=manifest['panels'][panel]['projects']
   members=[[i for i,s in enumerate(samples) if s['source_bioproject_accession']==project and groups[s['biosample_accession']]==panel] for project in projects]
   present=sorted(set(truth[[i for m in members for i in m]]));pred=predictions[(method,depth)];r=pred.shape[0];c=len(present)
   tp=np.zeros((len(projects),r,c));pc=np.zeros_like(tp);tc=np.zeros((len(projects),c))

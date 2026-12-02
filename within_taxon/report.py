@@ -4,22 +4,56 @@ import sys,json,csv
 from collections import defaultdict, Counter
 import gzip
 import numpy as np
-from run import ROOT,HERE,OUT,CLEAN,N_PERM,read,write,sha,dump
+from run import HERE,OUT,FIT_ROOT,N_PERM,FEATURE_MATRICES,read,write,sha,dump,digest,directory_lock,inputs,load_maps,project_labels,prepared_protocol
+from paths import report_directory
+
+def validated_scores(unit, rep, index, taxids, protocol, labels_sha256, matrix_sha256):
+    with directory_lock(unit):
+        return _read_scores(unit, rep, index, taxids, protocol, labels_sha256, matrix_sha256)
+
+def _read_scores(unit, rep, index, taxids, protocol, labels_sha256, matrix_sha256):
+    receipt = unit / 'COMPLETE.json'
+    done = json.loads(receipt.read_text())
+    if not (done['complete'] and done['representation'] == rep and done['permutation'] == index
+            and done['n_taxa'] == len(taxids) and done['protocol_sha256'] == protocol):
+        raise ValueError(f'Fit does not match the requested analysis: {unit}')
+    if done.get('project_labels_sha256') != labels_sha256:
+        raise ValueError(f'Fit does not match the current project labels. Rerun fit for {unit}')
+    if done.get('feature_matrix_sha256') != matrix_sha256:
+        raise ValueError(f'Fit does not match the prepared feature matrix. Rerun fit for {unit}')
+    if done['convergence_warnings'] != 0:
+        raise ValueError(f'Unresolved optimizer convergence: {unit}')
+    outputs = done['outputs']
+    if not {'taxon_scores.tsv', 'coverage.tsv'} <= outputs.keys():
+        raise ValueError(f'Missing fit output checksums: {unit}')
+    for name, digest in outputs.items():
+        if sha(unit / name) != digest:
+            raise ValueError(f'Fit output checksum differs: {unit / name}')
+    rows = read(unit / 'taxon_scores.tsv')
+    if len(rows) != len(taxids) or {r['taxid'] for r in rows} != taxids:
+        raise ValueError(f'Fit does not cover the selected taxa: {unit}')
+    return rows, sha(receipt)
+
 
 def report(allow_partial=False):
- dest=Path(__import__('os').environ.get('WITHIN_TAXON_REPORT',str(CLEAN/'results/within_taxon')));dest.mkdir(exist_ok=True)
+ dest=report_directory();dest.mkdir(parents=True,exist_ok=True)
  groups=read(OUT/'groups.tsv');records={g['taxid']:dict(cohort=g['cohort'],taxid=g['taxid'],taxon_name=g['taxon_name'],conditioning='exact_taxid',rank=g['rank'],chance=1/int(g['n_environments'])) for g in groups}
+ taxids=set(records)
+ if len(groups)!=9 or len(taxids)!=9:
+  raise ValueError('Expected nine distinct taxids in groups.tsv')
  globals_=[];tests=[];counts={};coverage=[];checks={};plan_signatures={};null_records=[];observed_by_rep={};warnings=Counter()
- expected_protocol=sha(OUT/'PROTOCOL.json')
+ expected_protocol=prepared_protocol()
  prep=json.loads((OUT/'PREPARE_COMPLETE.json').read_text())
- for name,h in prep['outputs'].items():assert sha(OUT/name)==h
- maps=json.loads((OUT/'maps.json').read_text());maps_audit=json.loads((OUT/'MAPS_COMPLETE.json').read_text())
- assert maps_audit['complete'] and sha(OUT/'maps.json')==maps_audit['maps_sha256'] and len(maps)==N_PERM
- assert len({tuple(sorted(m['mapping'].items())) for m in maps})==N_PERM
- for m in maps:assert Counter(m['mapping'].values())==maps_audit['project_counts']
+ for name,h in prep['outputs'].items():
+  if sha(OUT/name)!=h:raise ValueError(f'Prepared output checksum differs: {name}. Run the prepare step.')
+ _,_,original,_=inputs()
+ maps,maps_audit=load_maps(original)
+ labels=[digest(project_labels(maps,i,original)) for i in range(N_PERM+1)]
+ if len(set(labels))!=len(labels):raise ValueError('Duplicate project-label map')
  for rep in ['evo2','tnf']:
-  observed_path=OUT/'units'/rep/'0000/taxon_scores.tsv'
-  observed=read(observed_path);assert len(observed)==9
+  matrix_sha256=prep['outputs'][FEATURE_MATRICES[rep]]
+  observed,checks[f'{rep}/observed']=validated_scores(FIT_ROOT/rep/'0000',rep,0,taxids,expected_protocol,labels[0],matrix_sha256)
+  warnings[rep]=0
   observed_by_rep[rep]=observed
   if rep=='evo2':
    coverage.extend({k:r[k] for k in ['permutation','taxid','environments','n_environments','train_n','test_n','n_outer_splits']} for r in observed)
@@ -28,17 +62,11 @@ def report(allow_partial=False):
    records[r['taxid']][f'{rep}_macro_f1']=float(r['macro_f1'])
   values=[];positive=[];per_taxon=defaultdict(list)
   for i in range(1,N_PERM+1):
-   unit=OUT/'units'/rep/f'{i:04d}'
+   unit=FIT_ROOT/rep/f'{i:04d}'
    if not (unit/'COMPLETE.json').exists():
     if allow_partial:continue
     raise RuntimeError(f'Missing result: {unit}')
-   done=json.loads((unit/'COMPLETE.json').read_text());assert done['complete'] and done['n_taxa']==9
-   assert done['convergence_warnings']==0,f'Unresolved optimizer convergence: {unit}'
-   assert done['permutation']==i and done['representation']==rep and done['protocol_sha256']==expected_protocol
-   warnings[rep]+=done['convergence_warnings']
-   for name,h in done['outputs'].items():assert sha(unit/name)==h
-   checks[f'{rep}/{i}']=sha(unit/'COMPLETE.json')
-   rows=read(unit/'taxon_scores.tsv');assert {r['taxid'] for r in rows}==set(records) and len(rows)==9
+   rows,checks[f'{rep}/{i}']=validated_scores(unit,rep,i,taxids,expected_protocol,labels[i],matrix_sha256)
    null_records.extend(rows)
    v=[float(r['improvement']) for r in rows];values.append(np.mean(v));positive.append(np.mean(np.array(v)>0))
    globals_.append(dict(representation=rep,permutation=i,mean_ba_improvement=float(np.mean(v)),fraction_taxa_above_chance=float(np.mean(np.array(v)>0)),mean_normalized_improvement=float(np.mean([float(r['normalized_improvement']) for r in rows])),median_normalized_improvement=float(np.median([float(r['normalized_improvement']) for r in rows])),mean_macro_f1_improvement=float(np.mean([float(r['macro_f1'])-float(r['chance']) for r in rows]))))
@@ -54,8 +82,7 @@ def report(allow_partial=False):
   if not values:raise RuntimeError('No completed permutations yet')
   obs=float(np.mean([float(r['improvement']) for r in observed]));frac=float(np.mean([float(r['improvement'])>0 for r in observed]));values=np.asarray(values)
   tests.append(dict(representation=rep,observed=obs,null_mean=float(values.mean()),null_q95=float(np.quantile(values,.95)),n_null_ge_observed=int(np.sum(values>=obs)),n_permutations=len(values),one_sided_p=float((1+np.sum(values>=obs))/(1+len(values))),positive=sum(float(r['improvement'])>0 for r in observed),above_chance_p=float((1+np.sum(np.asarray(positive)>=frac))/(1+len(values)))))
-  for tid in records:records[tid][f'{rep}_null_accuracy']=float(np.mean(per_taxon[tid]))
-  checks[f'{rep}/observed']=sha(observed_path)
+  for tid in records:records[tid][f'{rep}_null_mean_ba_minus_chance']=float(np.mean(per_taxon[tid]))
  if not allow_partial:assert set(counts.values())=={N_PERM}
  rows=list(records.values());write(dest/'per_taxon_results.tsv',rows);write(dest/'global_null.tsv',globals_);write(dest/'global_test.tsv',tests);write(dest/'per_map_plan_coverage.tsv',coverage)
  write_extended(dest,globals_,observed_by_rep,null_records,coverage,warnings,maps_audit)
@@ -92,4 +119,4 @@ def write_extended(dest,global_rows,observed_by_rep,null_records,coverage,warnin
  dump(dest/'DESIGN.json',dict(n_groups=len(metadata),n_unique_candidate_reads=len(pool),n_candidate_biosamples=len({r['biosample_accession'] for r in pool}),n_candidate_projects=len({r['source_bioproject_accession'] for r in pool}),group_pairs=len(pairs),pairs_sharing_reads=overlap['read'],pairs_sharing_biosamples=overlap['sample'],pairs_sharing_projects=overlap['project'],n_accepted_maps=n_accepted,n_rejected_maps=n_rejected,n_distinct_proposals=n_accepted+n_rejected,acceptance_fraction=n_accepted/(n_accepted+n_rejected),convergence_warnings=dict(warnings),read_budgets=dict(Counter(g['train_reads_per_environment']+'/'+g['test_reads_per_environment'] for g in metadata))))
 
 if __name__=='__main__':
- report('--allow-partial' in sys.argv)
+ with directory_lock(OUT):report('--allow-partial' in sys.argv)

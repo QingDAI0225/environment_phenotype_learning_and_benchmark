@@ -195,7 +195,7 @@ def main() -> None:
         "rank_level": args.rank_level,
         "n_core_samples": len(core_rows),
         "n_features": len(train_taxa),
-        "selected_trial_id": selected.get("trial_id", selected.get("tag", "")),
+        "selected_trial_id": selected.get("trial_id") or selected.get("selected_trial_id") or selected.get("tag", ""),
     }
     write_tsv(out_dir / "training_summary.tsv", [summary_row], list(summary_row.keys()))
 

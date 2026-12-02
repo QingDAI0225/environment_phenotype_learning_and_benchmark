@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
 """Score each training repeat separately, then average repeat-level PacBio scores."""
+from matched_panel import evaluation_panels, ordered_samples
+import argparse,json,sys
 from pathlib import Path
-import argparse,json
 import numpy as np
-from scoring import OUT,PANEL,CLASSES,DEPTHS,SEEDS,read_tsv,digest,score,write_tsv
-ALL=('xgb_family','enet_species','taxonomy_abmil_genus','evo2_abmil','gmm_soft_assignment')
+from scoring import OUT,CLASSES,DEPTHS,METHODS,SEEDS,digest,score,write_tsv
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from method_reports import check_probabilities, report_directory, stage_report
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('--methods',nargs='+',choices=ALL,default=list(ALL));args=ap.parse_args()
- samples=read_tsv(PANEL/'packed_panel/samples.tsv');ids=[r['biosample_accession'] for r in samples];truth=[r['environment'] for r in samples]
- groups={r['biosample']:r['evaluation_panel'] for r in read_tsv((PANEL / "evaluation_groups.tsv" if (PANEL / "evaluation_groups.tsv").is_file() else Path(__file__).resolve().parents[1] / "metadata/evaluation_groups.tsv"))}
+ ap=argparse.ArgumentParser();ap.add_argument('--methods',nargs='+',choices=METHODS,default=METHODS);args=ap.parse_args()
+ methods=[m for m in METHODS if m in args.methods]
+ directory=report_directory(OUT,methods,METHODS)
+ samples=ordered_samples();ids=[r['biosample_accession'] for r in samples];truth=[r['environment'] for r in samples]
+ groups=evaluation_panels(samples)
  selections={panel:np.array([i for i,s in enumerate(ids) if groups[s] in (('typical','challenging') if panel=='all' else (panel,))]) for panel in ('all','typical','challenging')}
  metrics=[];training=[];summaries=[];predictions=[];parity=[]
- for method in args.methods:
+ for method in methods:
   for depth in DEPTHS:
    ntrain=1 if depth==2000 else 10;ntest=1 if depth==2000 else 10
    for trainrep in range(1,ntrain+1):
@@ -21,10 +25,14 @@ def main():
      marker=json.loads((folder/'COMPLETE.json').read_text());p=folder/'probabilities.npz'
      if digest(p)!=marker['probabilities_sha256']:raise RuntimeError(f'Predictions changed: {p}')
      with np.load(p) as f:
-      if f['sample_ids'].astype(str).tolist()!=ids:raise RuntimeError(f'Sample order mismatch: {p}')
+      sample_ids=f['sample_ids'].astype(str).tolist()
+      positions={sample:index for index,sample in enumerate(sample_ids)}
+      if len(sample_ids)!=len(ids) or positions.keys()!=set(ids):
+       raise ValueError(f'BioSample identifiers differ: {p}')
       a=f['probabilities']
      if a.shape!=(SEEDS[method],ntest,len(ids),5):raise RuntimeError(f'Bad shape: {p} {a.shape}')
-     arrays.append(a)
+     check_probabilities(a,p)
+     arrays.append(a[:,:, [positions[sample] for sample in ids], :])
      errors=marker.get('ont_parity_max_abs_error_by_seed')
      if errors is None and 'parity_max_abs_error' in marker: errors=[marker['parity_max_abs_error']]
      if errors: parity.append({'method':method,'depth':depth,'training_replicate':trainrep,'fold':fold,'max_abs_error':max(errors)})
@@ -43,10 +51,13 @@ def main():
     for k in ('accuracy','balanced_accuracy','macro_f1_all5','macro_f1_observed'):
      v=np.array([r[k] for r in subset]);row[k+'_mean']=float(v.mean());row[k+'_se']=float(v.std(ddof=1)/np.sqrt(ntrain)) if ntrain>1 else 0.0
     summaries.append(row)
- for name,data in [('predictions',predictions),('metrics',metrics),('training_repeat_metrics',training),('summary',summaries),('ont_prediction_checks',parity)]:
-  if data: write_tsv(OUT/f'{name}.tsv',data)
  import confidence_intervals
- confidence_intervals.compute()
- (OUT/'TEN_REPEATS_COMPLETE.json').write_text(json.dumps({'methods':args.methods,'low_depth_training_repeats':10,'low_depth_test_repeats':10,'aggregation':'average fold/seed probabilities within each training repeat; score each training/test pair separately; average F1 over test repeats then training repeats','endpoint_training_repeats':1,'summary_sha256':digest(OUT/'summary.tsv'),'confidence_intervals_sha256':digest(OUT/'confidence_intervals.tsv'),'ci_manifest_sha256':digest(OUT/'CI_COMPLETE.json'),'uncertainty':'95% stratified BioProject cluster bootstrap CI'},indent=2)+'\n')
- print('[COMPLETE] ten-training-repeat tables',flush=True)
+ with stage_report(directory,'TEN_REPEATS_COMPLETE.json',optional_files=('ont_prediction_checks.tsv',)) as out:
+  for name,data in [('predictions',predictions),('metrics',metrics),('training_repeat_metrics',training),('summary',summaries)]:
+   write_tsv(out/f'{name}.tsv',data)
+  if parity:
+   write_tsv(out/'ont_prediction_checks.tsv',parity)
+  confidence_intervals.compute(out)
+  (out/'TEN_REPEATS_COMPLETE.json').write_text(json.dumps({'methods':methods,'low_depth_training_repeats':10,'low_depth_test_repeats':10,'aggregation':'average fold/seed probabilities within each training repeat; score each training/test pair separately; average F1 over test repeats then training repeats','endpoint_training_repeats':1,'summary_sha256':digest(out/'summary.tsv'),'confidence_intervals_sha256':digest(out/'confidence_intervals.tsv'),'ci_manifest_sha256':digest(out/'CI_COMPLETE.json'),'uncertainty':'95% stratified BioProject cluster bootstrap CI'},indent=2)+'\n')
+ print('[COMPLETE]',directory/'summary.tsv',flush=True)
 if __name__=='__main__':main()

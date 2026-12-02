@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Summarize full-depth XGBoost predictions at family, genus and species rank."""
+"""Pool predictions from the 2,000-read depth-matched XGBoost fits at all three ranks."""
 from __future__ import annotations
 
 import argparse
 import csv
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
 from sklearn.metrics import accuracy_score, f1_score, precision_score, roc_auc_score
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "shared"))
+from staged_output import stage_report
 
 LABELS = ("Gut", "Soil", "Marine", "Freshwater", "Wastewater")
 RANKS = ("family", "genus", "species")
@@ -30,19 +33,25 @@ def read_tsv(path: Path) -> list[dict[str, str]]:
 
 
 def write_tsv(path: Path, rows: list[dict[str, str]], fields: list[str]) -> None:
-    if path.exists():
-        raise FileExistsError(f"Refusing to overwrite accepted table: {path}")
     with path.open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields, delimiter="\t")
         writer.writeheader()
         writer.writerows(rows)
 
 
-def fit_rows(result_root: Path, rank: str) -> tuple[list[dict[str, str]], list[str]]:
+def fit_rows(result_root: Path, rank: str, saved: Path | None = None) -> tuple[list[dict[str, str]], list[str]]:
     selected = []
     source_files = []
-    for fold in range(1, 7):
-        directory = result_root / "xgb" / rank / "depth_2000" / "train_rep_01" / f"outer_fold_{fold:02d}"
+    parent = result_root / "xgb" / rank / "depth_2000" / "train_rep_01"
+    folds = {fold: parent / f"outer_fold_{fold:02d}" for fold in range(1, 7)}
+    missing = [fold for fold, directory in folds.items() if not directory.is_dir()]
+    if len(missing) == 6 and saved is not None and saved.is_file():
+        selected = [row for row in read_tsv(saved) if row["depth"] == "2000" and row["replicate"] == "1"]
+        source_files.append(str(saved))
+        folds = {}
+    elif missing:
+        raise ValueError(f"XGBoost {rank}: missing outer folds {missing} in {parent}")
+    for fold, directory in folds.items():
         complete = directory / "COMPLETE.json"
         marker = json.loads(complete.read_text())
         identity = marker["identity"]
@@ -60,7 +69,10 @@ def fit_rows(result_root: Path, rank: str) -> tuple[list[dict[str, str]], list[s
         all_rows = read_tsv(predictions)
         by_rep: dict[int, dict[str, dict[str, str]]] = {}
         for row in all_rows:
-            by_rep.setdefault(int(row["replicate"]), {})[row["sample_id"]] = row
+            group = by_rep.setdefault(int(row["replicate"]), {})
+            if row["sample_id"] in group or int(row["outer_fold"]) != fold or int(row["depth"]) != 2000:
+                raise ValueError(f"Duplicate or misplaced XGBoost prediction: {row['sample_id']} in {predictions}")
+            group[row["sample_id"]] = row
         if set(by_rep) != set(range(1, 11)) or any(len(value) != 25 for value in by_rep.values()):
             raise RuntimeError(f"Wrong 2,000-depth test replicates in {predictions}")
         first = by_rep[1]
@@ -73,7 +85,8 @@ def fit_rows(result_root: Path, rank: str) -> tuple[list[dict[str, str]], list[s
                     raise RuntimeError(f"Different full-depth probabilities in {predictions}")
         selected.extend(first.values())
         source_files.extend((str(complete), str(predictions)))
-    if len(selected) != 150 or len({row["sample_id"] for row in selected}) != 150:
+    if (len(selected) != 150 or len({row["sample_id"] for row in selected}) != 150
+            or any(sum(int(row["outer_fold"]) == fold for row in selected) != 25 for fold in range(1, 7))):
         raise RuntimeError(f"Expected 150 unique held-out BioSamples for {rank}")
     return sorted(selected, key=lambda row: row["sample_id"]), source_files
 
@@ -112,27 +125,27 @@ def main() -> None:
         print(f"{rank}: pooled macro F1 {values['macro_f1']:.10f}")
     if args.check_family:
         return
-    args.out_dir.mkdir(parents=True, exist_ok=True)
     table = []
     for rank in RANKS:
         row = {"method": "xgb", "rank": rank}
         row.update({name: f"{value:.6f}" for name, value in result[rank][2].items()})
         table.append(row)
     output = args.out_dir / "main_table_taxonomy_fullpluspfp_xgb64.tsv"
-    write_tsv(output, table, list(table[0]))
-    artifacts = {str(output): digest(output)}
-    for rank in RANKS:
-        path = args.out_dir / f"xgb64_{rank}_oof_predictions.tsv"
-        predictions = result[rank][0]
-        write_tsv(path, predictions, list(predictions[0]))
-        artifacts[str(path)] = digest(path)
-    receipt = {
-        "protocol": "full PlusPFP, 2 reference plus 64 random XGB trials, common six BioProject-held-out folds and 2,000 reads",
-        "source_sha256": digest(Path(__file__)),
-        "unit_files_sha256": {name: digest(Path(name)) for rank in RANKS for name in result[rank][1]},
-        "artifacts": artifacts,
-    }
-    (args.out_dir / "COMPLETE.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+    with stage_report(args.out_dir, "COMPLETE.json") as stage:
+        write_tsv(stage / output.name, table, list(table[0]))
+        artifacts = {str(output): digest(stage / output.name)}
+        for rank in RANKS:
+            path = args.out_dir / f"xgb64_{rank}_oof_predictions.tsv"
+            predictions = result[rank][0]
+            write_tsv(stage / path.name, predictions, list(predictions[0]))
+            artifacts[str(path)] = digest(stage / path.name)
+        receipt = {
+            "protocol": "full PlusPFP, 2 reference plus 64 random XGB trials, common six BioProject-held-out folds and 2,000 reads",
+            "source_sha256": digest(Path(__file__)),
+            "unit_files_sha256": {name: digest(Path(name)) for rank in RANKS for name in result[rank][1]},
+            "artifacts": artifacts,
+        }
+        (stage / "COMPLETE.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
     print(output)
 
 

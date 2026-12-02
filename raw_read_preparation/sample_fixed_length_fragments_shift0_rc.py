@@ -57,10 +57,6 @@ def load_run(selected_runs: Path, task_id: int) -> dict[str, str]:
 
 
 def emit_fragments(handle, run: str, label: str, read_no: int, read_len: int, seq: str, fragment_len: int) -> int:
-    # The larger follow-up pass emits only shift0 and its reverse complement.
-    # The pilot pass showed shift1 and shift2 were nearly identical to shift0
-    # by cosine similarity, so keeping them would add storage and GPU cost with
-    # little additional signal.
     initial = seq[:fragment_len].upper()
     fragments = [
         ("shift0", initial),

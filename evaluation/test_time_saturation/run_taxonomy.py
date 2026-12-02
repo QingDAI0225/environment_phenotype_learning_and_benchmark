@@ -4,16 +4,18 @@ from __future__ import annotations
 
 import argparse
 import csv
-import hashlib
+import fcntl
 import json
+import os
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
 PACKAGE = HERE.parents[1]
-PROJECT = HERE.parents[3]
+PROJECT = Path(os.environ.get("BENCHMARK_WORKSPACE") or os.environ.get("PROJECT_ROOT") or HERE.parents[3]).resolve()
 sys.path[:0] = [str(PACKAGE / "taxonomy/matched_depth_retrain"),
                 str(PACKAGE / "taxonomy/taxonomy_attention_mil")]
 
@@ -129,17 +131,8 @@ def abmil_predictions(fold: int, core: dict, train: set[str], test: set[str], ra
             yield depth, rep, test_ids, np.mean(seed_probs, axis=0)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--method", choices=("xgb", "elastic_net", "abmil"), required=True)
-    parser.add_argument("--rank", choices=("genus", "species"), default="species")
-    parser.add_argument("--fold", type=int, choices=range(1, 7), required=True)
-    parser.add_argument("--out-root", type=Path, required=True)
-    args = parser.parse_args()
+def evaluate_fold(args, output):
     _, core, _, train, test = panel(None, None, SUBSETS, 2000, args.fold)
-    method_dir = f"abmil_{args.rank}" if args.method == "abmil" and args.rank != "species" else args.method
-    output = args.out_root / method_dir / f"outer_fold_{args.fold:02d}"
-    output.mkdir(parents=True, exist_ok=True)
     expected = reference(args.method, args.fold, args.rank)
     predictor = classical_predictions if args.method != "abmil" else abmil_predictions
     result = []
@@ -174,6 +167,50 @@ def main():
         "fitted_model_sha256": sha256(model_path) if model_path is not None else None,
         "predictions_sha256": sha256(output / "predictions.tsv"),
     })
+
+
+def publish_fold(stage, output):
+    marker = "COMPLETE.json"
+    receipt = json.loads((stage / marker).read_text())
+    artifacts = {"predictions.tsv": receipt["predictions_sha256"]}
+    if receipt["fitted_model_sha256"] is not None:
+        artifacts["fitted_model.joblib"] = receipt["fitted_model_sha256"]
+    directory = os.open(output, os.O_RDONLY)
+    try:
+        fcntl.flock(directory, fcntl.LOCK_EX)
+        complete = output / marker
+        if complete.exists():
+            previous = json.loads(complete.read_text())
+            previous.setdefault("rank", receipt["rank"])
+            if any(previous.get(k) != v for k, v in receipt.items() if k != "implementation_sha256"):
+                raise ValueError(f"Existing fold results differ from this run: {output}")
+        for name, expected in artifacts.items():
+            path = output / name
+            if path.exists() and sha256(path) != expected:
+                raise ValueError(f"Existing fold artifact differs from this run: {path}")
+        for name in artifacts:
+            if not (output / name).exists():
+                (stage / name).replace(output / name)
+        if not complete.exists():
+            (stage / marker).replace(complete)
+    finally:
+        os.close(directory)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--method", choices=("xgb", "elastic_net", "abmil"), required=True)
+    parser.add_argument("--rank", choices=("genus", "species"), default="species")
+    parser.add_argument("--fold", type=int, choices=range(1, 7), required=True)
+    parser.add_argument("--out-root", type=Path, required=True)
+    args = parser.parse_args()
+    method_dir = f"abmil_{args.rank}" if args.method == "abmil" and args.rank != "species" else args.method
+    output = args.out_root / method_dir / f"outer_fold_{args.fold:02d}"
+    output.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=output) as temp:
+        stage = Path(temp)
+        evaluate_fold(args, stage)
+        publish_fold(stage, output)
     print(output)
 
 

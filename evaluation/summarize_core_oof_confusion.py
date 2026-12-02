@@ -93,7 +93,7 @@ def macro_f1(matrix):
 
 
 def main():
-    from summarize_ont_benchmark import gmm_predictions
+    from summarize_ont_benchmark import gmm_predictions, lda_prediction_paths, read_kmeans_xgb_oof
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--analyses-root', type=Path, default=ANALYSES)
     parser.add_argument('--output-prefix', type=Path,
@@ -103,17 +103,19 @@ def main():
     tax = a / 'ont_taxonomy_full_depth/performance'
     family_xgb = a / 'ont_test_time_depth/xgb'
     seed10 = a / 'ont_seed_ensemble/saturation_units'
+    kmeans_rows, _ = read_kmeans_xgb_oof(a / 'ont_kmeans_xgb/results')
     models = [
         ('Family XGBoost', predictions(sorted(family_xgb.glob('outer_fold_*/predictions.tsv')),
                                        depth=2000, replicate=1)),
         ('Species elastic net', predictions([tax / 'elastic_net_species_oof_predictions.tsv'],
                                             sample='biosample_accession', fold='fold')),
-        ('Genus ABMIL (3 seeds)', predictions(sorted((a / 'ont_taxonomy_full_depth/abmil/genus').glob('outer_fold_*/outer_ensemble_predictions.tsv')))),
+        ('Genus ABMIL (3 seeds)', predictions([tax / 'abmil_genus_oof_predictions.tsv'],
+                                             sample='biosample_accession', fold='fold')),
         ('Evo2 ABMIL (3 seeds)', predictions([a / f"ont_evo2_depth/units/depth_2000/outer_fold_{fold:02d}/ensemble_predictions.tsv" for fold in range(1, 7)], depth=2000, replicate=1)),
         ('Evo2 ABMIL (10 seeds)', ten_seed_predictions(sorted(seed10.glob('outer_fold_*/predictions.tsv')))),
         ('Evo2 GMM soft assignment', predictions(gmm_predictions(a))),
-        ('Evo2 K-means + XGBoost', predictions([a / 'ont_kmeans_xgb/results/predictions.tsv'],
-                                               sample='biosample_accession')),
+        ('Evo2 K-means + XGBoost', {r['biosample_accession']: (int(r['outer_fold']), r['true_label'],
+                                                               r['predicted_label']) for r in kmeans_rows}),
     ]
     reference = None
     matrices = []
@@ -123,11 +125,8 @@ def main():
             reference = identity
         matrices.append((name, matrix))
 
-    lda_paths = sorted((a / 'ont_kmeans_lda/replications').glob('codebook_*_lda_*/outer_predictions.tsv'))
-    if len(lda_paths) != 9:
-        raise ValueError(f'Expected nine protocol LDA models, found {len(lda_paths)}')
     lda_matrices = []
-    for path in lda_paths:
+    for path in lda_prediction_paths(a):
         values = predictions([path], sample='biosample_accession', truth='environment',
                              predicted='predicted_environment')
         matrix, _ = confusion(values, reference)

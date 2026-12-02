@@ -4,9 +4,7 @@ import argparse,csv,gzip,hashlib,json,sys
 from pathlib import Path
 import numpy as np
 import torch
-ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[5])))
-OUT=ROOT / "pacbio_validation/external_test/train_depth_matched_saturation"
-PANEL=OUT.parent
+from matched_panel import ROOT, OUT, PANEL, MANIFEST, ordered_samples
 BASE=ROOT/'embedding_results/method_benchmark_data_20260503/analyses/ont_taxonomy_matched_depth'
 CODE = Path(__file__).resolve().parents[3] / 'taxonomy'
 sys.path[:0]=[str(CODE/'matched_depth_retrain'),str(CODE/'taxonomy_attention_mil')]
@@ -28,7 +26,7 @@ def main():
         from genus_2000_predict import predict_full_depth
         predict_full_depth(a.fold)
         return
-    samples=rows(PANEL/'packed_panel/samples.tsv');ids=[r['biosample_accession'] for r in samples]
+    samples=ordered_samples();ids=[r['biosample_accession'] for r in samples]
     target=OUT/'ten_train_repeats/taxonomy_abmil_genus'/f'depth_{a.depth:04d}'/f'train_rep_{a.train_rep:02d}'/f'outer_fold_{a.fold:02d}';target.mkdir(parents=True,exist_ok=True)
     hashes=[];errors=[]
     src=BASE/'results/taxonomy_abmil/genus'/f'depth_{a.depth:04d}'/f'train_rep_{a.train_rep:02d}'/f'outer_fold_{a.fold:02d}'
@@ -68,6 +66,6 @@ def main():
     source=str(src)
     assert np.isfinite(result).all() and np.allclose(result.sum(-1),1,atol=1e-5)
     p=target/'probabilities.npz';np.savez_compressed(p,probabilities=result,sample_ids=np.asarray(ids))
-    (target/'COMPLETE.json').write_text(json.dumps({'source':source,'source_model_sha256':hashes,'ont_parity_max_abs_error_by_seed':errors,'probabilities_sha256':sha(p),'script_sha256':sha(Path(__file__)),'python':sys.executable,'training_replicate':a.train_rep,'rank':'genus','depth':a.depth,'fold':a.fold},indent=2)+'\n')
+    (target/'COMPLETE.json').write_text(json.dumps({'source':source,'source_model_sha256':hashes,'ont_parity_max_abs_error_by_seed':errors,'fragment_manifest_sha256':sha(MANIFEST),'probabilities_sha256':sha(p),'script_sha256':sha(Path(__file__)),'python':sys.executable,'training_replicate':a.train_rep,'rank':'genus','depth':a.depth,'fold':a.fold},indent=2)+'\n')
     print('[COMPLETE]',a.depth,a.fold,'parity',errors,flush=True)
 if __name__=='__main__':main()

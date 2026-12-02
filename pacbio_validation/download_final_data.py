@@ -15,8 +15,9 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
-SOURCE = BASE / 'data/screen_20261005/final_confirmed_samples.tsv'
-SCREEN = BASE / 'data/screen_20261005'
+WORKSPACE = Path(os.environ.get("BENCHMARK_WORKSPACE") or os.environ.get("PROJECT_ROOT") or BASE.parent)
+PANEL_ROOT = WORKSPACE / "pacbio_validation"
+SOURCE = PANEL_ROOT / "runs.tsv"
 FIELDS = ('panel', 'environment', 'bioproject', 'biosample', 'run',
           'url', 'relative_path', 'expected_bytes', 'actual_bytes',
           'status', 'error', 'updated_utc')
@@ -36,8 +37,40 @@ def expected_size(url):
         return int(size)
 
 
+def download_path(item):
+    return Path(item['panel']) / item['environment'] / item['bioproject'] / item['biosample'] / (item['run'] + '.fastq.gz')
+
+
+def read_manifest(path):
+    with path.open(newline='') as handle:
+        rows = list(csv.DictReader(handle, delimiter='\t'))
+    if not rows or len({row['run'] for row in rows}) != len(rows):
+        raise ValueError(f"Expected a nonempty list of distinct runs: {path}")
+    for row in rows:
+        if any(not row[k] or Path(row[k]).name != row[k] or row[k] in ('.', '..')
+               for k in ('panel', 'environment', 'bioproject', 'biosample', 'run')):
+            raise ValueError(f"Invalid sample or run identifier in {path}: {row}")
+        if not row['public_fastq_url'].startswith('https://'):
+            raise ValueError(f"Missing HTTPS FASTQ URL for {row['run']}")
+    return rows
+
+
+def remote_sizes(path, selected):
+    sizes = {}
+    if path.is_file():
+        with path.open(newline='') as handle:
+            for row in csv.DictReader(handle, delimiter='\t'):
+                run = row['run']
+                if run not in selected or not row.get('fastq_bytes'):
+                    continue
+                size = int(row['fastq_bytes'])
+                if size <= 0 or sizes.setdefault(run, size) != size:
+                    raise ValueError(f"Invalid or conflicting remote size for {run} in {path}")
+    return sizes
+
+
 def download_one(item, root, known_size=None):
-    relative = Path(item['panel']) / item['environment'] / item['bioproject'] / item['biosample'] / (item['run'] + '.fastq.gz')
+    relative = download_path(item)
     dest = root / relative
     part = dest.with_suffix(dest.suffix + '.part')
     result = {key: item.get(key, '') for key in ('panel', 'environment', 'bioproject', 'biosample', 'run')}
@@ -85,23 +118,17 @@ def download_one(item, root, known_size=None):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--manifest', type=Path, default=SOURCE)
-    parser.add_argument('--output', type=Path, default=BASE / 'downloads')
+    parser.add_argument('--output', type=Path, default=PANEL_ROOT / 'downloads')
     parser.add_argument('--workers', type=int, default=3)
     parser.add_argument('--environment', help='Optional environment to download first/alone')
     args = parser.parse_args()
-    with args.manifest.open(newline='') as handle:
-        rows = list(csv.DictReader(handle, delimiter='\t'))
+    rows = read_manifest(args.manifest)
     if args.environment:
         rows = [r for r in rows if r["environment"] == args.environment]
-    assert rows and all(r['public_fastq_url'].startswith('https://') for r in rows)
+    if not rows or args.workers < 1:
+        parser.error("Select at least one run and one download worker")
     args.output.mkdir(parents=True, exist_ok=True)
-    known_sizes = {}
-    size_manifest = args.output / 'remote_size_manifest.tsv'
-    if size_manifest.exists():
-        with size_manifest.open(newline='') as handle:
-            known_sizes = {r['run']: int(r['fastq_bytes'])
-                           for r in csv.DictReader(handle, delimiter='\t')
-                           if r.get('fastq_bytes')}
+    known_sizes = remote_sizes(args.output / 'remote_size_manifest.tsv', {r['run'] for r in rows})
     status_path = args.output / 'download_status.tsv'
     new_file = not status_path.exists() or status_path.stat().st_size == 0
     with status_path.open('a', newline='') as handle:

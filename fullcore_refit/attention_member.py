@@ -26,6 +26,7 @@ from run_nested_cv import (  # noqa: E402
     make_bags,
     predict as predict_taxonomy,
     train_candidate,
+    write_tsv as write_taxonomy_table,
 )
 
 
@@ -64,28 +65,81 @@ def normalized_metadata(path: Path) -> list[dict[str, str]]:
     return sorted(rows, key=lambda row: (row["environment"], row["benchmark_project_id"], row["biosample_accession"]))
 
 
-def taxonomy_samples(metadata: Path, reports: Path) -> list[dict[str, object]]:
+def taxonomy_samples(metadata: Path, reports: Path, rank: str | None = None, *,
+                     converted_fallback: Path | None = None) -> list[dict[str, object]]:
+    rank_codes = {"family": "F", "genus": "G", "species": "S"}
+    reports = reports.resolve()
+    converted = None
+    if reports.name in rank_codes and (reports.parent / "CONVERSION_MANIFEST.json").is_file():
+        converted = reports
+    elif converted_fallback is not None and (converted_fallback.parent / "CONVERSION_MANIFEST.json").is_file():
+        converted = converted_fallback
+    if rank is None:
+        rank = reports.name if reports == converted else "species"
+    hashes = None
     samples = []
     for row in normalized_metadata(metadata):
-        report = reports / f"{row['biosample_accession']}.report.tsv"
-        species: dict[str, tuple[str, int]] = {}
-        unclassified = root_count = None
+        sample = row["biosample_accession"]
+        report = reports / f"{sample}.report.tsv"
+        use_converted = converted is not None and (reports == converted or not report.exists())
+        rank_code = rank_codes[rank]
+        if use_converted:
+            if converted.name != rank:
+                raise ValueError(f"Expected {rank} reports, received converted {converted.name} reports: {converted}")
+            if hashes is None:
+                manifest = converted.parent / "CONVERSION_MANIFEST.json"
+                entries = json.loads(manifest.read_text())["entries"][rank]
+                hashes = {entry["sample"]: entry["derived_sha256"] for entry in entries}
+            report = converted / report.name
+            if hashes.get(sample) != sha256_file(report):
+                raise ValueError(f"{rank} report differs from its conversion manifest: {report}")
+            rank_code = "S"  # Converted reports relabel the selected rank.
+        counts: dict[str, tuple[str, int]] = {}
+        unclassified, root_count = 0, None
+        codes = set()
         with report.open() as handle:
             for line_number, line in enumerate(handle, start=1):
                 fields = line.rstrip("\n").split("\t")
                 if len(fields) != 6:
                     raise RuntimeError(f"Malformed Kraken2 row {report}:{line_number}")
-                _, clade, _, rank, taxid, name = fields
-                if rank == "U":
+                _, clade, _, code, taxid, name = fields
+                codes.add(code)
+                if code == "U":
                     unclassified = int(clade)
-                elif rank == "R" and taxid == "1":
+                elif code == "R" and taxid == "1":
                     root_count = int(clade)
-                elif rank == "S":
-                    species[taxid] = (name.strip(), int(clade))
-        if unclassified is None or root_count is None or unclassified + root_count != 2000:
+                elif code == rank_code:
+                    if taxid in counts:
+                        raise ValueError(f"Duplicate taxid {taxid}: {report}")
+                    counts[taxid] = (name.strip(), int(clade))
+        if codes == {"U"} and line_number == 1 and unclassified == 2000:
+            root_count = 0
+        if root_count is None or unclassified + root_count != 2000:
             raise RuntimeError(f"Invalid 2,000-read accounting: {report}")
-        samples.append({**row, "report_path": str(report), "species": species})
+        if sum(count for _, count in counts.values()) > root_count:
+            raise ValueError(f"Rank clade counts exceed assigned reads: {report}")
+        if (not use_converted and "S" in codes and codes <= {"U", "R", "S"}
+                and (rank != "species" or reports.name in ("family", "genus"))):
+            raise ValueError(f"Cannot identify {rank} counts in an S-only report: {report}. "
+                             "Supply the full Kraken2 reports or include the rank conversion manifest.")
+        samples.append({**row, "report_path": str(report), "species": counts})
     return samples
+
+
+def predict_taxonomy_panel(model, samples, vocabulary, device):
+    retained = set(vocabulary)
+    indices = [i for i, sample in enumerate(samples)
+               if any(taxid in retained and count > 0 for taxid, (_, count) in sample["species"].items())]
+    n_classes = len(ENVIRONMENTS)
+    probabilities = np.full((len(samples), n_classes), 1 / n_classes, dtype=np.float64)
+    attention = {}
+    if indices:
+        bags = make_bags([samples[i] for i in indices], vocabulary)
+        inferred, weights = predict_taxonomy(model, bags, device)
+        probabilities[indices] = inferred
+        attention = {bag["row"]["biosample_accession"]: (bag, values)
+                     for bag, values in zip(bags, weights, strict=True)}
+    return probabilities, attention
 
 
 def taxonomy_candidate(payload: dict[str, object]) -> TaxonomyCandidate:
@@ -107,12 +161,14 @@ def taxonomy_candidate(payload: dict[str, object]) -> TaxonomyCandidate:
 def run_taxonomy(args: argparse.Namespace, task: dict[str, str], out: Path, device: torch.device) -> None:
     if args.core_reports is None or args.panel_reports is None:
         raise RuntimeError("Taxonomy mode requires core and panel reports")
-    core = taxonomy_samples(args.core_metadata, args.core_reports)
-    panel = taxonomy_samples(args.panel_metadata, args.panel_reports)
+    rank = task["rank"]
+    if args.method_name.startswith("taxonomy_abmil_") and args.method_name != f"taxonomy_abmil_{rank}":
+        raise ValueError(f"Task rank {rank} disagrees with model name {args.method_name}")
+    core = taxonomy_samples(args.core_metadata, args.core_reports, rank)
+    panel = taxonomy_samples(args.panel_metadata, args.panel_reports, rank)
     candidate = taxonomy_candidate(json.loads(task["candidate_json"]))
     vocabulary, names = build_vocabulary(core, candidate.prevalence_min_samples)
     train_bags = make_bags(core, vocabulary)
-    panel_bags = make_bags(panel, vocabulary)
     seed = stable_seed("fullcore_taxonomy_attention", task["source_outer_fold"], task["seed"])
     model, _, _ = train_candidate(
         train_bags, train_bags, candidate, seed,
@@ -121,34 +177,38 @@ def run_taxonomy(args: argparse.Namespace, task: dict[str, str], out: Path, devi
                         selection_smoothing_window=5, device=str(device)),
         device, select_checkpoint=False, fixed_epochs=int(task["selected_refit_epoch"]),
     )
-    probabilities, attentions = predict_taxonomy(model, panel_bags, device)
+    probabilities, attention = predict_taxonomy_panel(model, panel, vocabulary, device)
     model_path = out / "model.pt"
     torch.save({
         "state_dict": model.state_dict(), "candidate": json.loads(task["candidate_json"]),
         "vocabulary": vocabulary, "taxon_names": names, "seed": seed,
         "refit_epoch": int(task["selected_refit_epoch"]),
     }, model_path)
-    write_tsv(out / "predictions.tsv", prediction_rows(normalized_metadata(args.panel_metadata), probabilities))
+    write_tsv(out / "predictions.tsv", prediction_rows(panel, probabilities))
     diagnostics = []
     top = []
-    for bag, weights in zip(panel_bags, attentions, strict=True):
+    for sample in panel:
+        accession = sample["biosample_accession"]
+        bag, weights = attention.get(accession, (None, ()))
         weights = np.asarray(weights, dtype=np.float64)
         order = np.argsort(-weights)
         entropy = float(-(weights * np.log(np.clip(weights, 1e-300, 1.0))).sum())
         diagnostics.append({
-            "biosample_accession": bag["row"]["biosample_accession"], "n_instances": len(weights),
-            "attention_entropy": entropy, "n_eff_inverse_simpson": float(1.0 / np.square(weights).sum()),
+            "biosample_accession": accession, "n_instances": len(weights),
+            "attention_entropy": entropy if weights.size else None,
+            "n_eff_inverse_simpson": float(1.0 / np.square(weights).sum()) if weights.size else None,
             "top1_attention_mass": float(weights[order[:1]].sum()), "top5_attention_mass": float(weights[order[:5]].sum()),
         })
         for rank, index in enumerate(order[:20], start=1):
             taxid = bag["tokens"][int(index)]
             top.append({
-                "biosample_accession": bag["row"]["biosample_accession"], "attention_rank": rank,
+                "biosample_accession": accession, "attention_rank": rank,
                 "taxid": taxid, "taxon_name": names[taxid], "read_count": int(bag["counts"][int(index)]),
                 "attention": float(weights[int(index)]),
             })
     write_tsv(out / "attention_diagnostics.tsv", diagnostics)
-    write_tsv(out / "high_attention_taxa.tsv", top)
+    write_taxonomy_table(out / "high_attention_taxa.tsv", top,
+                         ["biosample_accession", "attention_rank", "taxid", "taxon_name", "read_count", "attention"])
 
 
 def embedding_model(candidate: dict[str, object], input_dim: int) -> FlexibleEncoderAttentionMIL:

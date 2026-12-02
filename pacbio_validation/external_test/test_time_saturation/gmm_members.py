@@ -52,7 +52,8 @@ def main():
         indices = handle["indices"]
     if subset_samples != [row["biosample_accession"] for row in samples]:
         raise RuntimeError("GMM PCA row order differs from shared subsets")
-    responsibilities = [fitted["gmm"].predict_proba(np.asarray(sample)) for sample in matrix]
+    gmm = fitted["gmm"]
+    responsibilities = [gmm.predict_proba(sample[:, :gmm.n_features_in_]) for sample in matrix]
     output = OUT / "gmm_soft_assignment/members" / member
     output.mkdir(parents=True, exist_ok=True)
     result = []

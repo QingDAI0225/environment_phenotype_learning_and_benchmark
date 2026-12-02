@@ -37,7 +37,8 @@ def main() -> None:
     rows = read_tsv(transformed / "panel_samples.tsv")
     if matrix.shape != (len(rows), 2000, 256):
         raise RuntimeError("Unexpected transformed panel shape")
-    membership = np.vstack([fitted["gmm"].predict_proba(np.asarray(sample)).mean(axis=0) for sample in matrix])
+    gmm = fitted["gmm"]
+    membership = np.vstack([gmm.predict_proba(sample[:, :gmm.n_features_in_]).mean(axis=0) for sample in matrix])
     probabilities = downstream_probabilities(fitted["transform"], fitted["classifier"], membership)
     out = ROOT / "pacbio_validation/external_test/gmm_soft_assignment/members" / member
     out.mkdir(parents=True, exist_ok=True)

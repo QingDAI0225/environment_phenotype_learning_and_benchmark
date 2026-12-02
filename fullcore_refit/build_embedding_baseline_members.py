@@ -2,6 +2,7 @@
 """Freeze finalized K-means and GMM external full-core refit selections."""
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 from pathlib import Path
@@ -14,9 +15,14 @@ OUT = fullcore_root(PROJECT) / "inputs"
 
 
 def main() -> None:
+    methods = ("kmeans_xgb", "gmm_soft_assignment", "kmeans_lda")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--method", choices=("all", *methods), default="all")
+    args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     sources = []
-    for method in ("kmeans_xgb", "gmm_soft_assignment", "kmeans_lda"):
+    counts = {}
+    for method in (methods if args.method == "all" else (args.method,)):
         rows = []
         for fold in range(1, 7):
             reps = range(1, 10) if method == "kmeans_lda" else range(1, 4)
@@ -43,9 +49,12 @@ def main() -> None:
                 sources.append({"method": method, "fold": fold, "rep": rep,
                                 "selected_candidate_path": str(path), "sha256": sha256_file(path)})
         write_tsv(OUT / f"{method}_members.tsv", rows)
-    write_json(OUT / "embedding_baseline_selections.json", {"n_xgb": 18, "n_gmm": 18,
-               "n_lda": 54, "sources": sources, "implementation_sha256": sha256_file(Path(__file__))})
-    print("Frozen 18 K-means XGB, 18 GMM and 54 K-means LDA external members")
+        counts[method] = len(rows)
+    stem = "embedding_baseline" if args.method == "all" else args.method
+    count_keys = {"kmeans_xgb": "n_xgb", "gmm_soft_assignment": "n_gmm", "kmeans_lda": "n_lda"}
+    write_json(OUT / f"{stem}_selections.json", {**{count_keys[k]: v for k, v in counts.items()},
+               "sources": sources, "implementation_sha256": sha256_file(Path(__file__))})
+    print(", ".join(f"{method}: {count} members" for method, count in counts.items()))
 
 
 if __name__ == "__main__": main()

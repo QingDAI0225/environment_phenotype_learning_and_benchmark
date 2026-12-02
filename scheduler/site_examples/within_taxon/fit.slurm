@@ -17,9 +17,8 @@ cd "$REPO_ROOT"
 "$WITHIN_TAXON_PYTHON" - "$SLURM_ARRAY_TASK_ID" <<'PY'
 import sys
 sys.path.insert(0,'within_taxon')
-from run import run_unit
+from run import run_units
 task=int(sys.argv[1]);rep='evo2' if task<=500 else 'tnf'
 chunk=task if task<=500 else task-500
-for permutation in range(10*(chunk-1)+1,10*chunk+1):
-    run_unit(permutation,rep)
+run_units(range(10*(chunk-1)+1,10*chunk+1),rep)
 PY

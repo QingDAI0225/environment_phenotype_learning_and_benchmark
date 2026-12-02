@@ -9,24 +9,23 @@
 #SBATCH -e slurm_logs/fit_classical_%A_%a.err
 set -euo pipefail
 BENCHMARK_REPO="${BENCHMARK_REPO:-${SLURM_SUBMIT_DIR:-$PWD}}"
-PROJECT_ROOT="${PROJECT_ROOT:-${SLURM_SUBMIT_DIR:-$PWD}}"
+PROJECT_ROOT="${PROJECT_ROOT:-${BENCHMARK_WORKSPACE:-${SLURM_SUBMIT_DIR:-$PWD}}}"
 export PROJECT_ROOT
 : "${METHOD:?}" "${DEPTH_SET:?}" "${SLURM_ARRAY_TASK_ID:?}"
 PROJECT=${PROJECT_ROOT}
 ROOT=$PROJECT/embedding_results/method_benchmark_data_20260503/analyses/ont_taxonomy_matched_depth
-case "$METHOD" in xgb) RANK=family;; elastic_net) RANK=species;; *) exit 2;; esac
-TASK=$((SLURM_ARRAY_TASK_ID-1))
-TRAIN_REP=$((TASK%10+1))
-FOLD=$((TASK/10%6+1))
-if [[ $DEPTH_SET == 2000 ]]; then DEPTH=2000; REPORT_ROOT=$ROOT/reports_2000
-elif [[ $DEPTH_SET == low9 ]]; then
-  DEPTHS=(5 10 20 50 100 300 500 1000 1500)
-  DEPTH=${DEPTHS[$((TASK/60))]}; REPORT_ROOT=$ROOT/reports_low9
-else exit 2; fi
+case "$METHOD" in
+  xgb) RANK=family; runtime=xgb_only ;;
+  elastic_net) RANK=species; runtime=ml ;;
+  *) exit 2 ;;
+esac
+source "$BENCHMARK_REPO/scheduler/site_examples/shared/matched_depth_task.sh"
+REPORT_ROOT="$ROOT/reports_$DEPTH_SET"
 test -f "$REPORT_ROOT/REPORTS_COMPLETE.json"
 export PYTHONNOUSERSITE=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=4
 unset PYTHONPATH
-exec "$PROJECT/conda_envs/method_benchmark_ml_v2/bin/python" "${BENCHMARK_REPO}/taxonomy/matched_depth_retrain/classical.py" \
+ENV_PATH="${ENV_PATH:-$(bash "$BENCHMARK_REPO/scheduler/site_examples/shared/resolve_method_benchmark_env.sh" "$runtime")}"
+exec "$ENV_PATH/bin/python" "${BENCHMARK_REPO}/taxonomy/matched_depth_retrain/classical.py" \
   --method "$METHOD" --rank "$RANK" --depth "$DEPTH" --outer-fold "$FOLD" \
   --train-replicate "$TRAIN_REP" \
   --subset-manifest "$REPORT_ROOT/sampled_read_id_manifest.tsv" \

@@ -8,13 +8,14 @@
 #SBATCH -o slurm_logs/tnf_abmil_%A_%a.out
 #SBATCH -e slurm_logs/tnf_abmil_%A_%a.err
 set -euo pipefail
-PROJECT_ROOT="${PROJECT_ROOT:-${SLURM_SUBMIT_DIR:-$PWD}}"
+PROJECT_ROOT="${PROJECT_ROOT:-${BENCHMARK_WORKSPACE:-${SLURM_SUBMIT_DIR:-$PWD}}}"
 export PROJECT_ROOT
 PROJECT=${PROJECT_ROOT}
-PACKAGE=${RELEASE_PACKAGE:-${SLURM_SUBMIT_DIR:-$PWD}}
+PACKAGE=${RELEASE_PACKAGE:-${BENCHMARK_REPO:-${SLURM_SUBMIT_DIR:-$PWD}}}
 export PYTHONNOUSERSITE=1 TORCH_DISABLE_DYNAMO=1
-export LD_LIBRARY_PATH="$PROJECT/conda_envs/method_benchmark_attention_optuna_v1/lib:${LD_LIBRARY_PATH:-}"
-"$PROJECT/conda_envs/method_benchmark_attention_optuna_v1/bin/python" \
+ENV_PATH="${ENV_PATH:-$(bash "$PACKAGE/scheduler/site_examples/shared/resolve_method_benchmark_env.sh" attention_optuna)}"
+export LD_LIBRARY_PATH="$ENV_PATH/lib:${LD_LIBRARY_PATH:-}"
+"$ENV_PATH/bin/python" \
   "$PACKAGE/evaluation/test_time_saturation/run_tnf.py" \
   --fold "$SLURM_ARRAY_TASK_ID" \
   --out-root "$PROJECT/embedding_results/method_benchmark_data_20260503/analyses/ont_test_time_depth"

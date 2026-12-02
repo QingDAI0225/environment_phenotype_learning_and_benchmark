@@ -9,7 +9,7 @@
 #SBATCH -e slurm_logs/fit_%A_%a.err
 set -euo pipefail
 BENCHMARK_REPO="${BENCHMARK_REPO:-${SLURM_SUBMIT_DIR:-$PWD}}"
-PROJECT_ROOT="${PROJECT_ROOT:-${SLURM_SUBMIT_DIR:-$PWD}}"
+PROJECT_ROOT="${PROJECT_ROOT:-${BENCHMARK_WORKSPACE:-${SLURM_SUBMIT_DIR:-$PWD}}}"
 export PROJECT_ROOT
 : "${DEPTH_SET:?}" "${SLURM_ARRAY_TASK_ID:?}"
 PROJECT=${PROJECT_ROOT}
@@ -17,14 +17,8 @@ BASE=$PROJECT/embedding_results/method_benchmark_data_20260503
 ROOT=$BASE/analyses/ont_gmm_matched_depth
 GMM=$BASE/analyses/ont_gmm_full_depth
 FROZEN=$BASE/analyses/ont_read_subsets
-TASK=$((SLURM_ARRAY_TASK_ID-1))
-TRAIN_REP=$((TASK%10+1))
-FOLD=$((TASK/10%6+1))
-if [[ $DEPTH_SET == 2000 ]]; then DEPTH=2000; SUBSET=$FROZEN/subsets_2000.tsv
-elif [[ $DEPTH_SET == low9 ]]; then
-  DEPTHS=(5 10 20 50 100 300 500 1000 1500)
-  DEPTH=${DEPTHS[$((TASK/60))]}; SUBSET=$FROZEN/subsets_nine.tsv
-else exit 2; fi
+source "$BENCHMARK_REPO/scheduler/site_examples/shared/matched_depth_task.sh"
+if [[ $DEPTH_SET == 2000 ]]; then SUBSET=$FROZEN/subsets_2000.tsv; else SUBSET=$FROZEN/subsets_nine.tsv; fi
 export PYTHONNOUSERSITE=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
 unset PYTHONPATH
 exec "${GMM_PYTHON:-python}" \

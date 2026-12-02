@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import csv
 import os
 from pathlib import Path
@@ -204,7 +205,17 @@ def write_biosample_summary(rows: list[dict[str, str]], parsed: dict[str, dict[s
 
 def main() -> None:
     SUMMARY_DIR.mkdir(parents=True, exist_ok=True)
-    rows = load_manifest()
+    parser = argparse.ArgumentParser(description="Build the family, genus and species count tables")
+    parser.add_argument("--reports", type=Path, help="ONT Kraken2 reports named BIOSAMPLE.report.tsv")
+    args = parser.parse_args()
+    if args.reports is None:
+        rows = load_manifest()
+    else:
+        metadata = Path(__file__).resolve().parents[2] / "metadata/core_samples.tsv"
+        with metadata.open(newline="") as handle:
+            rows = list(csv.DictReader(handle, delimiter="\t"))
+        for row in rows:
+            row["report_path"] = str(args.reports / f"{row['biosample_accession']}.report.tsv")
     parsed: dict[str, dict[str, object]] = {}
     for row in rows:
         biosample = row["biosample_accession"]

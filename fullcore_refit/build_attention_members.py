@@ -2,6 +2,7 @@
 """Freeze ABMIL refit members from the accepted 2,000-fragment configurations."""
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 
@@ -34,15 +35,27 @@ def freeze(method: str, rank: str, n_seeds: int) -> list[dict[str, object]]:
 
 
 def main() -> None:
+    ranks = ("family", "genus", "species")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--method", choices=("all", "evo2_abmil", *(f"taxonomy_abmil_{r}" for r in ranks)), default="all")
+    method = parser.parse_args().method
     OUT.mkdir(parents=True, exist_ok=True)
-    for rank in ("family", "genus", "species"):
-        write_tsv(OUT / f"taxonomy_abmil_{rank}_members.tsv", freeze("taxonomy_abmil", rank, 3))
-    write_tsv(OUT / "evo2_abmil_3seed_members.tsv", freeze("evo2_abmil", "none", 3))
-    write_tsv(OUT / "evo2_abmil_10seed_members.tsv", freeze("evo2_abmil", "none", 10))
-    write_json(OUT / "attention_selections.json", {"n_taxonomy_members": 54,
-                 "n_evo2_members": 60, "fixed_seeds": list(FIXED_SEEDS),
-                 "implementation_sha256": sha256_file(Path(__file__))})
-    print("Frozen taxonomy ABMIL 3×18 and Evo2 ABMIL 6×10 configurations")
+    n_taxonomy = n_evo2 = 0
+    for rank in ranks:
+        if method in ("all", f"taxonomy_abmil_{rank}"):
+            rows = freeze("taxonomy_abmil", rank, 3)
+            write_tsv(OUT / f"taxonomy_abmil_{rank}_members.tsv", rows)
+            n_taxonomy += len(rows)
+    if method in ("all", "evo2_abmil"):
+        for seeds in (3, 10):
+            rows = freeze("evo2_abmil", "none", seeds)
+            write_tsv(OUT / f"evo2_abmil_{seeds}seed_members.tsv", rows)
+        n_evo2 = len(rows)
+    stem = "attention" if method == "all" else method
+    write_json(OUT / f"{stem}_selections.json", {"n_taxonomy_members": n_taxonomy, "n_evo2_members": n_evo2,
+               "fixed_seeds": list(FIXED_SEEDS), "implementation_sha256": sha256_file(Path(__file__))})
+    print(f"Prepared {n_taxonomy} taxonomy and {n_evo2} Evo2 ABMIL members")
+
 
 
 if __name__ == "__main__":

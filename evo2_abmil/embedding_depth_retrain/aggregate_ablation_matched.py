@@ -12,6 +12,7 @@ import numpy as np
 from sklearn.metrics import f1_score
 
 import run_matched as source
+from run_ablation_matched import selection_unit
 
 ENV = source.ENV_ORDER
 
@@ -25,6 +26,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--method', choices=('mean_pooling', 'tnf_abmil'), required=True)
     parser.add_argument('--units-root', type=Path, required=True)
+    parser.add_argument('--full-depth-root', type=Path, help='Full-depth units written by run.py')
     parser.add_argument('--source-root', type=Path, required=True)
     parser.add_argument('--out-dir', type=Path, required=True)
     args = parser.parse_args()
@@ -37,8 +39,7 @@ def main() -> None:
             for fold in range(1, 7):
                 unit = (args.units_root / args.method / f'depth_{depth:04d}' /
                         f'train_rep_{train_rep:02d}' / f'outer_fold_{fold:02d}')
-                selected_source = (args.source_root / f'depth_{depth:04d}' /
-                                   f'train_rep_{train_rep:02d}' / f'outer_fold_{fold:02d}')
+                selected_source = selection_unit(args.source_root, args.full_depth_root, depth, train_rep, fold)
                 complete = json.loads((unit / 'COMPLETE.json').read_text())
                 manifest_path = unit / 'run_manifest.json'
                 if complete['run_manifest_sha256'] != source.sha256_file(manifest_path):

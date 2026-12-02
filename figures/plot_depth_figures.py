@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Render the combined ONT and PacBio depth figures from the packaged summaries."""
+"""Plot ONT and PacBio read-depth results."""
 
+import argparse
 from pathlib import Path
 import sys
 
@@ -17,6 +18,7 @@ ONT = ROOT / "results" / "ont_depth"
 sys.path.insert(0, str(ROOT))
 from evaluation.test_time_saturation.aggregate import DEPTHS, SPECS, read
 PACBIO = ROOT / "pacbio_validation" / "external_test" / "results"
+PACBIO_SUMMARIES = tuple(PACBIO / name / "summary.tsv" for name in ("matched_depth", "test_time"))
 FORMATS = ("png", "pdf", "svg")
 ONT_STEM = "ont_depth_saturation_AB"
 PACBIO_STEM = "pacbio_depth_saturation_ABCD"
@@ -105,7 +107,7 @@ def draw_ont():
     save(fig, ONT_STEM)
 
 
-def draw_pacbio():
+def draw_pacbio(summaries=PACBIO_SUMMARIES):
     protocols = (
         ("Depth-matched testing with the {dataset} dataset", "matched_depth", "evo2_abmil"),
         ("Reduced test depth with the {dataset} dataset", "test_time", "evo2_abmil_3seed"),
@@ -113,8 +115,8 @@ def draw_pacbio():
     panels = (("typical", 48), ("challenging", 85))
     fig, axes = plt.subplots(2, 2, figsize=(13.6, 8.1), sharex=True, sharey=True, facecolor="white")
     fig.subplots_adjust(left=.082, right=.979, bottom=.213, top=.91, hspace=.28, wspace=.115)
-    for (template, directory, evo2_key), row_axes, letters in zip(protocols, axes, ("AB", "CD"), strict=True):
-        rows = read(PACBIO / directory / "summary.tsv")
+    for (template, directory, evo2_key), table, row_axes, letters in zip(protocols, summaries, axes, ("AB", "CD"), strict=True):
+        rows = read(table)
         for (panel, n_samples), ax, letter in zip(panels, row_axes, letters, strict=True):
             for method, label, color, marker in PACBIO_METHODS:
                 key = evo2_key if method == "evo2_abmil" else method
@@ -140,10 +142,14 @@ def draw_pacbio():
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pacbio-summaries", type=Path, nargs=2, metavar=("MATCHED_TSV", "TEST_TIME_TSV"),
+                        default=PACBIO_SUMMARIES)
+    args = parser.parse_args()
     with plt.rc_context({"font.family": "DejaVu Sans", "pdf.fonttype": 42, "svg.fonttype": "none",
                          "svg.hashsalt": "benchmark-depth-figures"}):
         draw_ont()
-        draw_pacbio()
+        draw_pacbio(args.pacbio_summaries)
 
 
 if __name__ == "__main__":

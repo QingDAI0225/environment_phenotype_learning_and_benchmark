@@ -6,6 +6,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -16,7 +17,7 @@ import torch
 
 HERE = Path(__file__).resolve().parent
 PACKAGE = HERE.parents[1]
-PROJECT = HERE.parents[3]
+PROJECT = Path(os.environ.get("BENCHMARK_WORKSPACE") or os.environ.get("PROJECT_ROOT") or HERE.parents[3]).resolve()
 sys.path[:0] = [str(PACKAGE / "evo2_abmil/reference_source/attention_mil"),
                 str(PACKAGE / "evo2_abmil/reference_source/shared"),
                 str(PACKAGE / "evo2_abmil/reference_source/environment_attention_optuna")]

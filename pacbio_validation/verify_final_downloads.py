@@ -1,69 +1,92 @@
 #!/usr/bin/env python3
-"""Check that every accepted FASTQ exists and has a valid complete gzip stream."""
+"""Verify byte counts and gzip CRCs for the selected PacBio FASTQs, then refresh their timestamps."""
+import argparse
 import csv
 import gzip
-import time
-from concurrent.futures import ThreadPoolExecutor, as_completed
+import os
+import zlib
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-BASE = Path(__file__).resolve().parent
-SOURCE = BASE / 'data/screen_20261005/final_confirmed_samples.tsv'
-ROOT = BASE / 'downloads'
-SIZE_MANIFEST = ROOT / 'remote_size_manifest.tsv'
+from download_final_data import PANEL_ROOT, SOURCE, download_path, read_manifest, remote_sizes, stamp
 
 
-def check(row):
-    path = ROOT / row['panel'] / row['environment'] / row['bioproject'] / row['biosample'] / (row['run'] + '.fastq.gz')
-    status = 'ok'
-    error = ''
-    size = path.stat().st_size if path.exists() else 0
-    if not path.exists():
-        status, error = 'missing', 'file not present'
-    else:
-        try:
-            with gzip.open(path, 'rb') as handle:
-                while handle.read(8 * 1024 * 1024):
+def expected_sizes(root, rows):
+    selected = {r["run"]: r for r in rows}
+    sizes = remote_sizes(root / "remote_size_manifest.tsv", selected)
+    last = {}
+    status = root / "download_status.tsv"
+    if status.is_file():
+        with status.open(newline="") as handle:
+            for record in csv.DictReader(handle, delimiter="\t"):
+                run = record["run"]
+                if run in selected and record["url"] == selected[run]["public_fastq_url"] and (
+                        record["relative_path"] == str(download_path(selected[run]))):
+                    last[run] = record
+    for run, record in last.items():
+        if record["status"] in ("downloaded", "already_complete"):
+            size = int(record["expected_bytes"])
+            if size <= 0 or int(record["actual_bytes"]) != size or sizes.setdefault(run, size) != size:
+                raise ValueError(f"Conflicting download sizes for {run} in {root}")
+    return sizes
+
+
+def check_crc(row):
+    try:
+        with Path(row["path"]).open("rb") as raw:
+            if raw.read(2) != b"\x1f\x8b":
+                raise gzip.BadGzipFile("Missing gzip signature")
+            raw.seek(0)
+            with gzip.GzipFile(fileobj=raw) as stream:
+                while stream.read(8 * 1024 * 1024):
                     pass
-        except Exception as exc:
-            status, error = 'invalid_gzip', str(exc)
-    return {'panel': row['panel'], 'environment': row['environment'],
-            'bioproject': row['bioproject'], 'biosample': row['biosample'],
-            'run': row['run'], 'path': str(path), 'bytes': size,
-            'status': status, 'error': error}
+        row["status"] = "ok"
+    except (OSError, EOFError, zlib.error) as exc:
+        row.update(status="invalid_gzip", error=str(exc))
+    return row
 
 
-with SOURCE.open(newline='') as handle:
-    rows = list(csv.DictReader(handle, delimiter='\t'))
-with SIZE_MANIFEST.open(newline='') as handle:
-    expected = {row['run']: int(row['fastq_bytes'])
-                for row in csv.DictReader(handle, delimiter='\t')}
-assert len(rows) == len(expected) == 305
-missing_or_wrong = []
-for row in rows:
-    path = ROOT / row['panel'] / row['environment'] / row['bioproject'] / row['biosample'] / (row['run'] + '.fastq.gz')
-    if not path.is_file() or path.stat().st_size != expected[row['run']]:
-        missing_or_wrong.append(row['run'])
-if missing_or_wrong:
-    print(f'Download incomplete or wrong size for {len(missing_or_wrong)} runs: {missing_or_wrong}')
-    raise SystemExit(1)
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--manifest", type=Path, default=SOURCE)
+    parser.add_argument("--download-root", type=Path, default=PANEL_ROOT / "downloads")
+    parser.add_argument("--workers", type=int, default=2)
+    args = parser.parse_args()
+    if args.workers < 1 or not args.download_root.is_dir():
+        parser.error("Provide an existing download directory and at least one worker")
+    rows = read_manifest(args.manifest)
+    sizes = expected_sizes(args.download_root, rows)
+    checked = []
+    for row in rows:
+        path = args.download_root / download_path(row)
+        expected = sizes.get(row["run"])
+        actual = path.stat().st_size if path.is_file() else None
+        status = "pending_crc"
+        if actual is None:
+            status = "missing"
+        elif expected is None:
+            status = "missing_expected_size"
+        elif expected != actual:
+            status = "wrong_size"
+        checked.append({**{k: row[k] for k in ("panel", "environment", "bioproject", "biosample", "run")},
+                        "path": str(path), "expected_bytes": expected, "bytes": actual, "status": status, "error": ""})
+    if all(row["status"] == "pending_crc" for row in checked):
+        with ThreadPoolExecutor(max_workers=args.workers) as pool:
+            checked = list(pool.map(check_crc, checked))
+    report = args.download_root / "verification.tsv"
+    with report.open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(checked[0]), delimiter="\t")
+        writer.writeheader()
+        writer.writerows(checked)
+    failures = [f"{r['run']} ({r['status']})" for r in checked if r["status"] not in ("ok", "pending_crc")]
+    if failures:
+        raise SystemExit(f"Verification failed: {', '.join(failures)}. See {report}")
+    for row in checked:
+        os.utime(row["path"], None)
+    message = f"{stamp()}\tVerified and touched {len(checked)} FASTQ files from {args.manifest.resolve()}"
+    (args.download_root / "touch_complete.txt").write_text(message + "\n")
+    print(message)
 
-# Refresh timestamps after all FASTQ files pass byte-size verification.
-touched_at = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
-for row in rows:
-    path = ROOT / row['panel'] / row['environment'] / row['bioproject'] / row['biosample'] / (row['run'] + '.fastq.gz')
-    path.touch()
-(ROOT / 'touch_complete.txt').write_text(
-    f'{touched_at}\t305 FASTQ files touched after complete byte-size verification\n')
-print(f'Touched all 305 complete FASTQ files at {touched_at}', flush=True)
 
-with ThreadPoolExecutor(max_workers=2) as executor:
-    checked = [future.result() for future in as_completed(executor.submit(check, row) for row in rows)]
-checked.sort(key=lambda row: (row['panel'], row['environment'], row['bioproject'], row['biosample']))
-with (ROOT / 'verification.tsv').open('w', newline='') as handle:
-    writer = csv.DictWriter(handle, fieldnames=list(checked[0]), delimiter='\t')
-    writer.writeheader()
-    writer.writerows(checked)
-passed = sum(row['status'] == 'ok' for row in checked)
-print(f'{passed}/{len(checked)} complete gzip files')
-if passed != len(checked):
-    raise SystemExit(1)
+if __name__ == "__main__":
+    main()

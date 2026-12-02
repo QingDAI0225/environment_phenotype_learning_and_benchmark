@@ -2,8 +2,6 @@
 """Apply each ONT core depth-matched model to the same-depth PacBio subsets."""
 from __future__ import annotations
 
-import csv
-import hashlib
 import json
 import pickle
 import sys
@@ -13,11 +11,8 @@ from types import SimpleNamespace
 import numpy as np
 import torch
 
-ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[5])))
-PANEL = ROOT / "pacbio_validation/external_test"
-FIXED = PANEL / "test_time_saturation"
-OUT = ROOT / "pacbio_validation/external_test/train_depth_matched_saturation"
-ANALYSES = ROOT / "embedding_results/method_benchmark_data_20260503/analyses"
+from matched_panel import ANALYSES, CLASSES, DEPTHS, FIXED, OUT, PANEL, ROOT, digest, read_tsv
+
 REPO = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(REPO / part) for part in
                 ("evo2_abmil/reference_source/attention_mil", "evo2_abmil/reference_source/shared",
@@ -25,22 +20,7 @@ sys.path[:0] = [str(REPO / part) for part in
 from run_nested_racing_trial import make_model  # noqa: E402
 from run_read_level_inference import apply_read_space, evaluate_bags  # noqa: E402
 
-DEPTHS = (5, 10, 20, 50, 100, 300, 500, 1000, 1500, 2000)
-CLASSES = ("Freshwater", "Gut", "Marine", "Soil", "Wastewater")
 EMBEDDING_ORDER = ("Gut", "Soil", "Marine", "Freshwater", "Wastewater")
-
-
-def digest(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as handle:
-        for block in iter(lambda: handle.read(8 * 1024 * 1024), b""):
-            h.update(block)
-    return h.hexdigest()
-
-
-def read_tsv(path: Path) -> list[dict[str, str]]:
-    with path.open(newline="") as handle:
-        return list(csv.DictReader(handle, delimiter="\t"))
 
 
 def checked_checkpoints(source: Path, depth: int, fold: int) -> tuple[list[dict], list[str]]:

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import fcntl
 import gzip
 import hashlib
 import json
@@ -218,6 +219,30 @@ def write_outputs(out_dir: Path, row: dict[str, str], selected: list[SelectedRea
             path.unlink(missing_ok=True)
 
 
+def file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as source:
+        for block in iter(lambda: source.read(8 * 1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def matching_sample(outputs, input_path, row, args) -> bool:
+    fasta, selection, receipt = outputs
+    expected = {key: row[key] for key in ("panel", "environment", "bioproject", "biosample")}
+    expected.update(run_accession=row["run"], base_seed=args.seed, fragment_length=args.fragment_len,
+                    reads_selected=args.reads_per_run, fasta_records=args.reads_per_run,
+                    input_compressed_bytes=input_path.stat().st_size)
+    try:
+        summary = json.loads(receipt.read_text())
+        return (isinstance(summary, dict) and all(summary.get(k) == v for k, v in expected.items())
+                and file_sha256(fasta) == summary.get("fasta_sha256")
+                and file_sha256(selection) == summary.get("selection_tsv_sha256")
+                and file_sha256(input_path) == summary.get("input_compressed_sha256"))
+    except (FileNotFoundError, ValueError):
+        return False
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=REGISTER)
@@ -229,7 +254,10 @@ def main() -> None:
     parser.add_argument("--reads-per-run", type=int, default=2000)
     parser.add_argument("--fragment-len", type=int, default=4000)
     parser.add_argument("--seed", type=int, default=20261006)
-    parser.add_argument("--overwrite", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--overwrite", action="store_true")
+    mode.add_argument("--resume", action="store_true",
+                      help="Reuse matching samples and recompute incomplete outputs or changed inputs.")
     args = parser.parse_args()
     if args.reads_per_run < 1 or args.fragment_len < 1:
         parser.error("--reads-per-run and --fragment-len must be positive")
@@ -241,13 +269,25 @@ def main() -> None:
     )
     if not input_path.is_file():
         raise FileNotFoundError(input_path)
+    locks = args.out_dir / ".locks"
+    locks.mkdir(parents=True, exist_ok=True)
+    with (locks / f"{run}.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        sample_run(args, row, input_path)
+
+
+def sample_run(args, row, input_path) -> None:
+    run = row["run"]
     outputs = [args.out_dir / f"{run}.{suffix}" for suffix in
                ("fragments.fasta", "selection.tsv", "summary.json")]
-    if not args.overwrite and any(path.exists() for path in outputs):
+    if args.resume and matching_sample(outputs, input_path, row, args):
+        print(f"[SKIP] {run}: input, sampling settings and outputs match", flush=True)
+        return
+    if not (args.resume or args.overwrite) and any(path.exists() for path in outputs):
         raise FileExistsError(f"output already exists for {run}; pass --overwrite to recompute")
     selected, stats = select_reads(input_path, run, args.seed, args.reads_per_run, args.fragment_len)
     write_outputs(args.out_dir, row, selected, stats, input_path, args.seed, args.fragment_len,
-                  overwrite=args.overwrite)
+                  overwrite=args.overwrite or args.resume)
     print(
         f"[OK] {run} biosample={row['biosample']} selected={len(selected)} "
         f"qualifying={stats['reads_qualifying']} scanned={stats['reads_scanned']} "

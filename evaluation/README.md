@@ -1,24 +1,33 @@
 # ONT evaluation
 
-This directory computes the ONT benchmark tables and read-depth summaries described in Methods 4.2 and 4.5. The [results](../results/) and [plotting scripts](../figures/) are included.
+Table 1 and Fig. 1 use predictions for the 150 held-out ONT BioSamples. Run from the repository root with `BENCHMARK_WORKSPACE` set to the directory where the models wrote their predictions.
 
-Set `BENCHMARK_WORKSPACE` to the data directory where the ONT models wrote their held-out predictions.
+## Fig. 1. ONT read depth
 
-To draw Supplementary Fig. S1, run `python figures/plot_core_oof_confusion.py --output-prefix ../core_oof_confusion/matrix` from the repository root.
+```mermaid
+---
+config:
+  flowchart:
+    rankSpacing: 26
+    nodeSpacing: 24
+    padding: 9
+    wrappingWidth: 240
+---
+flowchart TB
+    ont["ONT 4-kb fragments"]
+    evo["Evo2 embeddings"]
+    tnf["4-mer frequencies (TNF)"]
+    kr["Kraken2 taxon counts"]
+    fit["Fit models in six<br/>BioProject folds"]
+    a["Matched depth<br/>Held-out macro-F1"]
+    b["Reduced test depth<br/>Held-out macro-F1"]
+    ont --> evo & tnf & kr
+    evo & tnf & kr --> fit
+    fit --> a & b
+    classDef default fill:#e1eef9,stroke:#3c709b,color:#153754
+```
 
-## Predictions and model files
-
-The result tables suffice to redraw the figures. Rebuilding models requires the original reads, reference databases and model weights.
-
-| Files read by a later step | How they are produced |
-| --- | --- |
-| Evo2 embeddings and the packed ONT matrix used by GMM and K-means LDA | [embed_group.py](../embedding/embed_group.py) writes the read embeddings. [prepare_packed_embeddings.py](../gmm_soft_assignment/mixture_model/prepare_packed_embeddings.py) reads them through the run index and writes `embeddings.npy`, `samples.tsv` and completion records. |
-| GMM PCA cache | [run_nested_cv.py](../gmm_soft_assignment/mixture_model/run_nested_cv.py) with `--phase prewarm` writes `transformed.npy`, `samples.tsv`, `pca.npz` and `COMPLETE.json`. The full-depth runner can reuse these files. The matched-depth runner fits PCA directly from the training reads at the selected depth. |
-| Full-core Evo2 ABMIL PCA for fixed-model PacBio inference | [build_embedding_pca_cache.py](../fullcore_refit/build_embedding_pca_cache.py) fits the scaler and PCA on ONT reads and writes the training features and `transform.pkl` used for PacBio projection. |
-| K-means XGBoost candidate caches | The [abundance builder](../kmeans_xgb/kmeans/build_end_to_end_kmeans_feature_cache.py) writes `cache_manifest.tsv` and the fold-level inputs. The [centroid builder](../kmeans_xgb/kmeans/build_centroid_diagnostic_feature_cache.py) adds the candidate directories with `centroid_feature_manifest.tsv`. Both are accepted by `run_nested_cv.py --candidate-dir`. |
-| ONT and PacBio model predictions | The method-specific training scripts save the ONT fold checkpoints. [Full-core refits](../fullcore_refit/) produce the members used for fixed-model PacBio testing. The [PacBio evaluation](../pacbio_validation/external_test/) contains the prediction and scoring scripts; its prediction tables are included. |
-
-After fitting the six outer folds at each depth, pool their held-out predictions to obtain one macro-F1 per training and test repeat. Run the following for family XGBoost, species elastic net, species ABMIL, Evo2 ABMIL and GMM soft assignment.
+After the six outer folds finish at each training depth, pool their predictions to obtain one macro-F1 per training and test repeat.
 
 ```bash
 analyses="$BENCHMARK_WORKSPACE/embedding_results/method_benchmark_data_20260503/analyses"
@@ -27,9 +36,17 @@ for method in taxonomy_xgb taxonomy_elastic_net taxonomy_abmil evo2_abmil gmm_so
 done
 ```
 
-The [taxonomy](../taxonomy/README.md) and [Evo2](../evo2_abmil/README.md) workflows score genus ABMIL, the ten-seed ensemble and the pooling controls. Once these summaries and the reduced-test-depth predictions are available, run the following from the repository root.
+The [taxonomy](../taxonomy/README.md) and [Evo2](../evo2_abmil/README.md) workflows produce the genus ABMIL, ten-seed ensemble and pooling-control scores. With those scores and the [reduced-test-depth predictions](test_time_saturation/README.md) in place, generate Table 1 and the two Fig. 1 data tables.
 
 ```bash
 python reproduce.py core
 python reproduce.py ont-test-time
 ```
+
+For each taxonomy method and rank, `core` uses all six fold files. If none are present, it reads the complete pooled prediction table. If only some folds are present, it lists the missing folds.
+
+For K-means + XGBoost, Table 1 and the confusion matrix use the six fold predictions directly and check their search settings. A results directory containing only the pooled predictions is also supported.
+
+For K-means + LDA, Table 1 and the confusion matrix average over the nine combinations of three codebooks and three LDA fits per codebook.
+
+Table 1 is in [results/tables](../results/tables/) and the depth summaries are in [results/ont_depth](../results/ont_depth/). See the [plotting commands](../figures/README.md) for Fig. 1 and the supplementary confusion matrices.

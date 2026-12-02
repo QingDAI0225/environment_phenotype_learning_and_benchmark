@@ -29,7 +29,7 @@ def panel_a(ax, records, measure):
             for model, x, shift, face in (("evo2", x_evo2, -.13, "#737D87"),
                                           ("tnf", x_tnf, .13, "#AEB7C0")):
                 y_model = y + shift
-                null_x = row[f"{model}_null_accuracy"]
+                null_x = row[f"{model}_null_mean_ba_minus_chance"]
                 ax.plot((null_x, x), (y_model, y_model), color="#B8C0C8",
                         lw=1.1, zorder=1)
                 ax.scatter(null_x, y_model, marker=marker, s=42, facecolor=face,

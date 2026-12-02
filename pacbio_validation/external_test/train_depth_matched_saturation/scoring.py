@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 from sklearn.metrics import accuracy_score, balanced_accuracy_score, f1_score
 
-from evo2_inference import CLASSES, DEPTHS, OUT, PANEL, digest, read_tsv
+from matched_panel import CLASSES, DEPTHS, OUT, PANEL, digest, read_tsv
 
 METHODS = ("xgb_family", "enet_species", "taxonomy_abmil_genus", "evo2_abmil", "gmm_soft_assignment")
 SEEDS = {"xgb_family": 1, "enet_species": 1, "taxonomy_abmil_genus": 3,

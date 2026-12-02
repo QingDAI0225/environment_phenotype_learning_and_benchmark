@@ -4,9 +4,12 @@ from __future__ import annotations
 
 import argparse
 import csv
+import fcntl
 import json
+import os
 from collections import defaultdict
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 from sklearn.linear_model import LogisticRegression
@@ -19,12 +22,45 @@ SEED = 1729
 LABELS = np.arange(5)
 
 
-def write_tsv(path, records):
-    path.parent.mkdir(parents=True, exist_ok=True)
+def write_tsv(path, records, fields=None):
     with path.open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(records[0]), delimiter="\t")
+        writer = csv.DictWriter(handle, fieldnames=fields or list(records[0]), delimiter="\t")
         writer.writeheader()
         writer.writerows(records)
+
+
+def check_output_scope(out, methods, lengths, bootstrap):
+    marker = out / "COMPLETE.json"
+    if marker.is_file():
+        previous = json.loads(marker.read_text())
+        if (set(previous["methods"]) != set(methods) or set(previous["lengths_bp"]) != set(lengths)
+                or previous["bootstrap_replicates"] != bootstrap):
+            raise ValueError(f"{out} contains a different evaluation. Choose another --out-dir.")
+
+
+def publish(out, tables, receipt):
+    out.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=out) as temp:
+        stage = Path(temp)
+        for name, records in tables.items():
+            fields = ("contrast", "method", "length_bp", "reference_method", "reference_length_bp",
+                      "delta_macro_f1", "ci95_low", "ci95_high") if name == "paired_comparisons.tsv" else None
+            write_tsv(stage / name, records, fields)
+        receipt["output_sha256"] = {name: sha(stage / name) for name in tables}
+        marker = "COMPLETE.json"
+        (stage / marker).write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+        directory = os.open(out, os.O_RDONLY)
+        try:
+            fcntl.flock(directory, fcntl.LOCK_EX)
+            check_output_scope(out, receipt["methods"], receipt["lengths_bp"], receipt["bootstrap_replicates"])
+            (out / marker).unlink(missing_ok=True)
+            for name in tables:
+                (stage / name).replace(out / name)
+            if "interaction_effects.tsv" not in tables:
+                (out / "interaction_effects.tsv").unlink(missing_ok=True)
+            (stage / marker).replace(out / marker)
+        finally:
+            os.close(directory)
 
 
 def metric(y, p):
@@ -41,10 +77,17 @@ def main() -> None:
     parser.add_argument("--method", choices=("all", "tnf", "evo2"), default="all")
     parser.add_argument("--lengths", type=int, nargs="+", choices=LENGTHS,
                         default=LENGTHS, help="Lengths to evaluate; default is all four")
-    parser.add_argument("--out-dir", type=Path, default=WORK / "evaluation")
+    parser.add_argument("--out-dir", type=Path)
     args = parser.parse_args()
     lengths = tuple(dict.fromkeys(args.lengths))
     methods = ("evo2", "tnf") if args.method == "all" else (args.method,)
+    if args.bootstrap < 1:
+        parser.error("--bootstrap must be positive")
+    folder = "evaluation"
+    if args.method != "all" or set(lengths) != set(LENGTHS):
+        folder += "_" + args.method + "_" + "_".join(map(str, sorted(lengths)))
+    out = args.out_dir or WORK / folder
+    check_output_scope(out, methods, lengths, args.bootstrap)
     metadata = core()
     sample_ids = [r["biosample_accession"] for r in metadata]
     y = np.asarray([ENV_ORDER.index(r["environment"]) for r in metadata])
@@ -178,14 +221,11 @@ def main() -> None:
                                  "bootstrap_p_two_sided_centered": float(p_value),
                                  "bootstrap_replicates": args.bootstrap,
                                  "bootstrap_unit": "benchmark_project_id"})
-    out = args.out_dir
-    write_tsv(out / "oof_predictions.tsv", prediction_rows)
-    write_tsv(out / "fold_macro_f1.tsv", fold_rows)
-    write_tsv(out / "macro_f1_summary.tsv", result_rows)
-    write_tsv(out / "paired_comparisons.tsv", comparisons)
+    tables = {"oof_predictions.tsv": prediction_rows, "fold_macro_f1.tsv": fold_rows,
+              "macro_f1_summary.tsv": result_rows, "paired_comparisons.tsv": comparisons}
     if interactions:
-        write_tsv(out / "interaction_effects.tsv", interactions)
-    (out / "COMPLETE.json").write_text(json.dumps({
+        tables["interaction_effects.tsv"] = interactions
+    publish(out, tables, {
         "n_samples": 150, "n_benchmark_projects": len(unique_projects),
         "methods": list(methods),
         "lengths_bp": list(lengths),
@@ -197,11 +237,7 @@ def main() -> None:
         "no_hyperparameter_selection": True,
         "core_sha256": sha(__import__("common").CORE), "splits_sha256": sha(SPLITS),
         "feature_sha256": feature_hashes,
-        "output_sha256": {name: sha(out / name) for name in
-                          ("oof_predictions.tsv", "fold_macro_f1.tsv", "macro_f1_summary.tsv",
-                           "paired_comparisons.tsv") +
-                          (("interaction_effects.tsv",) if interactions else ())},
-    }, indent=2, sort_keys=True) + "\n")
+    })
 
 
 if __name__ == "__main__":

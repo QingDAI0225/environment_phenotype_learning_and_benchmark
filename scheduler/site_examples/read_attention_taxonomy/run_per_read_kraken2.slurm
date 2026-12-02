@@ -15,7 +15,7 @@ DATA_ROOT="${METHOD_BENCHMARK_DATA_ROOT:-${ROOT}/embedding_results/method_benchm
 OUT_DIR="${OUT_DIR:-${DATA_ROOT}/analyses/ont_kraken2}"
 MD5_MANIFEST="${MD5_MANIFEST:-${BENCHMARK_REPO}/metadata/core_fasta_md5.tsv}"
 IMAGE="${KRAKEN2_IMAGE:-${ROOT}/containers/kraken2_2.1.7--pl5321h077b44d_0.sif}"
-DB="${KRAKEN2_DB:-${PROJECT_ROOT}/reference/kraken2/k2_pluspfp_full_20260226}"
+DB="${DB_ROOT:-${KRAKEN2_DB:-${DB_STORE:-$PROJECT_ROOT/reference/kraken2}/k2_pluspfp_full_20260226}}"
 [[ -s "${DB}/REFERENCE_COMPLETE.json" ]] || { echo "[ERROR] missing verified full PlusPFP reference: ${DB}" >&2; exit 1; }
 AUDIT="${CODE_ROOT}/read_attention_taxonomy/audit_per_read_kraken2.py"
 

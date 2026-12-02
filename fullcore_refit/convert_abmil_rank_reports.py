@@ -27,7 +27,8 @@ def main() -> None:
             source = args.source_reports / f"{sample}.report.tsv"
             selected, taxids = [], set()
             u = root = None
-            for raw in source.read_text().splitlines(keepends=True):
+            lines = source.read_text().splitlines(keepends=True)
+            for raw in lines:
                 fields = raw.rstrip("\n").split("\t")
                 if len(fields) != 6:
                     raise RuntimeError(f"Malformed Kraken report: {source}")
@@ -42,6 +43,10 @@ def main() -> None:
                     selected.append("\t".join(fields) + "\n")
             if u is None:
                 u = 0; selected.insert(0, "  0.00\t0\t0\tU\t0\tunclassified\n")
+            if root is None and u == 2000 and len(lines) == 1:
+                root = 0
+                selected[-1] = selected[-1].rstrip("\n") + "\n"
+                selected.append("  0.00\t0\t0\tR\t1\troot\n")
             if root is None or u + root != 2000:
                 raise RuntimeError(f"Invalid 2,000-read accounting: {source}")
             rank_total = sum(int(line.split("\t")[1]) for line in selected if line.split("\t")[3] == "S")

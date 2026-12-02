@@ -6,10 +6,14 @@ import argparse
 import csv
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
 from sklearn.metrics import accuracy_score, balanced_accuracy_score, f1_score
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from method_reports import checked_evaluation_panels, check_probabilities, report_directory, stage_report
 
 ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[5])))
 PANEL = ROOT / "pacbio_validation/external_test"
@@ -77,7 +81,9 @@ def write_run_summary(output, methods, panel, groups_path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--methods", nargs="+", choices=METHODS, default=METHODS[:-2])
-    methods = parser.parse_args().methods
+    requested = parser.parse_args().methods
+    methods = [method for method in METHODS if method in requested]
+    directory = report_directory(OUT, methods, METHODS[:-2])
     prepared = json.loads((OUT / "PREPARED.json").read_text())
     if prepared["identity"]["base_seed"] != 1729 or list(prepared["identity"]["depths"]) != list(DEPTHS):
         raise RuntimeError("Unexpected frozen PacBio subset protocol")
@@ -90,17 +96,8 @@ def main():
     groups_path = PANEL / "evaluation_groups.tsv"
     if not groups_path.is_file():
         groups_path = Path(__file__).resolve().parents[1] / "metadata/evaluation_groups.tsv"
-    evaluation_groups = {row["biosample"]: row for row in read(groups_path)}
-    if set(evaluation_groups) != set(samples) or any(
-        evaluation_groups[row["biosample_accession"]]["source_panel"] != row["source_panel"]
-        or evaluation_groups[row["biosample_accession"]]["environment"].capitalize() != row["environment"]
-        or evaluation_groups[row["biosample_accession"]]["bioproject"] != row["source_bioproject_accession"]
-        for row in metadata
-    ):
-        raise RuntimeError("Evaluation groups disagree with frozen source manifest")
-    panel = [evaluation_groups[sample]["evaluation_panel"] for sample in samples]
-    if not samples or len(index) != len(samples):
-        raise RuntimeError("Unexpected PacBio panel")
+    panels_by_sample = checked_evaluation_panels(metadata, read(groups_path))
+    panel = [panels_by_sample[sample] for sample in samples]
     conditions = [(depth, rep) for depth in DEPTHS for rep in range(1, 11)] + [(2000, 1)]
     condition_index = {condition: i for i, condition in enumerate(conditions)}
     prediction_rows = []
@@ -122,6 +119,7 @@ def main():
                 raise RuntimeError(f"Changed member predictions: {member}")
             model_replication = int(member.name.rsplit("seed", 1)[1]) - 1 if lda_replications else 0
             seen = np.zeros((len(conditions), len(samples)), dtype=np.uint8)
+            values = np.empty((*seen.shape, len(CLASSES)), dtype=np.float64)
             with (member / "predictions.tsv").open(newline="") as handle:
                 for row in csv.DictReader(handle, delimiter="\t"):
                     condition = condition_index[(int(row["depth"]), int(row["replicate"]))]
@@ -129,12 +127,14 @@ def main():
                     if seen[condition, sample] or row["true_label"] != truth[sample] or row["source_panel"] != source_panel[sample]:
                         raise RuntimeError(f"Invalid member row: {member} {condition} {sample}")
                     seen[condition, sample] = 1
-                    if lda_replications:
-                        summed[model_replication, condition, sample] += [float(row[f"prob_{label}"]) for label in CLASSES]
-                    else:
-                        summed[condition, sample] += [float(row[f"prob_{label}"]) for label in CLASSES]
+                    values[condition, sample] = [float(row[f"prob_{label}"]) for label in CLASSES]
             if not np.all(seen == 1):
                 raise RuntimeError(f"Incomplete member: {member}")
+            check_probabilities(values, member)
+            if lda_replications:
+                summed[model_replication] += values
+            else:
+                summed += values
         probabilities = summed / (6 if lda_replications else len(paths))
         for condition, (depth, rep) in enumerate(conditions):
             model_values = probabilities[:, condition] if lda_replications else [probabilities[condition]]
@@ -166,11 +166,12 @@ def main():
                     summary[f"{key}_mean"] = float(vals.mean())
                     summary[f"{key}_se"] = float(vals.std(ddof=1) / np.sqrt(n)) if n > 1 else 0.0
                 summary_rows.append(summary)
-    write(OUT / "predictions.tsv", prediction_rows)
-    write(OUT / "metrics.tsv", metric_rows)
-    write(OUT / "summary.tsv", summary_rows)
-    write_run_summary(OUT, methods, panel, groups_path)
-    print("[COMPLETE]", OUT / "summary.tsv")
+    with stage_report(directory, "FIXED_SATURATION_COMPLETE.json") as out:
+        write(out / "predictions.tsv", prediction_rows)
+        write(out / "metrics.tsv", metric_rows)
+        write(out / "summary.tsv", summary_rows)
+        write_run_summary(out, methods, panel, groups_path)
+    print("[COMPLETE]", directory / "summary.tsv")
 
 
 if __name__ == "__main__":

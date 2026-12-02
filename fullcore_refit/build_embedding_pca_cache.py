@@ -51,23 +51,22 @@ def main() -> None:
     panel = np.load(args.panel_packed / "embeddings.npy", mmap_mode="r")
     core_samples = read_tsv(args.core_packed / "samples.tsv")
     panel_samples = read_tsv(args.panel_packed / "samples.tsv")
-    if not core_samples or not panel_samples:
-        raise ValueError("Empty sample table")
-    if core.shape[0] % len(core_samples) != 0 or panel.shape[0] % len(panel_samples) != 0:
-        raise RuntimeError("Packed embedding rows are not divisible by sample count")
-    core_reads = core.shape[0] // len(core_samples) if core.ndim == 2 else core.shape[1]
-    panel_reads = panel.shape[0] // len(panel_samples) if panel.ndim == 2 else panel.shape[1]
-    if (len(core_samples), core_reads) != (150, 2000) or panel_reads != 2000:
-        raise RuntimeError(
-            f"Unexpected packed panel dimensions: core={len(core_samples)}x{core_reads}, "
-            f"panel={len(panel_samples)}x{panel_reads}"
-        )
+    if len(core_samples) != 150 or not panel_samples:
+        raise ValueError("Expected 150 ONT samples and at least one PacBio sample")
+    reads = 2000
+    for name, matrix, samples in (("ONT", core, core_samples), ("PacBio", panel, panel_samples)):
+        n = len(samples)
+        if matrix.shape[:-1] not in ((n * reads,), (n, reads)):
+            raise ValueError(f"{name} embedding shape {matrix.shape} does not match {n} samples × {reads} reads")
+    if core.shape[-1] != panel.shape[-1]:
+        raise ValueError("ONT and PacBio embeddings have different feature dimensions")
     core_flat = np.asarray(core).reshape(-1, core.shape[-1])
     panel_flat = np.asarray(panel).reshape(-1, panel.shape[-1])
     transformed_core, transform = fit_read_space(core_flat, args.pca_dim, True)
     transformed_panel = apply_read_space(panel_flat, transform)
-    np.save(out / "core.npy", transformed_core.reshape(len(core_samples), core_reads, -1))
-    np.save(out / "panel.npy", transformed_panel.reshape(len(panel_samples), panel_reads, -1))
+    dim = transform["effective_dim"]
+    np.save(out / "core.npy", transformed_core.reshape(len(core_samples), reads, dim))
+    np.save(out / "panel.npy", transformed_panel.reshape(len(panel_samples), reads, dim))
     for source, target in (
         (args.core_packed / "samples.tsv", out / "core_samples.tsv"),
         (args.panel_packed / "samples.tsv", out / "panel_samples.tsv"),

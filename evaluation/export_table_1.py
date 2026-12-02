@@ -8,45 +8,26 @@ from pathlib import Path
 import numpy as np
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, precision_score
 
-from summarize_ont_benchmark import (ANALYSES, CLASSES, ROOT, build_table,
-                                      family_xgb_paths, gmm_predictions, load_predictions, load_ten_seed, read_tsv)
-
-
-def genus_abmil_predictions():
-    root = ANALYSES / "ont_taxonomy_full_depth/abmil/genus"
-    paths = sorted(root.glob("outer_fold_*/outer_ensemble_predictions.tsv"))
-    if len(paths) != 6:
-        raise ValueError("Expected six genus ABMIL outer-fold prediction files")
-    found = {}
-    for path in paths:
-        fold = int(path.parent.name.rsplit("_", 1)[1])
-        for row in read_tsv(path):
-            sample = row["sample_id"]
-            if sample in found:
-                raise ValueError(f"Duplicate genus ABMIL BioSample: {sample}")
-            probabilities = np.array([float(row[f"prob_{label}"]) for label in CLASSES])
-            if not np.isfinite(probabilities).all() or not np.isclose(probabilities.sum(), 1, atol=1e-5):
-                raise ValueError(f"Invalid genus ABMIL probabilities: {sample}")
-            found[sample] = (fold, row["true_label"], probabilities)
-    return found
+from summarize_ont_benchmark import (ANALYSES, CLASSES, build_table,
+                                      family_xgb_paths, gmm_predictions, kmeans_xgb_predictions,
+                                      lda_prediction_paths, load_predictions, load_ten_seed, read_tsv)
 
 
 def source_models():
     a = ANALYSES
     tax = a / "ont_taxonomy_full_depth/performance"
-    lda = sorted((a / "ont_kmeans_lda/replications").glob(
-        "codebook_*_lda_*/outer_predictions.tsv"))
+    lda = lda_prediction_paths(a)
     ten = sorted((a / "ont_seed_ensemble/saturation_units").glob(
         "outer_fold_*/predictions.tsv"))
-    if len(lda) != 9 or len(ten) != 6:
-        raise ValueError("Incomplete LDA or ten-seed inputs")
+    if len(ten) != 6:
+        raise ValueError("Incomplete ten-seed inputs")
     return [
         ("Taxonomic representations", "Family XGBoost", "Taxonomy family + XGBoost", "Family XGBoost",
          [load_predictions(family_xgb_paths(), filters={"depth": "2000", "replicate": "1"})]),
         ("Taxonomic representations", "Species elastic net", "Taxonomy species + Elastic net", "Species elastic net",
          [load_predictions([tax / "elastic_net_species_oof_predictions.tsv"], sample="biosample_accession", fold="fold")]),
         ("Taxonomic representations", "Genus ABMIL (3 seeds)", "Taxonomy genus + ABMIL", "Genus ABMIL (3 seeds)",
-         [genus_abmil_predictions()]),
+         [load_predictions([tax / "abmil_genus_oof_predictions.tsv"], sample="biosample_accession", fold="fold")]),
         ("Read-level representations (Evo2)", "ABMIL (3 seeds)", "Evo2 ABMIL (3 seeds)", "Evo2 ABMIL (3 seeds)",
          [load_predictions([a / f"ont_evo2_depth/units/depth_2000/outer_fold_{fold:02d}/ensemble_predictions.tsv" for fold in range(1, 7)], filters={"depth": "2000", "replicate": "1"})]),
         ("Read-level representations (Evo2)", "ABMIL (10 seeds)", "Evo2 ABMIL (10 seeds)", "Evo2 ABMIL (10 seeds)",
@@ -54,7 +35,7 @@ def source_models():
         ("Read-level representations (Evo2)", "GMM soft assignment", "Evo2 GMM soft assignment", "Evo2 GMM soft assignment",
          [load_predictions(gmm_predictions(a))]),
         ("Read-level representations (Evo2)", "K-means + XGBoost", "Evo2 K-means + XGBoost", "Evo2 K-means + XGBoost",
-         [load_predictions([a / "ont_kmeans_xgb/results/predictions.tsv"], sample="biosample_accession")]),
+         [kmeans_xgb_predictions(a)[0]]),
         ("Read-level representations (Evo2)", "K-means + LDA", "Evo2 K-means + LDA", "Evo2 K-means + LDA",
          [load_predictions([path], sample="biosample_accession", truth="environment", prefix="probability_")
           for path in lda]),

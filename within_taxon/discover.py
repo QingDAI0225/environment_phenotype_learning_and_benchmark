@@ -1,15 +1,48 @@
 """Identify bacterial family/genus/species exact-taxid groups with nested plans."""
 from collections import Counter,defaultdict
-import gzip,re,json
+import gzip,re,json,os
+from pathlib import Path
 from run import ROOT,BASE,KRAKEN,HERE,OUT,CLEAN,read,write,sha
 import planner,joint
+
+def taxonomy_nodes(database, metadata):
+    table = database / 'ktaxonomy.tsv'
+    nodes = {}
+    if table.is_file():
+        with table.open() as handle:
+            for line in handle:
+                tid, parent, rank, _, name = [v.strip() for v in line.split('|', 4)]
+                nodes[tid] = parent, rank, name
+        return nodes
+
+    if not (database / 'taxo.k2d').is_file():
+        raise FileNotFoundError(f'Kraken2 taxonomy missing in {database}')
+    for sample in metadata:
+        report = KRAKEN / 'reports' / (sample['biosample_accession'] + '.report.tsv')
+        lineage = []
+        with report.open() as handle:
+            for line in handle:
+                _, _, _, rank, tid, label = line.rstrip('\n').split('\t', 5)
+                if rank == 'U':
+                    continue
+                indent = len(label) - len(label.lstrip(' '))
+                while lineage and lineage[-1][0] >= indent:
+                    lineage.pop()
+                parent = lineage[-1][1] if lineage else tid
+                node = parent, rank, label.strip()
+                if nodes.setdefault(tid, node) != node:
+                    raise ValueError(f'Inconsistent lineage for taxid {tid} in {report}')
+                lineage.append((indent, tid))
+    return nodes
+
 
 def main():
  destination=OUT/'discovery';destination.mkdir(parents=True,exist_ok=True)
  namespaces={r['taxid']:r['cohort'] for r in read(HERE/'inputs/sampling_namespaces.tsv')}
- nodes={}
- for line in (ROOT/'reference/kraken2/k2_pluspfp_full_20260226/ktaxonomy.tsv').open():
-  tid,parent,rank,depth,name=[v.strip() for v in line.split('|',4)];nodes[tid]=(parent,rank,name)
+ metadata=read(CLEAN/'metadata/core_samples.tsv')
+ store=Path(os.environ.get('DB_STORE') or ROOT/'reference/kraken2')
+ database=Path(os.environ.get('DB_ROOT') or os.environ.get('KRAKEN2_DB') or store/'k2_pluspfp_full_20260226')
+ nodes=taxonomy_nodes(database,metadata)
  def bacterial(t):
   while t in nodes:
    if t=='2':return True
@@ -17,7 +50,7 @@ def main():
    if parent==t:break
    t=parent
   return False
- pool=defaultdict(list);files={};metadata=read(CLEAN/'metadata/core_samples.tsv');mapping={r['source_bioproject_accession']:r['environment'] for r in metadata};rx=re.compile(r'read(\d{6})')
+ pool=defaultdict(list);files={};mapping={r['source_bioproject_accession']:r['environment'] for r in metadata};rx=re.compile(r'read(\d{6})')
  for sample in metadata:
   sid=sample['biosample_accession'];path=KRAKEN/'classifications'/f'{sid}.kraken.tsv.gz';files[path.name]=sha(path)
   with gzip.open(path,'rt') as f:

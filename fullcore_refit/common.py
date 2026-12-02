@@ -59,28 +59,6 @@ def write_json(path: Path, payload: object) -> None:
     temporary.replace(path)
 
 
-def verify_panel(core_rows: list[dict[str, str]], panel_rows: list[dict[str, str]]) -> None:
-    for label, rows, expected in (("core", core_rows, 150), ("panel", panel_rows, 50)):
-        ids = {row["biosample_accession"] for row in rows}
-        if len(rows) != expected or len(ids) != expected:
-            raise RuntimeError(f"Expected {expected} unique {label} samples, observed {len(rows)}/{len(ids)}")
-        counts = {environment: 0 for environment in ENVIRONMENTS}
-        for row in rows:
-            counts[row["environment"]] += 1
-        target = 30 if label == "core" else 10
-        if set(counts.values()) != {target}:
-            raise RuntimeError(f"Unexpected {label} environment counts: {counts}")
-    overlap = {row["biosample_accession"] for row in core_rows} & {
-        row["biosample_accession"] for row in panel_rows
-    }
-    if overlap:
-        raise RuntimeError(f"Core/panel BioSample overlap: {sorted(overlap)}")
-    core_projects = {row["source_bioproject_accession"] for row in core_rows}
-    panel_projects = {row["source_bioproject_accession"] for row in panel_rows}
-    if core_projects & panel_projects:
-        raise RuntimeError(f"Core/panel source BioProject overlap: {sorted(core_projects & panel_projects)}")
-
-
 def score(labels: np.ndarray, probabilities: np.ndarray) -> dict[str, float]:
     from sklearn.metrics import accuracy_score, f1_score, log_loss, roc_auc_score
 

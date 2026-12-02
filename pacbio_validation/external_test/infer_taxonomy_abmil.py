@@ -7,15 +7,15 @@ import json
 import sys
 from pathlib import Path
 
-import numpy as np
 import torch
 
 ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[4])))
 CODE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(CODE / "fullcore_refit"))
-from attention_member import normalized_metadata, taxonomy_samples  # noqa: E402
+from attention_member import predict_taxonomy_panel, taxonomy_samples  # noqa: E402
 from common import fullcore_root, prediction_rows, sha256_file, write_json, write_tsv  # noqa: E402
-from run_nested_cv import TaxonAttentionMIL, make_bags, predict  # noqa: E402
+from run_nested_cv import TaxonAttentionMIL  # noqa: E402
+from staged_output import stage_report  # noqa: E402
 
 MODELS = fullcore_root(ROOT)
 OUT = ROOT / "pacbio_validation/external_test"
@@ -45,28 +45,19 @@ def main() -> None:
     model.load_state_dict(checkpoint["state_dict"])
     model.eval()
     metadata = OUT / "fragment_manifest.tsv"
-    reports = OUT / "abmil_reports" / args.rank
     target = OUT / f"taxonomy_abmil_{args.rank}/members" / member
-    samples = taxonomy_samples(metadata, reports)
-    retained = set(vocabulary)
-    valid = [sample for sample in samples if any(taxid in retained and count > 0
-             for taxid, (_, count) in sample["species"].items())]
-    empty = [sample for sample in samples if sample not in valid]
-    probabilities = np.full((len(samples), 5), 0.2, dtype=np.float64)
-    if valid:
-        bags = make_bags(valid, vocabulary)
-        inferred, _ = predict(model, bags, torch.device("cpu"))
-        index = {sample["biosample_accession"]: i for i, sample in enumerate(samples)}
-        for sample, values in zip(valid, inferred, strict=True):
-            probabilities[index[sample["biosample_accession"]]] = values
-    target.mkdir(parents=True, exist_ok=True)
-    write_tsv(target / "predictions.tsv", prediction_rows(normalized_metadata(metadata), probabilities))
-    if empty:
-        write_tsv(target / "empty_taxonomy_bags.tsv", [{"biosample_accession": row["biosample_accession"],
-            "fallback": "uniform_five_class_probability"} for row in empty])
-    write_json(target / "COMPLETE.json", {"n_panel": len(samples), "n_empty_bags": len(empty),
-        "source_model_sha256": sha256_file(source), "predictions_sha256": sha256_file(target / "predictions.tsv"),
-        "implementation_sha256": sha256_file(Path(__file__))})
+    samples = taxonomy_samples(metadata, OUT / "taxonomy/reports", args.rank,
+                               converted_fallback=OUT / "abmil_reports" / args.rank)
+    probabilities, attention = predict_taxonomy_panel(model, samples, vocabulary, torch.device("cpu"))
+    empty = [s["biosample_accession"] for s in samples if s["biosample_accession"] not in attention]
+    with stage_report(target, "COMPLETE.json", optional_files=("empty_taxonomy_bags.tsv",)) as out:
+        write_tsv(out / "predictions.tsv", prediction_rows(samples, probabilities))
+        if empty:
+            write_tsv(out / "empty_taxonomy_bags.tsv", [{"biosample_accession": sample,
+                "fallback": "uniform_five_class_probability"} for sample in empty])
+        write_json(out / "COMPLETE.json", {"n_panel": len(samples), "n_empty_bags": len(empty),
+            "source_model_sha256": complete["model_sha256"], "predictions_sha256": sha256_file(out / "predictions.tsv"),
+            "implementation_sha256": sha256_file(Path(__file__))})
     print("[COMPLETE]", target, "empty_bags", len(empty))
 
 

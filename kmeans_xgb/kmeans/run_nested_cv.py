@@ -2,22 +2,21 @@
 from __future__ import annotations
 
 import argparse
-import csv
+import hashlib
 import json
 import math
 import sys
-from collections import Counter, defaultdict
+from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
 from sklearn.metrics import accuracy_score, f1_score, log_loss
 from xgboost import XGBClassifier
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "shared"))
-from method_benchmark_common import write_tsv
-
-
-ENV_ORDER = ["Gut", "Soil", "Marine", "Freshwater", "Wastewater"]
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from kmeans_xgb.kmeans.aggregate_nested_cv import ENV_ORDER, aggregate, heldout_samples, read_fold
+from kmeans_xgb.shared.method_benchmark_common import read_tsv, write_tsv
+from shared.staged_output import stage_report
 
 
 def parse_args() -> argparse.Namespace:
@@ -30,20 +29,6 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--outer-fold", type=int, default=None)
     p.add_argument("--skip-root-aggregate", action="store_true")
     return p.parse_args()
-
-
-def read_tsv(path: Path) -> list[dict[str, str]]:
-    with path.open(newline="") as handle:
-        reader = csv.DictReader(handle, delimiter="\t")
-        rows = []
-        for raw_row in reader:
-            row = {}
-            for key, value in raw_row.items():
-                clean_key = key.rstrip("\r") if key is not None else key
-                clean_value = value.rstrip("\r") if isinstance(value, str) else value
-                row[clean_key] = clean_value
-            rows.append(row)
-        return rows
 
 
 def json_dumps_sorted(obj: object) -> str:
@@ -243,6 +228,8 @@ def load_candidate_dir(candidate_dir: Path) -> dict[str, object]:
                     )
                 heldout[env] = next(iter(projects))
         fold_data[fold_id] = {
+            "input_hashes": [hashlib.sha256(path.read_bytes()).hexdigest()
+                             for path in (fold_dir / train_name, fold_dir / test_name)],
             "train_rows": train_rows,
             "test_rows": test_rows,
             "train_x": train_x,
@@ -287,31 +274,44 @@ def main() -> None:
     )
 
     candidates = [load_candidate_dir(Path(path)) for path in args.candidate_dir]
+    search = {"seed": args.seed, "trials": candidate_panel,
+              "candidates": [c["manifest"] for c in candidates],
+              "families": [c["family"] for c in candidates]}
     outer_folds = sorted(set(candidates[0]["fold_data"].keys()))
     for candidate in candidates[1:]:
         if sorted(set(candidate["fold_data"].keys())) != outer_folds:
             raise RuntimeError("Candidate outer folds do not match")
+    expected = heldout_samples()
+    if args.outer_fold is None and set(outer_folds) != expected.keys():
+        raise ValueError(f"Expected feature caches for folds {sorted(expected)}, found {outer_folds}")
     if args.outer_fold is not None:
         outer_folds = [fold for fold in outer_folds if fold == args.outer_fold]
         if not outer_folds:
             raise RuntimeError(f"Outer fold {args.outer_fold} not present")
 
     label_to_idx = {label: idx for idx, label in enumerate(ENV_ORDER)}
-    fold_summary_rows: list[dict[str, object]] = []
-    prediction_rows: list[dict[str, object]] = []
 
     for outer_fold_id in outer_folds:
         fold_out_dir = out_root / f"outer_fold_{outer_fold_id:02d}"
         fold_out_dir.mkdir(parents=True, exist_ok=True)
 
-        selected_path = fold_out_dir / f"fold_{outer_fold_id}_selected_summary.tsv"
-        if selected_path.exists():
-            selected_rows = read_tsv(selected_path)
-            if len(selected_rows) == 1:
-                fold_summary_rows.append(selected_rows[0])
-                pred_path = fold_out_dir / "predictions.tsv"
-                if pred_path.exists():
-                    prediction_rows.extend(read_tsv(pred_path))
+        for candidate in candidates:
+            samples = candidate["fold_data"][outer_fold_id]["test_rows"]
+            labels = {row["biosample_accession"]: row["environment"] for row in samples}
+            if labels != expected.get(outer_fold_id) or len(labels) != len(samples):
+                raise ValueError(f"Feature cache does not match the held-out BioSamples for fold {outer_fold_id}")
+
+        inputs = {"search": search, "fold_features": [
+            {"files": c["fold_data"][outer_fold_id]["input_hashes"],
+             "heldout": c["fold_data"][outer_fold_id]["heldout"]} for c in candidates]}
+        try:
+            read_fold(out_root, outer_fold_id, expected[outer_fold_id])
+            previous_inputs = json.loads((fold_out_dir / "search_inputs.json").read_text())
+        except (FileNotFoundError, ValueError):
+            pass
+        else:
+            if previous_inputs == inputs and all((fold_out_dir / name).is_file() for name in
+                                                ("candidate_fullcv.tsv", "candidate_best_trials.tsv")):
                 continue
 
         all_trial_rows: list[dict[str, object]] = []
@@ -385,61 +385,6 @@ def main() -> None:
             assert best_trial_row is not None
             best_per_candidate.append(best_trial_row)
 
-        write_tsv(
-            fold_out_dir / "candidate_fullcv.tsv",
-            all_trial_rows,
-            [
-                "outer_fold",
-                "candidate_family",
-                "k",
-                "feature_dim",
-                "candidate_dir",
-                "trial_id",
-                "tag",
-                "n_estimators",
-                "max_depth",
-                "learning_rate",
-                "subsample",
-                "colsample_bytree",
-                "min_child_weight",
-                "reg_lambda",
-                "reg_alpha",
-                "gamma",
-                "inner_cv_folds",
-                "validation_macro_f1_mean",
-                "validation_macro_f1_sd",
-                "validation_logloss_mean",
-                "heldout_projects",
-            ],
-        )
-        write_tsv(
-            fold_out_dir / "candidate_best_trials.tsv",
-            best_per_candidate,
-            [
-                "outer_fold",
-                "candidate_family",
-                "k",
-                "feature_dim",
-                "candidate_dir",
-                "trial_id",
-                "tag",
-                "n_estimators",
-                "max_depth",
-                "learning_rate",
-                "subsample",
-                "colsample_bytree",
-                "min_child_weight",
-                "reg_lambda",
-                "reg_alpha",
-                "gamma",
-                "inner_cv_folds",
-                "validation_macro_f1_mean",
-                "validation_macro_f1_sd",
-                "validation_logloss_mean",
-                "heldout_projects",
-            ],
-        )
-
         selected = sorted(
             best_per_candidate,
             key=lambda row: (float(row["validation_macro_f1_mean"]), -float(row["validation_logloss_mean"])),
@@ -490,26 +435,6 @@ def main() -> None:
             for label in ENV_ORDER:
                 out_row[f"prob_{label}"] = f"{float(prob_row[label_to_idx[label]]):.8f}"
             per_fold_prediction_rows.append(out_row)
-            prediction_rows.append(out_row)
-        write_tsv(
-            fold_out_dir / "predictions.tsv",
-            per_fold_prediction_rows,
-            [
-                "outer_fold",
-                "candidate_family",
-                "k",
-                "trial_id",
-                "tag",
-                "environment",
-                "benchmark_project_id",
-                "biosample_accession",
-                "run_accession",
-                "true_label",
-                "predicted_label",
-                "correct",
-            ] + [f"prob_{label}" for label in ENV_ORDER],
-        )
-
         selected_row = {
             "fold": outer_fold_id,
             "model": "kmeans_centroid_xgb_nested_inner_cv",
@@ -535,122 +460,62 @@ def main() -> None:
             "test_macro_f1": fold_macro,
             "heldout_projects": selected["heldout_projects"],
         }
-        write_tsv(
-            selected_path,
-            [selected_row],
-            [
-                "fold",
-                "model",
-                "selection_protocol",
-                "candidate_family",
-                "k",
-                "feature_dim",
-                "selected_trial_id",
-                "selected_tag",
-                "n_estimators",
-                "max_depth",
-                "learning_rate",
-                "subsample",
-                "colsample_bytree",
-                "min_child_weight",
-                "reg_lambda",
-                "reg_alpha",
-                "gamma",
-                "validation_macro_f1_mean",
-                "validation_macro_f1_sd",
-                "validation_logloss_mean",
-                "test_accuracy",
-                "test_macro_f1",
-                "heldout_projects",
-            ],
-        )
-        fold_summary_rows.append(selected_row)
+        selected_name = f"fold_{outer_fold_id}_selected_summary.tsv"
+        with stage_report(fold_out_dir, selected_name) as stage:
+            fields = list(all_trial_rows[0])
+            write_tsv(stage / "candidate_fullcv.tsv", all_trial_rows, fields)
+            write_tsv(stage / "candidate_best_trials.tsv", best_per_candidate, fields)
+            (stage / "search_inputs.json").write_text(json.dumps(inputs, indent=2) + "\n")
+            write_tsv(
+                stage / "predictions.tsv",
+                per_fold_prediction_rows,
+                [
+                    "outer_fold",
+                    "candidate_family",
+                    "k",
+                    "trial_id",
+                    "tag",
+                    "environment",
+                    "benchmark_project_id",
+                    "biosample_accession",
+                    "run_accession",
+                    "true_label",
+                    "predicted_label",
+                    "correct",
+                ] + [f"prob_{label}" for label in ENV_ORDER],
+            )
+            write_tsv(
+                stage / selected_name,
+                [selected_row],
+                [
+                    "fold",
+                    "model",
+                    "selection_protocol",
+                    "candidate_family",
+                    "k",
+                    "feature_dim",
+                    "selected_trial_id",
+                    "selected_tag",
+                    "n_estimators",
+                    "max_depth",
+                    "learning_rate",
+                    "subsample",
+                    "colsample_bytree",
+                    "min_child_weight",
+                    "reg_lambda",
+                    "reg_alpha",
+                    "gamma",
+                    "validation_macro_f1_mean",
+                    "validation_macro_f1_sd",
+                    "validation_logloss_mean",
+                    "test_accuracy",
+                    "test_macro_f1",
+                    "heldout_projects",
+                ],
+            )
 
-    if not fold_summary_rows:
-        raise RuntimeError("No outer folds were processed")
-
-    if args.skip_root_aggregate or args.outer_fold is not None:
-        return
-
-    fold_summary_rows = sorted(fold_summary_rows, key=lambda row: int(row["fold"]))
-    write_tsv(
-        out_root / "fold_summary.tsv",
-        fold_summary_rows,
-        [
-            "fold",
-            "model",
-            "selection_protocol",
-            "candidate_family",
-            "k",
-            "feature_dim",
-            "selected_trial_id",
-            "selected_tag",
-            "n_estimators",
-            "max_depth",
-            "learning_rate",
-            "subsample",
-            "colsample_bytree",
-            "min_child_weight",
-            "reg_lambda",
-            "reg_alpha",
-            "gamma",
-            "validation_macro_f1_mean",
-            "validation_macro_f1_sd",
-            "validation_logloss_mean",
-            "test_accuracy",
-            "test_macro_f1",
-            "heldout_projects",
-        ],
-    )
-    write_tsv(
-        out_root / "predictions.tsv",
-        prediction_rows,
-        [
-            "outer_fold",
-            "candidate_family",
-            "k",
-            "trial_id",
-            "tag",
-            "environment",
-            "benchmark_project_id",
-            "biosample_accession",
-            "run_accession",
-            "true_label",
-            "predicted_label",
-            "correct",
-        ] + [f"prob_{label}" for label in ENV_ORDER],
-    )
-
-    y_true = np.array([label_to_idx[row["true_label"]] for row in prediction_rows], dtype=np.int64)
-    y_pred = np.array([label_to_idx[row["predicted_label"]] for row in prediction_rows], dtype=np.int64)
-    fold_macros = [float(row["test_macro_f1"]) for row in fold_summary_rows]
-    selected_counter = Counter((row["candidate_family"], int(row["k"])) for row in fold_summary_rows)
-    summary_row = {
-        "model": "kmeans_centroid_xgb_nested_inner_cv",
-        "selection_protocol": "per_outer_fold_nested_inner_cv",
-        "n_outer_folds": len(fold_summary_rows),
-        "accuracy": f"{float(accuracy_score(y_true, y_pred)):.6f}",
-        "macro_f1": f"{macro_f1(y_true, y_pred):.6f}",
-        "fold_macro_f1_mean": f"{float(np.mean(fold_macros)):.6f}",
-        "fold_macro_f1_sd": f"{float(np.std(fold_macros, ddof=1)) if len(fold_macros) > 1 else 0.0:.6f}",
-        "selected_candidate_counts": json_dumps_sorted(
-            {f"{family}_k{k}": count for (family, k), count in sorted(selected_counter.items())}
-        ),
-    }
-    write_tsv(
-        out_root / "environment_prediction_summary.tsv",
-        [summary_row],
-        [
-            "model",
-            "selection_protocol",
-            "n_outer_folds",
-            "accuracy",
-            "macro_f1",
-            "fold_macro_f1_mean",
-            "fold_macro_f1_sd",
-            "selected_candidate_counts",
-        ],
-    )
+    if not args.skip_root_aggregate and args.outer_fold is None:
+        aggregate(out_root)
 
 
 if __name__ == "__main__":

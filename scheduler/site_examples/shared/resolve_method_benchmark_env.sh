@@ -4,69 +4,10 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "${SCRIPT_DIR}/path_config.sh"
 
-PROJECT="${DNA_LM_ROOT}"
-CONDA_BIN_DEFAULT="${CONDA_BIN_DEFAULT:-conda}"
-MAMBA_BIN_DEFAULT="${MAMBA_BIN_DEFAULT:-mamba}"
-MODE="${1:-ml_full}"
-SPEC_DIR="${METHOD_BENCHMARK_EXPORT_ROOT}/env_specs"
-
-ML_ENV_TARGET="${PROJECT}/conda_envs/method_benchmark_ml_v2"
-TORCH_ENV_TARGET="${PROJECT}/conda_envs/method_benchmark_torch_cuda_v2"
-ATTENTION_OPTUNA_ENV_TARGET="${PROJECT}/conda_envs/method_benchmark_attention_optuna_v1"
-SKLEARN_ENV_TARGET="${PROJECT}/conda_envs/method_benchmark_sklearn_v1"
-PKG_CACHE_ROOT="${PROJECT}/conda_pkgs_cache"
-
-spec_path_for_mode() {
-  local mode="$1"
-  case "${mode}" in
-    ml_full|xgb_only|sklearn_lda)
-      printf '%s\n' "${SPEC_DIR}/ml_env.yml"
-      ;;
-    mil_torch)
-      printf '%s\n' "${SPEC_DIR}/torch_cuda_env.yml"
-      ;;
-    attention_optuna)
-      printf '%s\n' "${SPEC_DIR}/attention_optuna_env.yml"
-      ;;
-    sklearn_only)
-      printf '%s\n' "${SPEC_DIR}/sklearn_env.yml"
-      ;;
-    *)
-      echo "Unknown mode: ${mode}" >&2
-      exit 1
-      ;;
-  esac
-}
-
-env_integrity_marker() {
-  local env_prefix="$1"
-  printf '%s\n' "${env_prefix}/.method_benchmark_env_spec.sha256"
-}
-
-spec_sha256() {
-  local spec_path="$1"
-  sha256sum "${spec_path}" | awk '{print $1}'
-}
-
-precheck_env_layout() {
-  local env_prefix="$1"
-  local mode="$2"
-
-  [[ -d "${env_prefix}" ]] || return 1
-  [[ -x "${env_prefix}/bin/python" ]] || return 1
-  [[ -f "${env_prefix}/lib/python3.12/encodings/__init__.py" || -f "${env_prefix}/lib/python3.11/encodings/__init__.py" ]] || return 1
-  [[ -f "${env_prefix}/conda-meta/history" ]] || return 1
-
-  if [[ "${mode}" == "mil_torch" || "${mode}" == "attention_optuna" ]]; then
-    [[ -d "${env_prefix}/lib/python3.12/site-packages/torch" ]] || return 1
-    [[ -f "${env_prefix}/lib/python3.12/site-packages/torchgen/model.py" ]] || return 1
-  fi
-}
-
 check_env_runtime() {
   local env_prefix="$1"
   local mode="$2"
-  "${env_prefix}/bin/python" - "${mode}" <<'PY' >/dev/null 2>&1
+  env -u PYTHONPATH PYTHONNOUSERSITE=1 "${env_prefix}/bin/python" - "${mode}" <<'PY' >/dev/null 2>&1
 import os
 import sys
 
@@ -83,7 +24,7 @@ if mode == "ml_full":
     import xgboost  # noqa: F401
 elif mode == "xgb_only":
     import xgboost  # noqa: F401
-elif mode == "sklearn_only":
+elif mode in {"ml", "sklearn_only"}:
     pass
 elif mode == "sklearn_lda":
     from sklearn.decomposition import LatentDirichletAllocation  # noqa: F401
@@ -128,101 +69,49 @@ else:
 PY
 }
 
-check_env() {
-  local env_prefix="$1"
-  local mode="$2"
-  local spec_path
-  local marker_path
-  local expected_hash
-  local recorded_hash
 
-  spec_path="$(spec_path_for_mode "${mode}")"
-  marker_path="$(env_integrity_marker "${env_prefix}")"
-  expected_hash="$(spec_sha256 "${spec_path}")"
-
-  precheck_env_layout "${env_prefix}" "${mode}" || return 1
-  [[ -f "${marker_path}" ]] || return 1
-  recorded_hash="$(<"${marker_path}")"
-  [[ "${recorded_hash}" == "${expected_hash}" ]] || return 1
-  check_env_runtime "${env_prefix}" "${mode}"
-}
-
-write_integrity_marker() {
-  local env_prefix="$1"
-  local mode="$2"
-  local marker_path
-  marker_path="$(env_integrity_marker "${env_prefix}")"
-  spec_sha256 "$(spec_path_for_mode "${mode}")" > "${marker_path}"
-}
-
-rebuild_env() {
-  local env_prefix="$1"
-  local mode="$2"
-  local conda_bin="${CONDA_BIN:-${CONDA_BIN_DEFAULT}}"
-  local mamba_bin="${MAMBA_BIN:-${MAMBA_BIN_DEFAULT}}"
-  local solver_bin="${conda_bin}"
-  local -a solver_extra_args=()
-  local env_name
-  env_name="$(basename "${env_prefix}")"
-  local cache_dir="${CACHE_DIR_OVERRIDE:-${PKG_CACHE_ROOT}/${env_name}_cache_v2}"
-  local lock_dir="${PROJECT}/.locks"
-  local lock_path="${lock_dir}/${env_name}.lock"
-  local spec_path
-  spec_path="$(spec_path_for_mode "${mode}")"
-
-  mkdir -p "${lock_dir}"
-  mkdir -p "${cache_dir}"
-  (
-    flock 9
-    if check_env "${env_prefix}" "${mode}"; then
-      printf '%s\n' "${env_prefix}"
-      exit 0
-    fi
-
-    export CONDA_PKGS_DIRS="${cache_dir}"
-
-    if [[ -x "${mamba_bin}" ]]; then
-      solver_bin="${mamba_bin}"
-    fi
-
-    if [[ "${CONDA_OFFLINE:-0}" == "1" ]]; then
-      solver_extra_args+=(--offline)
-    fi
-
-    rm -rf "${env_prefix}"
-
-    "${solver_bin}" env create "${solver_extra_args[@]}" -y -p "${env_prefix}" -f "${spec_path}" >/dev/null
-
-    precheck_env_layout "${env_prefix}" "${mode}"
-    check_env_runtime "${env_prefix}" "${mode}"
-    write_integrity_marker "${env_prefix}" "${mode}"
-    check_env "${env_prefix}" "${mode}"
-    printf '%s\n' "${env_prefix}"
-  ) 9>"${lock_path}"
-}
-
-case "${MODE}" in
-  ml_full|xgb_only|sklearn_lda)
-    TARGET_ENV="${ML_ENV_TARGET}"
-    ;;
-  mil_torch)
-    TARGET_ENV="${TORCH_ENV_TARGET}"
-    ;;
-  attention_optuna)
-    TARGET_ENV="${ATTENTION_OPTUNA_ENV_TARGET}"
-    ;;
-  sklearn_only)
-    TARGET_ENV="${SKLEARN_ENV_TARGET}"
-    ;;
-  *)
-    echo "Unknown mode: ${MODE}" >&2
-    exit 1
-    ;;
+mode="${1:-ml_full}"
+case "$mode" in
+  ml|ml_full|xgb_only|sklearn_lda) name=method_benchmark_ml_v2; spec=locks/kmeans_xgb_conda_explicit.txt ;;
+  mil_torch) name=method_benchmark_torch_cuda_v2; spec=locks/evo2_abmil_conda_explicit.txt ;;
+  attention_optuna) name=method_benchmark_attention_optuna_v1; spec=evo2_abmil/reference_source/env_specs/attention_optuna_env.yml ;;
+  sklearn_only) name=method_benchmark_sklearn_v1; spec=locks/taxonomy_ml_conda_explicit.txt ;;
+  *) echo "Unknown environment mode: $mode" >&2; exit 2 ;;
 esac
 
-if check_env "${TARGET_ENV}" "${MODE}"; then
-  printf '%s\n' "${TARGET_ENV}"
+use_env() {
+  [[ -x "$1/bin/python" ]] && check_env_runtime "$1" "$mode"
+}
+
+if [[ -n "${ENV_PATH:-}" ]]; then
+  use_env "$ENV_PATH" || { echo "ENV_PATH does not supply the $mode runtime: $ENV_PATH" >&2; exit 1; }
+  printf '%s\n' "$ENV_PATH"
+  exit 0
+fi
+if [[ -n "${CONDA_PREFIX:-}" ]] && use_env "$CONDA_PREFIX"; then
+  printf '%s\n' "$CONDA_PREFIX"
   exit 0
 fi
 
-rebuild_env "${TARGET_ENV}" "${MODE}"
+target="$DNA_LM_ROOT/conda_envs/$name"
+spec="$METHOD_BENCHMARK_EXPORT_ROOT/$spec"
+mkdir -p "$DNA_LM_ROOT/.locks"
+exec 9>"$DNA_LM_ROOT/.locks/$name.lock"
+flock 9
+if [[ -e "$target" || -L "$target" ]]; then
+  use_env "$target" || { echo "Existing prefix failed the $mode runtime check: $target. Set ENV_PATH to a compatible environment." >&2; exit 1; }
+else
+  [[ -r "$spec" ]] || { echo "Missing environment specification: $spec" >&2; exit 1; }
+  solver="${MAMBA_BIN:-${CONDA_BIN:-${CONDA_BIN_DEFAULT:-conda}}}"
+  args=()
+  if [[ "${CONDA_OFFLINE:-0}" == 1 ]]; then args+=(--offline); fi
+  if [[ -n "${CACHE_DIR_OVERRIDE:-}" ]]; then export CONDA_PKGS_DIRS="$CACHE_DIR_OVERRIDE"; fi
+  mkdir -p "$(dirname "$target")"
+  if [[ "$spec" == *.yml ]]; then
+    "$solver" env create "${args[@]}" -y -p "$target" -f "$spec" >&2
+  else
+    "$solver" create "${args[@]}" -y -p "$target" --file "$spec" >&2
+  fi
+  use_env "$target" || { echo "Installed prefix failed the $mode runtime check: $target" >&2; exit 1; }
+fi
+printf '%s\n' "$target"

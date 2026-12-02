@@ -3,11 +3,14 @@ from __future__ import annotations
 
 import argparse
 import csv
+import fcntl
+import hashlib
 import json
 import signal
 import shutil
 import time
 import os
+from contextlib import ExitStack
 from typing import TYPE_CHECKING
 from pathlib import Path
 
@@ -75,6 +78,14 @@ def count_manifest_lines(path: Path) -> int:
         return 0
     with path.open() as handle:
         return sum(1 for line in handle if line.strip())
+
+
+def fasta_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as source:
+        for block in iter(lambda: source.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
 
 
 def packed_view_dir(run_out: Path) -> Path:
@@ -440,7 +451,6 @@ def flush_batch(
 
 
 def main() -> None:
-    global CURRENT_RUN, STATUS_ROOT, SeqIO
     parser = argparse.ArgumentParser()
     parser.add_argument("--selected-runs", required=True)
     parser.add_argument("--input-dir", required=True)
@@ -473,7 +483,18 @@ def main() -> None:
         help="Also write one packed per-run matrix plus row manifest under packed_sample_matrix/.",
     )
     args = parser.parse_args()
+    runs = read_runs(Path(args.selected_runs))
+    lock_dir = Path(args.out_root) / ".locks"
+    lock_dir.mkdir(parents=True, exist_ok=True)
+    with ExitStack() as locks:
+        for run in sorted(set(runs)):
+            lock = locks.enter_context((lock_dir / f"{run}.lock").open("a"))
+            fcntl.flock(lock, fcntl.LOCK_EX)
+        embed_runs(args, runs)
 
+
+def embed_runs(args, runs: list[str]) -> None:
+    global CURRENT_RUN, STATUS_ROOT, SeqIO
     from Bio import SeqIO as BioSeqIO
 
     SeqIO = BioSeqIO
@@ -492,7 +513,7 @@ def main() -> None:
 
     run_plan = []
     skipped_summaries = []
-    for run in read_runs(selected):
+    for run in runs:
         fasta = input_dir / f"{run}.fragments.fasta"
         if not fasta.exists():
             raise FileNotFoundError(fasta)
@@ -500,6 +521,7 @@ def main() -> None:
         if expected_records <= 0:
             raise RuntimeError(f"No FASTA records found for {run}: {fasta}")
         run_out = out_root / run
+        input_identity = {"fasta_sha256": fasta_sha256(fasta), "model": args.model, "layer": args.layer}
         state = run_output_state(
             run_out,
             expected_records,
@@ -508,6 +530,15 @@ def main() -> None:
             require_packed_sample_matrix=bool(args.write_packed_sample_matrix),
             layer=args.layer,
         )
+        if args.resume_mode == "skip-complete" and (state["complete"] or state["completed_stamp_exists"]):
+            receipt = run_out / "RUN_COMPLETED.json"
+            try:
+                recorded = json.loads(receipt.read_text())
+            except (FileNotFoundError, ValueError):
+                recorded = None
+            if not isinstance(recorded, dict) or recorded.get("input") != input_identity:
+                raise RuntimeError(f"{run}: cannot match existing embeddings to this FASTA, model and layer. "
+                                   "Use a new output root or explicitly request --resume-mode rerun-all.")
         if args.resume_mode == "skip-complete" and state["complete"]:
             print(f"[SKIP] {run} complete expected={expected_records} npy={state['npy_count']} manifest={state['manifest_count']}")
             skipped_summaries.append(
@@ -522,12 +553,9 @@ def main() -> None:
                 }
             )
             continue
-        if run_out.exists() and (state["npy_count"] or state["manifest_count"]):
-            if args.incomplete_action == "error":
-                raise RuntimeError(f"Incomplete or forced-rerun output exists for {run}: {state}")
-            print(f"[RESUME] deleting incomplete output for {run}: {state}")
-            shutil.rmtree(run_out)
-        run_plan.append((run, fasta, expected_records, expected_view_counts))
+        if run_out.exists() and any(run_out.iterdir()) and args.incomplete_action == "error":
+            raise RuntimeError(f"Incomplete or forced-rerun output exists for {run}: {state}")
+        run_plan.append((run, fasta, expected_records, expected_view_counts, input_identity))
 
     if not run_plan:
         summary = {
@@ -573,9 +601,11 @@ def main() -> None:
     total_records = 0
     total_forward = 0.0
     run_summaries = list(skipped_summaries)
-    for run, fasta, expected_records, expected_view_counts in run_plan:
+    for run, fasta, expected_records, expected_view_counts, input_identity in run_plan:
         CURRENT_RUN = run
         run_out = out_root / run
+        if run_out.exists() and args.incomplete_action == "delete":
+            shutil.rmtree(run_out)
         run_out.mkdir(parents=True, exist_ok=True)
         manifest_path = run_out / "embedding_manifest.jsonl"
         manifest_tmp = run_out / "embedding_manifest.jsonl.tmp"
@@ -640,6 +670,8 @@ def main() -> None:
                     written += len(batch)
             if written != expected_records:
                 raise RuntimeError(f"{run} wrote {written} records, expected {expected_records}")
+            if fasta_sha256(fasta) != input_identity["fasta_sha256"]:
+                raise RuntimeError(f"{run}: FASTA changed during embedding")
             if packed_writer is not None:
                 packed_writer.finalize()
             if packed_sample_writer is not None:
@@ -675,6 +707,7 @@ def main() -> None:
             run_out,
             "RUN_COMPLETED.json",
             {
+                "input": input_identity,
                 "run_accession": run,
                 "expected_records": expected_records,
                 "records_written": written,

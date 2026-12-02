@@ -71,7 +71,7 @@ def main() -> None:
         "predictions_sha256": sha256_file(out / "predictions.tsv"),
         "implementation_sha256": sha256_file(Path(__file__)),
         "gmm_source_sha256": sha256_file(CODE / "gmm_soft_assignment/mixture_model/run_nested_cv.py"),
-        "sklearn_version": sklearn.__version__, "n_core": 150, "n_panel": 50})
+        "sklearn_version": sklearn.__version__, "n_core": len(core_rows), "n_panel": len(panel_rows)})
     print(f"[COMPLETE] {out}")
 
 

@@ -7,7 +7,6 @@ import csv
 import gzip
 import hashlib
 import importlib.util
-import itertools
 import json
 import sys
 import warnings
@@ -17,6 +16,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
 BASE = ROOT / "pacbio_validation/external_test"
+sys.path.insert(0, str(BASE))
+from method_reports import checked_evaluation_panels, check_probabilities, report_directory, stage_report
 METRICS = ("accuracy", "balanced_accuracy", "macro_f1_all5", "macro_f1_observed")
 PANELS = ("all", "typical", "challenging")
 
@@ -55,72 +56,106 @@ def sha(path):
     return digest.hexdigest()
 
 
-def aggregate(config, name, groups, prediction_path=None):
+def prediction_batches(path, groups, expected, repeat_keys, panel_column, methods, packaged):
+    sample_ids = list(groups)
+    positions = {sample: i for i, sample in enumerate(sample_ids)}
+    evaluated = np.array([groups[s]["evaluation_panel"] != "excluded" for s in sample_ids])
+    labels = {label: i for i, label in enumerate(SCORING.CLASSES)}
+    batches = {}
+    present_methods = set()
+    opener = gzip.open if path.suffix == ".gz" else open
+    with opener(path, "rt", newline="") as handle:
+        for row in csv.DictReader(handle, delimiter="\t"):
+            method = row["method"]
+            if methods is not None and method not in methods:
+                continue
+            key = (method, int(row["depth"]), int(row[repeat_keys[0]]), int(row[repeat_keys[1]]))
+            if key not in expected:
+                raise ValueError(f"Unexpected method, depth or replicate: {key}")
+            sample = row["biosample_accession"]
+            if sample not in positions:
+                raise ValueError(f"Unknown BioSample: {sample}")
+            group = groups[sample]
+            if (row["true_label"] != group["environment"].capitalize()
+                    or row[panel_column] != group["evaluation_panel"]):
+                raise ValueError(f"Metadata mismatch: {sample}")
+            if key not in batches:
+                present_methods.add(method)
+                batches[key] = (np.empty((len(groups), len(labels))), np.full(len(groups), -1, dtype=np.int8))
+            probabilities, predicted = batches[key]
+            i = positions[sample]
+            if predicted[i] != -1:
+                raise ValueError(f"Duplicate prediction for {sample}: {key}")
+            if row["predicted_label"] not in labels:
+                raise ValueError(f"Unknown predicted label for {sample}: {row['predicted_label']}")
+            predicted[i] = labels[row["predicted_label"]]
+            probabilities[i] = [float(row[f"prob_{label}"]) for label in labels]
+
+    if not batches:
+        raise ValueError("No predictions for the selected methods")
+    for key in expected:
+        if not packaged and methods is None and key[0] not in present_methods:
+            continue
+        if key not in batches:
+            raise ValueError(f"Missing depth/replicate coverage: {key}")
+        probabilities, predicted = batches.pop(key)
+        present = predicted >= 0
+        missing = ~present if packaged else evaluated & ~present
+        if missing.any():
+            sample = sample_ids[np.flatnonzero(missing)[0]]
+            raise ValueError(f"Missing prediction for {sample}: {key}")
+        supplied = probabilities[present]
+        check_probabilities(supplied, key)
+        if not np.array_equal(supplied.argmax(axis=1), predicted[present]):
+            raise ValueError(f"Predicted label mismatch: {key}")
+        yield key, probabilities[evaluated]
+
+
+def aggregate(config, name, groups, prediction_path=None, methods=None):
     settings = config["analyses"][name]
     cache = ROOT / settings["cache"]
+    using_packaged_predictions = prediction_path is None
     prediction_path = prediction_path or cache / "predictions.tsv.gz"
     before = sha(prediction_path)
     matched = name == "matched_depth"
     repeat_keys = ("training_replicate", "test_replicate") if matched else ("replicate", "model_replication")
-    condition_keys = ("method", "depth", *repeat_keys)
-    metrics, seen_conditions = [], set()
-    sample_ids = list(groups)
-    positions = {sample: i for i, sample in enumerate(sample_ids)}
+    sample_ids = [s for s, row in groups.items() if row["evaluation_panel"] != "excluded"]
+    truth = [groups[s]["environment"].capitalize() for s in sample_ids]
+    selections = {panel: [panel if panel == "all" or groups[s]["evaluation_panel"] == panel else "none"
+                          for s in sample_ids] for panel in PANELS}
+    metrics = []
     bootstrap_predictions = {}
     labels = {label: i for i, label in enumerate(SCORING.CLASSES)}
-    opener = gzip.open if prediction_path.suffix == ".gz" else open
-    with opener(prediction_path, "rt", newline="") as handle:
-        reader = csv.DictReader(handle, delimiter="\t")
-        for key, iterator in itertools.groupby(reader, key=lambda row: tuple(row[k] for k in condition_keys)):
-            if key in seen_conditions:
-                raise ValueError(f"Prediction cache must have contiguous unique conditions: {key}")
-            seen_conditions.add(key)
-            rows = list(iterator)
-            ids = [row["biosample_accession"] for row in rows]
-            if len(set(ids)) != len(ids) or set(ids) != set(groups):
-                raise ValueError(f"Incomplete or duplicate sample coverage: {key}")
-            truth = [row["true_label"] for row in rows]
-            panel_column = "evaluation_panel" if matched else "panel"
-            probabilities = np.asarray([[float(row[f"prob_{cl}"]) for cl in SCORING.CLASSES] for row in rows])
-            if not np.isfinite(probabilities).all() or (probabilities < 0).any() or not np.allclose(probabilities.sum(1), 1, atol=1e-5):
-                raise ValueError(f"Invalid probabilities: {key}")
-            for row, sample, label, probability in zip(rows, ids, truth, probabilities, strict=True):
-                if label != groups[sample]["environment"].capitalize() or row[panel_column] != groups[sample]["evaluation_panel"]:
-                    raise ValueError(f"Metadata mismatch: {sample}")
-                if row["predicted_label"] != SCORING.CLASSES[int(probability.argmax())]:
-                    raise ValueError(f"Predicted label mismatch: {sample}")
-            condition = dict(zip(condition_keys, key, strict=True))
-            for column in condition_keys[1:]:
-                condition[column] = int(condition[column])
-            if matched:
-                training_rep, test_rep = (condition[k] for k in repeat_keys)
-                repeats = 1 if condition["depth"] == 2000 else config["low_depth_repeats"]
-                if not 1 <= training_rep <= repeats or not 1 <= test_rep <= repeats:
-                    raise ValueError(f"Unexpected replicate: {key}")
-                group_key = (condition["method"], condition["depth"])
-                if group_key not in bootstrap_predictions:
-                    bootstrap_predictions[group_key] = np.empty((repeats**2, len(sample_ids)), dtype=np.int8)
-                target = bootstrap_predictions[group_key][(training_rep - 1) * repeats + test_rep - 1]
-                target[[positions[s] for s in ids]] = probabilities.argmax(axis=1)
-            for panel in PANELS:
-                selection = [panel if groups[s]["evaluation_panel"] in ("typical", "challenging")
-                             and (panel == "all" or groups[s]["evaluation_panel"] == panel) else "none" for s in ids]
-                metrics.append({"method": condition["method"], "panel": panel,
-                                **{k: condition[k] for k in condition_keys[1:]},
-                                **SCORING.score(truth, probabilities, selection)})
-    expected_conditions = set()
+    expected_conditions = {}
     repeats = config["low_depth_repeats"]
     for method in settings["seeds"]:
+        if methods is not None and method not in methods:
+            continue
         for depth in config["depths"]:
             n = 1 if depth == 2000 else repeats
             for first in range(1, n + 1):
                 for second in range(1, (n if matched else 1) + 1):
-                    expected_conditions.add(tuple(map(str, (method, depth, first, second))))
-    if seen_conditions != expected_conditions:
-        raise ValueError("Prediction cache condition coverage differs from configured protocol")
+                    expected_conditions[(method, depth, first, second)] = n
+    batches = prediction_batches(prediction_path, groups, expected_conditions, repeat_keys,
+                                 "evaluation_panel" if matched else "panel", methods, using_packaged_predictions)
+    selected = set()
+    for key, probabilities in batches:
+        method, depth, first, second = key
+        selected.add(method)
+        if matched:
+            n = expected_conditions[key]
+            if (method, depth) not in bootstrap_predictions:
+                bootstrap_predictions[method, depth] = np.empty((n**2, len(sample_ids)), dtype=np.int8)
+            bootstrap_predictions[method, depth][(first - 1) * n + second - 1] = probabilities.argmax(axis=1)
+        for panel, selection in selections.items():
+            metrics.append({"method": method, "panel": panel, "depth": depth,
+                            repeat_keys[0]: first, repeat_keys[1]: second,
+                            **SCORING.score(truth, probabilities, selection)})
 
     training, summary = [], []
     for method, seeds in settings["seeds"].items():
+        if method not in selected:
+            continue
         for depth in config["depths"]:
             n = 1 if depth == 2000 else repeats
             for panel in PANELS:
@@ -167,37 +202,44 @@ def main():
     parser.add_argument("--analysis", choices=("all", "matched_depth", "test_time"), default="all")
     parser.add_argument("--output-root", type=Path, help="Write each analysis under this directory")
     parser.add_argument("--predictions", type=Path, help="Score a new predictions.tsv or predictions.tsv.gz for one analysis")
+    parser.add_argument("--methods", nargs="+", help="Score only these methods (for example, xgb_family)")
     args = parser.parse_args()
     if args.predictions and args.analysis == "all":
         parser.error("Select one --analysis when supplying --predictions")
     config = json.loads(args.config.read_text())
+    analyses = config["analyses"] if args.analysis == "all" else [args.analysis]
+    for name in analyses:
+        available = config["analyses"][name]["seeds"]
+        if args.methods and set(args.methods) - available.keys():
+            parser.error(f"Choose {name} methods from {', '.join(available)}")
     group_path = ROOT / config["evaluation_groups"]
+    sample_path = ROOT / config.get("sample_manifest", BASE / "metadata/samples.tsv")
     group_rows = read(group_path)
+    checked_evaluation_panels(read(sample_path), group_rows)
     groups = {row["biosample"]: row for row in group_rows}
-    if len(groups) != len(group_rows):
-        raise ValueError("Duplicate BioSamples in evaluation manifest")
-    for name in config["analyses"]:
-        if args.analysis not in ("all", name):
-            continue
+    for name in analyses:
         print(f"[VERIFY] {name}", flush=True)
-        cache, metrics, training, summary, prediction_hash = aggregate(config, name, groups, args.predictions)
-        out = args.output_root / name if args.output_root else ROOT / config["analyses"][name]["output"]
-        if out.resolve() == cache.resolve():
+        cache, metrics, training, summary, prediction_hash = aggregate(config, name, groups, args.predictions, args.methods)
+        methods = list(dict.fromkeys(row["method"] for row in summary))
+        root = args.output_root / name if args.output_root else ROOT / config["analyses"][name]["output"]
+        out = report_directory(root, methods, config["analyses"][name]["seeds"])
+        if out.resolve().is_relative_to(cache.resolve()):
             raise ValueError("Report output must differ from the frozen prediction cache")
-        out.mkdir(parents=True, exist_ok=True)
-        write(out / "metrics.tsv", metrics)
-        write(out / "summary.tsv", summary)
-        if training:
-            write(out / "training_repeat_metrics.tsv", training)
         scoring = BASE / "test_time_saturation/aggregate.py"
-        payload = {"status": "complete", "analysis": name,
-                   "prediction_cache": str(args.predictions or cache / "predictions.tsv.gz"), "prediction_cache_sha256": prediction_hash,
-                   "evaluation_groups_sha256": sha(group_path), "config_sha256": sha(args.config),
-                   "entrypoint_sha256": sha(Path(__file__)),
-                   "dependency_sha256": {str(scoring.relative_to(ROOT)): sha(scoring)},
-                   "model_fits": 0, "embedding_computations": 0,
-                   "outputs": {p.name: sha(p) for p in sorted(out.glob("*.tsv"))}}
-        (out / "COMPLETE.json").write_text(json.dumps(payload, indent=2) + "\n")
+        with stage_report(out, "COMPLETE.json") as stage:
+            write(stage / "metrics.tsv", metrics)
+            write(stage / "summary.tsv", summary)
+            if training:
+                write(stage / "training_repeat_metrics.tsv", training)
+            payload = {"status": "complete", "analysis": name, "methods": methods,
+                       "prediction_cache": str(args.predictions or cache / "predictions.tsv.gz"), "prediction_cache_sha256": prediction_hash,
+                       "evaluation_groups_sha256": sha(group_path), "sample_manifest_sha256": sha(sample_path),
+                       "config_sha256": sha(args.config),
+                       "entrypoint_sha256": sha(Path(__file__)),
+                       "dependency_sha256": {str(scoring.relative_to(ROOT)): sha(scoring)},
+                       "model_fits": 0, "embedding_computations": 0,
+                       "outputs": {p.name: sha(p) for p in sorted(stage.glob("*.tsv"))}}
+            (stage / "COMPLETE.json").write_text(json.dumps(payload, indent=2) + "\n")
         print(f"[COMPLETE] {name}: {out}", flush=True)
 
 

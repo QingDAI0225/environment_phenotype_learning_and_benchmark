@@ -2,6 +2,7 @@
 """Plot nested family/genus/species coverage from full PlusPFP Kraken2 reports."""
 from __future__ import annotations
 
+import argparse
 import csv
 from pathlib import Path
 
@@ -20,7 +21,10 @@ COLORS = {"family": "#4D7F9C", "genus": "#B58A55", "species": "#78956E"}
 
 
 def main() -> None:
-    with SOURCE.open(newline="") as handle:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--table", type=Path, default=SOURCE)
+    table = parser.parse_args().table
+    with table.open(newline="") as handle:
         rows = list(csv.DictReader(handle, delimiter="\t"))
     lookup = {(row["environment"], row["taxonomic_rank"]): row for row in rows}
     if len(rows) != 15 or set(lookup) != {(e, r) for e in ENVIRONMENTS for r in RANKS}:
@@ -60,7 +64,7 @@ def main() -> None:
     fig.savefig(output.with_suffix(".png"), dpi=300)
     fig.savefig(output.with_suffix(".svg"), metadata={"Date": None})
     plt.close(fig)
-    print(f"Rendered full PlusPFP nested coverage from {SOURCE}")
+    print(f"Rendered full PlusPFP nested coverage from {table}")
 
 
 if __name__ == "__main__":

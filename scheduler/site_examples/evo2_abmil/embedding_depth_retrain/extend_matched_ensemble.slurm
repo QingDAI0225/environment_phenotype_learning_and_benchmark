@@ -8,12 +8,11 @@
 #SBATCH --error=slurm_logs/matched10_%A_%a.err
 set -euo pipefail
 BENCHMARK_REPO="${BENCHMARK_REPO:-${SLURM_SUBMIT_DIR:-$PWD}}"
-PROJECT_ROOT="${PROJECT_ROOT:-${SLURM_SUBMIT_DIR:-$PWD}}"
+PROJECT_ROOT="${PROJECT_ROOT:-${BENCHMARK_WORKSPACE:-${SLURM_SUBMIT_DIR:-$PWD}}}"
 export PROJECT_ROOT
 PROJECT=${PROJECT_ROOT}
 BASE="$PROJECT/embedding_results/method_benchmark_data_20260503"
 ROOT="${BENCHMARK_REPO}/evo2_abmil"
-ENV_PATH="$PROJECT/conda_envs/method_benchmark_attention_optuna_v1"
 TASK_ID="${SLURM_ARRAY_TASK_ID:?}"
 (( TASK_ID >= 1 && TASK_ID <= 540 )) || exit 2
 DEPTHS=(5 10 20 50 100 300 500 1000 1500)
@@ -22,6 +21,7 @@ DEPTH="${DEPTHS[$((TASK / 60))]}"
 FOLD=$((TASK / 10 % 6 + 1))
 TRAIN_REP=$((TASK % 10 + 1))
 export ABMIL_REFERENCE_ROOT="$ROOT/reference_source"
+ENV_PATH="${ENV_PATH:-$(bash "$BENCHMARK_REPO/scheduler/site_examples/shared/resolve_method_benchmark_env.sh" attention_optuna)}"
 export LD_LIBRARY_PATH="$ENV_PATH/lib:${LD_LIBRARY_PATH:-}"
 export PYTHONNOUSERSITE=1 TORCH_DISABLE_DYNAMO=1
 export PYTHONPATH="$ROOT/reference_source/shared:$ROOT/reference_source/attention_mil:$ROOT/reference_source/environment_attention_optuna"

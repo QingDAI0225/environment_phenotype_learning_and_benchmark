@@ -3,9 +3,7 @@
 from __future__ import annotations
 
 import argparse
-import csv
 import gzip
-import hashlib
 import json
 import pickle
 import sys
@@ -15,28 +13,9 @@ from types import SimpleNamespace
 import numpy as np
 import sklearn
 
-ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[5])))
-PANEL = ROOT / "pacbio_validation/external_test"
-FIXED = PANEL / "test_time_saturation"
-OUT = ROOT / "pacbio_validation/external_test/train_depth_matched_saturation"
-ANALYSES = ROOT / "embedding_results/method_benchmark_data_20260503/analyses"
-SOURCE = ANALYSES / "ont_full_depth/embedding"
-CLASSES = ("Freshwater", "Gut", "Marine", "Soil", "Wastewater")
+from matched_panel import ANALYSES, CLASSES, DEPTHS, FIXED, MANIFEST, OUT, PANEL, digest as sha, ordered_samples, read_tsv
+
 TRAIN_ORDER = ("Gut", "Soil", "Marine", "Freshwater", "Wastewater")
-DEPTHS = (5, 10, 20, 50, 100, 300, 500, 1000, 1500, 2000)
-
-
-def sha(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        for block in iter(lambda: f.read(8 * 1024 * 1024), b""):
-            h.update(block)
-    return h.hexdigest()
-
-
-def read_tsv(path: Path) -> list[dict[str, str]]:
-    with path.open(newline="") as f:
-        return list(csv.DictReader(f, delimiter="\t"))
 
 
 def pacbio_counts(method: str, depth: int, samples: list[dict], parse_report) -> dict:
@@ -132,9 +111,7 @@ def main() -> None:
     parity_error = float(np.abs(parity - expected).max())
     if parity_error > 1e-5 or not converged:
         raise RuntimeError(f"ONT refit predictions differ: {source}, error={parity_error:g}, converged={converged}")
-    samples = read_tsv(PANEL / "packed_panel/samples.tsv")
-    if not samples or len({r["biosample_accession"] for r in samples}) != len(samples):
-        raise RuntimeError("PacBio sample panel changed")
+    samples = ordered_samples()
     counts = pacbio_counts(args.method, args.depth, samples, parse_report)
     sample_order = [row["biosample_accession"] for row in samples]
     result = np.empty((1, 1 if args.depth == 2000 else 10, len(samples), 5), dtype=np.float32)
@@ -155,7 +132,7 @@ def main() -> None:
         "source": str(source), "training_replicate": args.train_rep, "source_selected_sha256": sha(source / "selected_candidate.json"),
         "source_outer_predictions_sha256": sha(source / "outer_predictions.tsv"),
         "pacbio_subset_sha256": sha(FIXED / "subset_indices.npz"),
-        "pacbio_packed_complete_sha256": sha(PANEL / "packed_panel/COMPLETE.json"),
+        "fragment_manifest_sha256": sha(MANIFEST),
         "script_sha256": sha(Path(__file__)), "parity_max_abs_error": parity_error,
         "python": sys.executable, "numpy": np.__version__, "scikit_learn": sklearn.__version__,
         "n_train_features": n_features, "model_sha256": sha(target / "fitted_model.pkl"),
