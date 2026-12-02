@@ -11,7 +11,7 @@ export PROJECT_ROOT
 
 ROOT="${DNA_LM_ROOT:-${PROJECT_ROOT}}"
 CODE_ROOT="${METHOD_BENCHMARK_EXPORT_ROOT:-${BENCHMARK_REPO}}"
-DATA_ROOT="${METHOD_BENCHMARK_DATA_ROOT:-${ROOT}/embedding_results/method_benchmark_data_20260503}"
+DATA_ROOT="${METHOD_BENCHMARK_DATA_ROOT:-${ROOT}/data/method_benchmark}"
 OUT_DIR="${OUT_DIR:-${DATA_ROOT}/analyses/ont_kraken2}"
 MD5_MANIFEST="${MD5_MANIFEST:-${BENCHMARK_REPO}/metadata/core_fasta_md5.tsv}"
 IMAGE="${KRAKEN2_IMAGE:-${ROOT}/containers/kraken2_2.1.7--pl5321h077b44d_0.sif}"

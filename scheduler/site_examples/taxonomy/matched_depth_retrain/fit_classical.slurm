@@ -13,7 +13,7 @@ PROJECT_ROOT="${PROJECT_ROOT:-${BENCHMARK_WORKSPACE:-${SLURM_SUBMIT_DIR:-$PWD}}}
 export PROJECT_ROOT
 : "${METHOD:?}" "${DEPTH_SET:?}" "${SLURM_ARRAY_TASK_ID:?}"
 PROJECT=${PROJECT_ROOT}
-ROOT=$PROJECT/embedding_results/method_benchmark_data_20260503/analyses/ont_taxonomy_matched_depth
+ROOT=$PROJECT/data/method_benchmark/analyses/ont_taxonomy_matched_depth
 case "$METHOD" in
   xgb) RANK=family; runtime=xgb_only ;;
   elastic_net) RANK=species; runtime=ml ;;

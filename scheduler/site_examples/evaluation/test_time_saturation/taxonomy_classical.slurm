@@ -11,7 +11,7 @@ PROJECT_ROOT="${PROJECT_ROOT:-${BENCHMARK_WORKSPACE:-${SLURM_SUBMIT_DIR:-$PWD}}}
 export PROJECT_ROOT
 PROJECT=${PROJECT_ROOT}
 PACKAGE=${RELEASE_PACKAGE:-${BENCHMARK_REPO:-${SLURM_SUBMIT_DIR:-$PWD}}}
-OUT="${TEST_TIME_OUT_ROOT:-$PROJECT/embedding_results/method_benchmark_data_20260503/analyses/ont_test_time_depth}"
+OUT="${TEST_TIME_OUT_ROOT:-$PROJECT/data/method_benchmark/analyses/ont_test_time_depth}"
 if (( SLURM_ARRAY_TASK_ID <= 6 )); then
   METHOD=xgb; FOLD=$SLURM_ARRAY_TASK_ID; runtime=xgb_only
 else

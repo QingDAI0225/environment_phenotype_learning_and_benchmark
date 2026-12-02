@@ -18,7 +18,7 @@ from run_nested_cv import (Candidate, ENV_TO_INDEX, downstream_probabilities,
                            fit_downstream_classifier, fit_gmm, gmm_memberships, stable_seed)  # noqa: E402
 from common import fullcore_root, prediction_rows, read_tsv, sha256_file, write_json, write_tsv  # noqa: E402
 
-DATA = PROJECT / "embedding_results/method_benchmark_data_20260503/analyses"
+DATA = PROJECT / "data/method_benchmark/analyses"
 OUT = fullcore_root(PROJECT)
 
 

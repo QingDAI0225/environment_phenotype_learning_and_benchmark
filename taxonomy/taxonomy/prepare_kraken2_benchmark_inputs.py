@@ -3,30 +3,15 @@
 from __future__ import annotations
 
 import csv
+import os
 from pathlib import Path
 
 
-import os
-
-
-INPUT_DIR = Path(
-    os.environ.get(
-        "KRAKEN2_INPUT_DIR",
-        str(Path(os.environ.get("PROJECT_ROOT", os.environ.get("BENCHMARK_WORKSPACE", "."))) / 'embedding_results/method_benchmark_data_20260503/benchmark_chunk_fastas_20260506/frag4000_by_biosample'),
-    )
-)
-OUTPUT_DIR = Path(
-    os.environ.get(
-        "KRAKEN2_ANALYSIS_ROOT",
-        str(Path(os.environ.get("PROJECT_ROOT", os.environ.get("BENCHMARK_WORKSPACE", "."))) / 'embedding_results/method_benchmark_data_20260503/analyses/kraken2_frag4000_by_biosample_20260506'),
-    )
-)
-RUN_INDEX = Path(
-    os.environ.get(
-        "KRAKEN2_RUN_INDEX",
-        str(Path(os.environ.get("PROJECT_ROOT", os.environ.get("BENCHMARK_WORKSPACE", "."))) / 'embedding_results/method_benchmark_data_20260503/method_benchmark_run_index.tsv'),
-    )
-)
+WORKSPACE = Path(os.environ.get("PROJECT_ROOT") or os.environ.get("BENCHMARK_WORKSPACE") or ".")
+INPUT_DIR = Path(os.environ.get("KRAKEN2_INPUT_DIR") or os.environ.get("SOURCE_FASTAS") or WORKSPACE / "ont_fastas")
+OUTPUT_DIR = Path(os.environ.get("KRAKEN2_ANALYSIS_ROOT") or os.environ.get("ONT_KRAKEN_ROOT")
+                  or WORKSPACE / "data/method_benchmark/analyses/ont_kraken2")
+RUN_INDEX = Path(os.environ.get("KRAKEN2_RUN_INDEX") or os.environ.get("RUN_INDEX") or WORKSPACE / "core_run_index.tsv")
 MANIFEST = OUTPUT_DIR / "kraken2_frag4000_biosample_manifest.tsv"
 
 
@@ -77,6 +62,9 @@ def main() -> None:
             meta = metadata.get(biosample)
             if meta is None:
                 raise SystemExit(f"Missing metadata for biosample {biosample}")
+            compressed = OUTPUT_DIR / "classifications" / f"{biosample}.kraken.tsv.gz"
+            plain = compressed.with_suffix("")
+            classification = plain if plain.is_file() and not compressed.is_file() else compressed
             writer.writerow(
                 {
                     "task_id": task_id,
@@ -87,9 +75,7 @@ def main() -> None:
                     "source_batch": meta["source_batch"],
                     "input_fasta": str(fasta_path),
                     "report_path": str(OUTPUT_DIR / "reports" / f"{biosample}.report.tsv"),
-                    "classification_path": str(
-                        OUTPUT_DIR / "classifications" / f"{biosample}.kraken.tsv"
-                    ),
+                    "classification_path": str(classification),
                 }
             )
 

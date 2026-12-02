@@ -18,5 +18,5 @@ ENV_PATH="${ENV_PATH:-$(bash "$BENCHMARK_REPO/scheduler/site_examples/shared/res
 export LD_LIBRARY_PATH="$ENV_PATH/lib:${LD_LIBRARY_PATH:-}"
 "$ENV_PATH/bin/python" \
   "${BENCHMARK_REPO}/evo2_abmil/seed_ensemble/run_saturation.py" \
-  --task-manifest "$PROJECT/embedding_results/method_benchmark_data_20260503/analyses/ont_mean_pooling/saturation_tasks.tsv" \
+  --task-manifest "$PROJECT/data/method_benchmark/analyses/ont_mean_pooling/saturation_tasks.tsv" \
   --task-id "$SLURM_ARRAY_TASK_ID" --device cuda

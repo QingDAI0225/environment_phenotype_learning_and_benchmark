@@ -24,9 +24,9 @@ sys.path[:0] = [str(PACKAGE / "evo2_abmil/reference_source/attention_mil"),
 from run_nested_racing_trial import make_model
 from run_read_level_inference import ENV_ORDER, apply_read_space, evaluate_bags
 
-DATA = PROJECT / "embedding_results/method_benchmark_data_20260503"
+DATA = PROJECT / "data/method_benchmark"
 ANALYSES = DATA / "analyses"
-TNF = ANALYSES / "tnf_abmil_matched_ablation_v1"
+TNF = ANALYSES / "ont_tnf_features"
 FINAL = ANALYSES / "ont_evo2_depth/matched_controls/tnf_abmil/depth_2000/train_rep_01"
 SUBSETS = ANALYSES / "ont_read_subsets/subsets_nine.tsv"
 SPLITS = PACKAGE / "metadata/core_project_nested_splits.tsv"

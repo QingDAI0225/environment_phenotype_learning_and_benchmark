@@ -56,7 +56,7 @@ class FoldCoverage(unittest.TestCase):
         models = ROOT / "results/model_results"
         source = models / "ont_kmeans_xgb/results/predictions.tsv"
         with TemporaryDirectory() as tmp:
-            analyses = Path(tmp) / "embedding_results/method_benchmark_data_20260503/analyses"
+            analyses = Path(tmp) / "data/method_benchmark/analyses"
             output = analyses / "ont_kmeans_xgb/results"
             output.mkdir(parents=True)
             pooled = output / "predictions.tsv"

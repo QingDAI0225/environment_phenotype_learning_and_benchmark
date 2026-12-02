@@ -19,4 +19,4 @@ ENV_PATH="${ENV_PATH:-$(bash "$BENCHMARK_REPO/scheduler/site_examples/shared/res
 exec "$ENV_PATH/bin/python" \
   "${BENCHMARK_REPO}/evaluation/aggregate_matched_depth.py" \
   --method evo2_abmil \
-  --out-dir "$ROOT/embedding_results/method_benchmark_data_20260503/analyses/ont_matched_depth"
+  --out-dir "$ROOT/data/method_benchmark/analyses/ont_matched_depth"

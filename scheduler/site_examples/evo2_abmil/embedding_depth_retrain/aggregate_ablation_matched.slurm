@@ -10,7 +10,7 @@ BENCHMARK_REPO="${BENCHMARK_REPO:-${SLURM_SUBMIT_DIR:-$PWD}}"
 PROJECT_ROOT="${PROJECT_ROOT:-${BENCHMARK_WORKSPACE:-${SLURM_SUBMIT_DIR:-$PWD}}}"
 export PROJECT_ROOT
 PROJECT=${PROJECT_ROOT}
-BASE="$PROJECT/embedding_results/method_benchmark_data_20260503/analyses"
+BASE="$PROJECT/data/method_benchmark/analyses"
 ROOT="${BENCHMARK_REPO}/evo2_abmil"
 METHOD="${ABLATION_METHOD:?Set ABLATION_METHOD=mean_pooling or tnf_abmil}"
 export ABMIL_REFERENCE_ROOT="$ROOT/reference_source"

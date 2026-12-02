@@ -4,7 +4,7 @@ import argparse,csv,hashlib,json,pickle,sys
 from pathlib import Path
 import numpy as np
 ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[5])));OUT=ROOT / "pacbio_validation/external_test/train_depth_matched_saturation";PANEL=OUT.parent
-ANALYSES=ROOT/'embedding_results/method_benchmark_data_20260503/analyses'
+ANALYSES=ROOT/'data/method_benchmark/analyses'
 BASE=ANALYSES/'ont_gmm_matched_depth';PACKED=ANALYSES/'ont_gmm_full_depth/assets/packed'
 sys.path.insert(0,str(Path(__file__).resolve().parents[3] / 'gmm_soft_assignment/depth_models'))
 import run_matched as original

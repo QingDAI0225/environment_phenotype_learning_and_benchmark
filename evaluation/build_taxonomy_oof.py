@@ -10,7 +10,7 @@ from summarize_ont_benchmark import CLASSES, read_tsv, write_tsv
 
 REPO = Path(__file__).resolve().parents[1]
 WORKSPACE = Path(os.environ.get("BENCHMARK_WORKSPACE") or os.environ.get("PROJECT_ROOT") or REPO)
-ROOT = WORKSPACE / "embedding_results/method_benchmark_data_20260503/analyses/ont_taxonomy_full_depth"
+ROOT = WORKSPACE / "data/method_benchmark/analyses/ont_taxonomy_full_depth"
 RANKS = ("family", "genus", "species")
 
 

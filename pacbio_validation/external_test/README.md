@@ -75,7 +75,7 @@ You can restart the loop at run 1. It checks the compressed FASTQ, sampling sett
 Use the ONT models trained at the corresponding read depth. For the 2,000-read Evo2 models, fit each ONT fold with the [ONT trainer](../../evo2_abmil/embedding_depth_retrain/run.py), ordering samples by BioSample accession for PCA and training. From the repository root, with `RUN_INDEX` and `ASSET_MANIFEST` from the [embedding workflow](../../embedding/README.md), run:
 
 ```bash
-analyses="$BENCHMARK_WORKSPACE/embedding_results/method_benchmark_data_20260503/analyses"
+analyses="$BENCHMARK_WORKSPACE/data/method_benchmark/analyses"
 for fold in $(seq 1 6); do
   python evo2_abmil/embedding_depth_retrain/run.py --depth 2000 --outer-fold "$fold" \
     --align-main --sample-order biosample --run-index "$RUN_INDEX" --asset-manifest "$ASSET_MANIFEST" \
@@ -113,8 +113,6 @@ python aggregate.py --methods xgb_family enet_species taxonomy_abmil_genus \
   evo2_abmil_3seed gmm_soft_assignment
 ```
 
-For all seven methods, also fit and predict `taxonomy_abmil_species`, complete all 60 Evo2 prediction tasks, and run `python aggregate.py`.
-
 To draw Fig. 4 after scoring the five plotted methods in both experiments, run from the repository root:
 
 ```bash
@@ -124,7 +122,9 @@ python reproduce.py depth-figures --pacbio-summaries \
   "$panel/test_time_saturation/methods/enet_species+evo2_abmil_3seed+gmm_soft_assignment+taxonomy_abmil_genus+xgb_family/summary.tsv"
 ```
 
-If you score all seven reduced-test-depth methods, use `$panel/test_time_saturation/summary.tsv` as the second input.
+### Additional reduced-test-depth results
+
+The seven-method summary also includes species ABMIL and the ten-seed Evo2 ABMIL ensemble. Fit the [species ABMIL models](../../fullcore_refit/README.md) and run their 18 prediction tasks with `taxonomy_members.py --method taxonomy_abmil_species --task-id I`. Complete Evo2 prediction tasks 1–60 and run `python aggregate.py` from `test_time_saturation/`. To plot from this summary, use `$panel/test_time_saturation/summary.tsv` as the second argument to `--pacbio-summaries`.
 
 ## Evaluation panel
 

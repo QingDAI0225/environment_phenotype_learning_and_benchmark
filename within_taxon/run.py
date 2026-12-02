@@ -13,7 +13,7 @@ from contextlib import contextmanager
 PACKAGE=Path(__file__).resolve().parents[1]
 ROOT=Path(os.environ.get('BENCHMARK_WORKSPACE',os.environ.get('PROJECT_ROOT',str(PACKAGE.parents[1]))))
 HERE=Path(__file__).resolve().parent
-BASE=ROOT/'embedding_results/method_benchmark_data_20260503/analyses'
+BASE=ROOT/'data/method_benchmark/analyses'
 OUT=Path(os.environ.get('WITHIN_TAXON_WORK',str(BASE/'within_exact_taxid_project_nested')))
 FIT_ROOT=Path(os.environ.get('WITHIN_TAXON_FIT_ROOT',OUT/'units'))
 KRAKEN=Path(os.environ.get("ONT_KRAKEN_ROOT", BASE / "ont_kraken2"))

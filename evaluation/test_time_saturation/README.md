@@ -11,7 +11,7 @@ The [ONT read subsets](../../shared/README.md) specify which reads each model sc
 For example, evaluate the species elastic-net model on held-out BioSamples in fold 1 across all read depths. Set `BENCHMARK_WORKSPACE` to the directory containing the ONT inputs. Run this after fitting the ONT taxonomy models and preparing the read subsets.
 
 ```bash
-analyses="$BENCHMARK_WORKSPACE/embedding_results/method_benchmark_data_20260503/analyses"
+analyses="$BENCHMARK_WORKSPACE/data/method_benchmark/analyses"
 python evaluation/test_time_saturation/run_taxonomy.py \
   --method elastic_net --fold 1 --out-root "$analyses/ont_test_time_depth"
 ```

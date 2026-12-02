@@ -9,7 +9,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 WORKSPACE = Path(os.environ.get("BENCHMARK_WORKSPACE") or os.environ.get("PROJECT_ROOT") or REPO)
-ANALYSES = WORKSPACE / "embedding_results/method_benchmark_data_20260503/analyses"
+ANALYSES = WORKSPACE / "data/method_benchmark/analyses"
 ENVIRONMENTS = ("Freshwater", "Gut", "Marine", "Soil", "Wastewater")
 RANKS = ("family", "genus", "species")
 ELIGIBLE = {"family": "FGS", "genus": "GS", "species": "S"}

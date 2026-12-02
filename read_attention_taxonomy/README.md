@@ -2,7 +2,7 @@
 
 From the repository root, run `bash scheduler/site_examples/read_attention_taxonomy/submit_full_pluspfp.sh` on Slurm. Set `BENCHMARK_WORKSPACE` to the data directory and `KRAKEN2_IMAGE` to the Kraken2 container. The workflow uses the 150 BioSample FASTAs in `$BENCHMARK_WORKSPACE/ont_fastas`. To use another FASTA directory, set `SOURCE_FASTAS`.
 
-The jobs prepare the full PlusPFP reference dated February 26, 2026, verify the FASTAs against [their checksums](../metadata/core_fasta_md5.tsv), and classify all 300,000 reads. Each sample has a numeric taxid file in `classifications/` and a Kraken2 report in `reports/`. The output directory defaults to `embedding_results/method_benchmark_data_20260503/analyses/ont_kraken2` under the workspace.
+The jobs prepare the full PlusPFP reference dated February 26, 2026, verify the FASTAs against [their checksums](../metadata/core_fasta_md5.tsv), and classify all 300,000 reads. Each sample has a numeric taxid file in `classifications/` and a Kraken2 report in `reports/`. The output directory defaults to `data/method_benchmark/analyses/ont_kraken2` under the workspace.
 
 Set `ONT_KRAKEN_ROOT` to choose the classification output directory used by the taxonomy analyses.
 

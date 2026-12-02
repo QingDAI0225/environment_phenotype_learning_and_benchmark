@@ -14,7 +14,7 @@ from sklearn.metrics import f1_score
 HERE = Path(__file__).resolve().parent
 PROJECT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(HERE.parents[3])))
 PACKAGE = HERE.parents[1]
-ANALYSES = PROJECT / "embedding_results/method_benchmark_data_20260503/analyses"
+ANALYSES = PROJECT / "data/method_benchmark/analyses"
 RUN = ANALYSES / "ont_test_time_depth"
 OUTPUT = PACKAGE / "results/ont_depth"
 MAIN = PACKAGE / "results/tables/core_model_scores.tsv"

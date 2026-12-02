@@ -13,7 +13,7 @@ from scipy.stats import t
 from sklearn.metrics import f1_score
 
 PROJECT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[4])))
-ANALYSES = PROJECT / "embedding_results/method_benchmark_data_20260503/analyses"
+ANALYSES = PROJECT / "data/method_benchmark/analyses"
 RESULTS = ANALYSES / "ont_taxonomy_matched_depth/results/taxonomy_abmil"
 PINNED = ANALYSES / "ont_taxonomy_full_depth/abmil"
 SUBSETS = ANALYSES / "ont_read_subsets/subsets_nine.tsv"

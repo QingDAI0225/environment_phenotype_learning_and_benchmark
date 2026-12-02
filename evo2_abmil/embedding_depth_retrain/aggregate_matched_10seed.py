@@ -16,7 +16,7 @@ from scipy.stats import t
 from sklearn.metrics import f1_score
 
 PROJECT = Path(os.environ.get("PROJECT_ROOT", os.environ.get("BENCHMARK_WORKSPACE", ".")))
-ANALYSES = PROJECT / "embedding_results/method_benchmark_data_20260503/analyses"
+ANALYSES = PROJECT / "data/method_benchmark/analyses"
 ROOT = ANALYSES / "ont_evo2_depth"
 ORIGINAL = ROOT / "matched_10_train"
 EXTENSION = ROOT / "matched_10seed_extension"

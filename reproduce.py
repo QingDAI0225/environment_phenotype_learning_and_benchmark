@@ -9,7 +9,7 @@ import sys
 ROOT = Path(__file__).resolve().parent
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument("analysis", choices=("core", "taxonomy-oof", "rank-coverage", "gmm-pack", "gmm", "ont-test-time", "ont-subsets", "pacbio-panel", "pacbio-inputs", "pacbio-kraken", "pacbio", "figures", "depth-figures", "read-length-figure", "within-taxon", "verify"))
-if sys.argv[1:2] and sys.argv[1] in ("figures", "depth-figures"):
+if sys.argv[1:2] and sys.argv[1] in ("core", "figures", "depth-figures"):
     a, rest = p.parse_args(sys.argv[1:2]), sys.argv[2:]
 else:
     a, rest = p.parse_known_args()
@@ -22,7 +22,14 @@ if a.analysis in ("figures", "read-length-figure") and "READ_LENGTH_WORK" in env
 def run(relative, *args, cwd=ROOT):
     subprocess.run([sys.executable, str(ROOT / relative), *args], cwd=cwd, env=env, check=True)
 if a.analysis == "core":
-    if rest: p.error("core takes no extra arguments")
+    core_parser = argparse.ArgumentParser(
+        prog="reproduce.py core",
+        description="Build Table 1 and the confusion matrices from held-out ONT predictions.",
+        epilog=("For taxonomy elastic net, taxonomy ABMIL and K-means with XGBoost, supply "
+                "all six folds or a complete pooled table. If fold outputs are present, "
+                "all six are required."),
+    )
+    core_parser.parse_args(rest)
     workspace = Path(env.get("BENCHMARK_WORKSPACE") or env.get("PROJECT_ROOT") or ROOT.parents[1]).resolve()
     env["BENCHMARK_WORKSPACE"] = str(workspace)
     run("evaluation/build_taxonomy_oof.py", "--allow-pooled")

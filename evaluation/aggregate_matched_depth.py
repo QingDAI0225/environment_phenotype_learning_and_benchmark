@@ -16,7 +16,7 @@ from scipy.stats import t
 from sklearn.metrics import f1_score
 
 WORKSPACE = Path(os.environ.get("BENCHMARK_WORKSPACE", os.environ.get("PROJECT_ROOT", ".")))
-ANALYSES = WORKSPACE / "embedding_results/method_benchmark_data_20260503/analyses"
+ANALYSES = WORKSPACE / "data/method_benchmark/analyses"
 FROZEN = ANALYSES / "ont_read_subsets"
 TAXONOMY = ANALYSES / "ont_taxonomy_matched_depth/results"
 ROOTS = {

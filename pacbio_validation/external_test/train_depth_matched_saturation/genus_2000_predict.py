@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import torch
 from matched_panel import ROOT, OUT, PANEL, MANIFEST, ordered_samples
-BASE=ROOT/'embedding_results/method_benchmark_data_20260503/analyses'
+BASE=ROOT/'data/method_benchmark/analyses'
 SOURCE=BASE/'ont_taxonomy_full_depth'
 CODE = Path(__file__).resolve().parents[3] / 'taxonomy'
 sys.path[:0] = [str(CODE / 'taxonomy_attention_mil'), str(CODE / 'shared')]

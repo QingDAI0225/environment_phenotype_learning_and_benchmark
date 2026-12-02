@@ -5,7 +5,7 @@ For fixed-model PacBio prediction, fit each selected configuration on all 150 ON
 Run from the repository root with `BENCHMARK_WORKSPACE` set to the data directory. Models are stored in `$BENCHMARK_WORKSPACE/fullcore_models`. Set `BENCHMARK_FULLCORE` to choose another model directory for training and prediction.
 
 ```bash
-analyses="$BENCHMARK_WORKSPACE/embedding_results/method_benchmark_data_20260503/analyses"
+analyses="$BENCHMARK_WORKSPACE/data/method_benchmark/analyses"
 panel="$BENCHMARK_WORKSPACE/pacbio_validation/external_test"
 models="${BENCHMARK_FULLCORE:-$BENCHMARK_WORKSPACE/fullcore_models}"
 ```

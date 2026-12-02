@@ -12,7 +12,7 @@ PROJECT_ROOT="${PROJECT_ROOT:-${BENCHMARK_WORKSPACE:-${SLURM_SUBMIT_DIR:-$PWD}}}
 export PROJECT_ROOT
 PROJECT=${PROJECT_ROOT}
 PACKAGE=${RELEASE_PACKAGE:-${BENCHMARK_REPO:-${SLURM_SUBMIT_DIR:-$PWD}}}
-OUT="$PROJECT/embedding_results/method_benchmark_data_20260503/analyses/ont_test_time_depth"
+OUT="$PROJECT/data/method_benchmark/analyses/ont_test_time_depth"
 export PYTHONNOUSERSITE=1 TORCH_DISABLE_DYNAMO=1
 ENV_PATH="${ENV_PATH:-$(bash "$PACKAGE/scheduler/site_examples/shared/resolve_method_benchmark_env.sh" attention_optuna)}"
 "$ENV_PATH/bin/python" \

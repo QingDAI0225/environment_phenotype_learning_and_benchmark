@@ -13,7 +13,7 @@ PROJECT_ROOT="${PROJECT_ROOT:-${BENCHMARK_WORKSPACE:-${SLURM_SUBMIT_DIR:-$PWD}}}
 export PROJECT_ROOT
 
 PROJECT=${PROJECT_ROOT}
-BASE="$PROJECT/embedding_results/method_benchmark_data_20260503/analyses"
+BASE="$PROJECT/data/method_benchmark/analyses"
 EXPORT="${BENCHMARK_REPO}"
 export PYTHONNOUSERSITE=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
 ENV_PATH="${ENV_PATH:-$(bash "$BENCHMARK_REPO/scheduler/site_examples/shared/resolve_method_benchmark_env.sh" ml)}"

@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "shared"))
 from staged_output import stage_report
 
 PROJECT = Path(os.environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[3])))
-DATA = PROJECT / "embedding_results/method_benchmark_data_20260503/analyses"
+DATA = PROJECT / "data/method_benchmark/analyses"
 OUT = fullcore_root(PROJECT) / "inputs"
 XGB = DATA / "ont_taxonomy_matched_depth/results/xgb"
 ENET = DATA / "ont_taxonomy_full_depth/elastic_net"

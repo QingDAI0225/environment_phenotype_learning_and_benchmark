@@ -1,9 +1,9 @@
 # K-means codebooks with LDA
 
-Run from the repository root using the K-means LDA environment and the packed ONT matrix produced for [GMM soft assignment](../gmm_soft_assignment/README.md). For example, build the first 64-codeword candidate for outer fold 1.
+K-means LDA and GMM soft assignment use the same packed ONT embedding matrix. Prepare it with `python reproduce.py gmm-pack` as shown in the [packing instructions](../gmm_soft_assignment/README.md). Then, from the repository root in the K-means LDA environment, build a 64-codeword candidate for outer fold 1.
 
 ```bash
-analyses="$BENCHMARK_WORKSPACE/embedding_results/method_benchmark_data_20260503/analyses"
+analyses="$BENCHMARK_WORKSPACE/data/method_benchmark/analyses"
 python kmeans_lda/lda/build_fully_nested_codebooks.py \
   --packed-dir "$analyses/ont_gmm_full_depth/assets/packed" \
   --out-dir "$analyses/ont_kmeans_lda/codebooks/codebook_rep_1/k64/outer_fold_1" \

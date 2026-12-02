@@ -9,7 +9,7 @@
 set -euo pipefail
 : "${REPO_ROOT:?Set REPO_ROOT to the repository directory}"
 : "${BENCHMARK_WORKSPACE:?Set BENCHMARK_WORKSPACE to the benchmark data directory}"
-: "${WITHIN_TAXON_PYTHON:?Set WITHIN_TAXON_PYTHON to the method_benchmark_ml_v2 Python executable}"
+: "${WITHIN_TAXON_PYTHON:?Set WITHIN_TAXON_PYTHON to the Python executable in the taxonomy ML environment}"
 export PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 unset PYTHONPATH

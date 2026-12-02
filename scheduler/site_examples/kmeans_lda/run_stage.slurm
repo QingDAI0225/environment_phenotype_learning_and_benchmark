@@ -5,10 +5,10 @@ PROJECT_ROOT="${PROJECT_ROOT:-${SLURM_SUBMIT_DIR:-$PWD}}"
 export PROJECT_ROOT
 
 ROOT=${PROJECT_ROOT}
-RUN_ROOT="$ROOT/embedding_results/method_benchmark_data_20260503/analyses/ont_kmeans_lda"
+RUN_ROOT="$ROOT/data/method_benchmark/analyses/ont_kmeans_lda"
 CODE="${BENCHMARK_REPO}/kmeans_lda"
 PY="${KMEANS_PYTHON:-python}"
-PACKED="${PACKED_DIR:-$ROOT/embedding_results/method_benchmark_data_20260503/analyses/ont_gmm_full_depth/assets/packed}"
+PACKED="${PACKED_DIR:-$ROOT/data/method_benchmark/analyses/ont_gmm_full_depth/assets/packed}"
 export PYTHONPATH="$CODE/shared${PYTHONPATH:+:$PYTHONPATH}"
 export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
 export OPENBLAS_NUM_THREADS=1

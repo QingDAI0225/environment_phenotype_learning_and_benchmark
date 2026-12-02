@@ -8,12 +8,9 @@ import os
 from pathlib import Path
 
 
-ROOT = Path(
-    os.environ.get(
-        "KRAKEN2_ANALYSIS_ROOT",
-        str(Path(os.environ.get("PROJECT_ROOT", os.environ.get("BENCHMARK_WORKSPACE", "."))) / 'embedding_results/method_benchmark_data_20260503/analyses/kraken2_frag4000_by_biosample_20260506'),
-    )
-)
+WORKSPACE = Path(os.environ.get("PROJECT_ROOT") or os.environ.get("BENCHMARK_WORKSPACE") or ".")
+ROOT = Path(os.environ.get("KRAKEN2_ANALYSIS_ROOT") or os.environ.get("ONT_KRAKEN_ROOT")
+            or WORKSPACE / "data/method_benchmark/analyses/ont_kraken2")
 REPORT_DIR = ROOT / "reports"
 MANIFEST = ROOT / "kraken2_frag4000_biosample_manifest.tsv"
 SUMMARY_DIR = ROOT / "summaries"

@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import torch
 from matched_panel import ROOT, OUT, PANEL, MANIFEST, ordered_samples
-BASE=ROOT/'embedding_results/method_benchmark_data_20260503/analyses/ont_taxonomy_matched_depth'
+BASE=ROOT/'data/method_benchmark/analyses/ont_taxonomy_matched_depth'
 CODE = Path(__file__).resolve().parents[3] / 'taxonomy'
 sys.path[:0]=[str(CODE/'matched_depth_retrain'),str(CODE/'taxonomy_attention_mil')]
 from taxonomy_abmil import bags,load_rank,class_prior

@@ -3,7 +3,7 @@
 Build the ONT matrix from the Evo2 read embeddings using the GMM environment. Run from the repository root and set `BENCHMARK_WORKSPACE` to the base directory for the embedding paths in the index.
 
 ```bash
-analyses="$BENCHMARK_WORKSPACE/embedding_results/method_benchmark_data_20260503/analyses"
+analyses="$BENCHMARK_WORKSPACE/data/method_benchmark/analyses"
 packed="$analyses/ont_gmm_full_depth/assets/packed"
 python reproduce.py gmm-pack --run-index "$RUN_INDEX" --out-dir "$packed"
 python reproduce.py gmm \

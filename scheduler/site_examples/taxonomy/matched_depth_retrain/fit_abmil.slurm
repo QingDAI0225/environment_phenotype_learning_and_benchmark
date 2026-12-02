@@ -14,7 +14,7 @@ PROJECT_ROOT="${PROJECT_ROOT:-${BENCHMARK_WORKSPACE:-${SLURM_SUBMIT_DIR:-$PWD}}}
 export PROJECT_ROOT
 : "${DEPTH_SET:?}" "${SLURM_ARRAY_TASK_ID:?}"
 PROJECT=${PROJECT_ROOT}
-ROOT=$PROJECT/embedding_results/method_benchmark_data_20260503/analyses/ont_taxonomy_matched_depth
+ROOT=$PROJECT/data/method_benchmark/analyses/ont_taxonomy_matched_depth
 source "$BENCHMARK_REPO/scheduler/site_examples/shared/matched_depth_task.sh"
 REPORT_ROOT="$ROOT/reports_$DEPTH_SET"
 test -f "$REPORT_ROOT/REPORTS_COMPLETE.json"

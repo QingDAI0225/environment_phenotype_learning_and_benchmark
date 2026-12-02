@@ -13,7 +13,7 @@ PROJECT_ROOT="${PROJECT_ROOT:-${BENCHMARK_WORKSPACE:-${SLURM_SUBMIT_DIR:-$PWD}}}
 export PROJECT_ROOT
 : "${DEPTH_SET:?}" "${SLURM_ARRAY_TASK_ID:?}"
 PROJECT=${PROJECT_ROOT}
-BASE=$PROJECT/embedding_results/method_benchmark_data_20260503
+BASE=$PROJECT/data/method_benchmark
 ROOT=$BASE/analyses/ont_gmm_matched_depth
 GMM=$BASE/analyses/ont_gmm_full_depth
 FROZEN=$BASE/analyses/ont_read_subsets

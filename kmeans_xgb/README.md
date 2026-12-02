@@ -3,7 +3,7 @@
 For Table 1, the inner folds compare two feature sets at each of four codebook sizes. One feature set contains codeword frequencies. The other also includes distances to cluster centroids. From the repository root, use the K-means XGBoost environment and the `RUN_INDEX` from the [ONT embedding workflow](../embedding/README.md).
 
 ```bash
-analyses="$BENCHMARK_WORKSPACE/embedding_results/method_benchmark_data_20260503/analyses"
+analyses="$BENCHMARK_WORKSPACE/data/method_benchmark/analyses"
 model="$analyses/ont_kmeans_xgb"
 combo=blocks20_mlp_l3:frag4000_reads2000
 features=blocks20_mlp_l3/frag4000_reads2000

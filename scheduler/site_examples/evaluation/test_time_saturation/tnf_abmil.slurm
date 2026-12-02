@@ -18,4 +18,4 @@ export LD_LIBRARY_PATH="$ENV_PATH/lib:${LD_LIBRARY_PATH:-}"
 "$ENV_PATH/bin/python" \
   "$PACKAGE/evaluation/test_time_saturation/run_tnf.py" \
   --fold "$SLURM_ARRAY_TASK_ID" \
-  --out-root "$PROJECT/embedding_results/method_benchmark_data_20260503/analyses/ont_test_time_depth"
+  --out-root "$PROJECT/data/method_benchmark/analyses/ont_test_time_depth"

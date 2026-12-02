@@ -5,7 +5,7 @@ Each ONT fold uses its selected full-depth configuration. The ten-seed ABMIL ens
 From the repository root, submit one full-depth fit per ONT fold using `RUN_INDEX` and `ASSET_MANIFEST` from the [embedding workflow](../../embedding/README.md). The example uses your Slurm defaults. To select an account and partition, pass `-A your_account -p your_partition` to `submit.sh` or export `ACCOUNT` and `PARTITION`. Set `CONTROLLER_PARTITION` if the controller jobs run on a separate partition.
 
 ```bash
-analyses="$BENCHMARK_WORKSPACE/embedding_results/method_benchmark_data_20260503/analyses"
+analyses="$BENCHMARK_WORKSPACE/data/method_benchmark/analyses"
 for fold in $(seq 1 6); do
   MODALITY=embedding OUTER_FOLD="$fold" \
     OUT_DIR="$analyses/ont_full_depth/embedding/outer_fold_$(printf '%02d' "$fold")" \

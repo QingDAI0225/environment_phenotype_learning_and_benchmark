@@ -10,7 +10,7 @@ PROJECT_ROOT="${PROJECT_ROOT:-${BENCHMARK_WORKSPACE:-${SLURM_SUBMIT_DIR:-$PWD}}}
 export PROJECT_ROOT
 PROJECT=${PROJECT_ROOT}
 PACKAGE=${RELEASE_PACKAGE:-${BENCHMARK_REPO:-${SLURM_SUBMIT_DIR:-$PWD}}}
-DATA="$PROJECT/embedding_results/method_benchmark_data_20260503"
+DATA="$PROJECT/data/method_benchmark"
 ENV_PATH="${ENV_PATH:-$(bash "$PACKAGE/scheduler/site_examples/shared/resolve_method_benchmark_env.sh" ml)}"
 "$ENV_PATH/bin/python" \
   "$PACKAGE/evaluation/test_time_saturation/prepare_gmm_subsets.py" \

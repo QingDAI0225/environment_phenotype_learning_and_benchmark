@@ -37,7 +37,7 @@ Panels B and C of Fig. 2 use 5,000 accepted joint project-label maps for Evo2 an
 
 ## Reproduce discovery and model fitting
 
-Set `BENCHMARK_WORKSPACE` to the data directory used to prepare the ONT fragments, Kraken2 classifications and Evo2 embeddings. Use the same `ASSET_MANIFEST` as in the [embedding workflow](../embedding/README.md). The `method_benchmark_ml_v2` environment (`locks/taxonomy_ml_conda_explicit.txt`) is required for discovery, feature preparation and fitting. Use one BLAS thread per process.
+Set `BENCHMARK_WORKSPACE` to the data directory used to prepare the ONT fragments, Kraken2 classifications and Evo2 embeddings. Use the same `ASSET_MANIFEST` as in the [embedding workflow](../embedding/README.md). For discovery, feature preparation and fitting, use the environment specified in the [taxonomy ML lock file](../locks/taxonomy_ml_conda_explicit.txt). Use one BLAS thread per process.
 
 Discovery obtains taxon lineages from the PlusPFP database or the samples' Kraken2 reports. Set `DB_ROOT` or `KRAKEN2_DB` to the database directory if it is outside the workspace.
 
@@ -66,7 +66,7 @@ python reproduce.py within-taxon
 python within_taxon/publication.py --output-dir "$WITHIN_TAXON_REPORT/tables"
 ```
 
-The work directory defaults to `embedding_results/method_benchmark_data_20260503/analyses/within_exact_taxid_project_nested` under the data workspace. To choose a different work or fit directory, set `WITHIN_TAXON_WORK` or `WITHIN_TAXON_FIT_ROOT` before preparing and fitting the models.
+The work directory defaults to `data/method_benchmark/analyses/within_exact_taxid_project_nested` under the data workspace. To choose a different work or fit directory, set `WITHIN_TAXON_WORK` or `WITHIN_TAXON_FIT_ROOT` before preparing and fitting the models.
 
 Observed and permuted fits use the same L-BFGS settings, with a limit of 20,000 iterations. A convergence warning triggers a fit in double precision with the same standardized features, regularization strength and tolerance. The summary requires convergence for every fit.
 

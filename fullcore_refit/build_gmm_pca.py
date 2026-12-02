@@ -16,7 +16,7 @@ sys.path.insert(0, str(CODE / "gmm_soft_assignment/mixture_model"))
 from run_nested_cv import fit_pca_bags, stable_seed  # noqa: E402
 from common import fullcore_root, read_tsv, sha256_file, write_json  # noqa: E402
 
-DATA = PROJECT / "embedding_results/method_benchmark_data_20260503"
+DATA = PROJECT / "data/method_benchmark"
 CORE = DATA / "analyses/ont_gmm_full_depth/assets/packed"
 PANEL = PROJECT / "pacbio_validation/external_test/packed_panel"
 OUT = fullcore_root(PROJECT) / "gmm_pca_cache"

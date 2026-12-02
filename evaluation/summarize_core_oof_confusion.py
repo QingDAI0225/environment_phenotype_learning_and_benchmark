@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__import__("os").environ.get("BENCHMARK_WORKSPACE", str(Path(__file__).resolve().parents[3])))
-ANALYSES = ROOT / 'embedding_results/method_benchmark_data_20260503/analyses'
+ANALYSES = ROOT / 'data/method_benchmark/analyses'
 CLASSES = ('Freshwater', 'Gut', 'Marine', 'Soil', 'Wastewater')
 
 

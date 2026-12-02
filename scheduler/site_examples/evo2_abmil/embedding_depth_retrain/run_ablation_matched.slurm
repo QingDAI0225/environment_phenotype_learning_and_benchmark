@@ -11,7 +11,7 @@ BENCHMARK_REPO="${BENCHMARK_REPO:-${SLURM_SUBMIT_DIR:-$PWD}}"
 PROJECT_ROOT="${PROJECT_ROOT:-${BENCHMARK_WORKSPACE:-${SLURM_SUBMIT_DIR:-$PWD}}}"
 export PROJECT_ROOT
 PROJECT=${PROJECT_ROOT}
-BASE="$PROJECT/embedding_results/method_benchmark_data_20260503/analyses"
+BASE="$PROJECT/data/method_benchmark/analyses"
 ROOT="${BENCHMARK_REPO}/evo2_abmil"
 METHOD="${ABLATION_METHOD:?Set ABLATION_METHOD=mean_pooling or tnf_abmil}"
 [[ "$METHOD" == mean_pooling || "$METHOD" == tnf_abmil ]] || exit 2
@@ -40,6 +40,6 @@ exec "$ENV_PATH/bin/python" "$ROOT/embedding_depth_retrain/run_ablation_matched.
   --asset-manifest "${ASSET_MANIFEST:?Set ASSET_MANIFEST to the ONT read embedding index}" --run-index "${RUN_INDEX:-$BENCHMARK_REPO/metadata/core_run_index_subset.tsv}" \
   --selected-root "$BASE/ont_evo2_depth/matched_10_train" \
   --subset-manifest "$SUBSET" \
-  --tnf-root "$BASE/tnf_abmil_matched_ablation_v1" \
+  --tnf-root "$BASE/ont_tnf_features" \
   --out-dir "$BASE/ont_evo2_depth/matched_controls" \
   --outer-fold "$FOLD" --depth "$DEPTH" --train-replicate "$TRAIN_REP" --device cuda

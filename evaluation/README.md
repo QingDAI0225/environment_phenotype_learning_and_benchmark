@@ -30,7 +30,7 @@ flowchart TB
 After the six outer folds finish at each training depth, pool their predictions to obtain one macro-F1 per training and test repeat.
 
 ```bash
-analyses="$BENCHMARK_WORKSPACE/embedding_results/method_benchmark_data_20260503/analyses"
+analyses="$BENCHMARK_WORKSPACE/data/method_benchmark/analyses"
 for method in taxonomy_xgb taxonomy_elastic_net taxonomy_abmil evo2_abmil gmm_soft_assignment; do
   python evaluation/aggregate_matched_depth.py --method "$method" --out-dir "$analyses/ont_matched_depth" || exit 1
 done
@@ -43,9 +43,7 @@ python reproduce.py core
 python reproduce.py ont-test-time
 ```
 
-For each taxonomy method and rank, `core` uses all six fold files. If none are present, it reads the complete pooled prediction table. If only some folds are present, it lists the missing folds.
-
-For K-means + XGBoost, Table 1 and the confusion matrix use the six fold predictions directly and check their search settings. A results directory containing only the pooled predictions is also supported.
+Table 1 and the confusion matrices use held-out predictions from all six BioProject folds.
 
 For K-means + LDA, Table 1 and the confusion matrix average over the nine combinations of three codebooks and three LDA fits per codebook.
 

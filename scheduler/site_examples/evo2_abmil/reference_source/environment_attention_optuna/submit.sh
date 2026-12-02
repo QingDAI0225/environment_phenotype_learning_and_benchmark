@@ -35,7 +35,7 @@ SAMPLER_SEED="${SAMPLER_SEED:-271828}"
 METADATA="${METADATA:-${BENCHMARK_REPO}/metadata/core_samples.tsv}"
 SPLIT_MANIFEST="${SPLIT_MANIFEST:-${ROOT}/metadata/core_project_nested_splits.tsv}"
 RUN_INDEX="${RUN_INDEX:-${BENCHMARK_REPO}/metadata/core_run_index_subset.tsv}"
-REPORTS_DIR="${REPORTS_DIR:-${PROJECT_ROOT}/embedding_results/method_benchmark_data_20260503/analyses/ont_kraken2/reports}"
+REPORTS_DIR="${REPORTS_DIR:-${PROJECT_ROOT}/data/method_benchmark/analyses/ont_kraken2/reports}"
 SHARED_ASSET_MANIFEST="${SHARED_ASSET_MANIFEST:-$(dirname "${OUT_DIR}")/embedding_asset_manifest.tsv}"
 
 ENV_PATH="${ENV_PATH:-$(bash "${BENCHMARK_REPO}/scheduler/site_examples/shared/resolve_method_benchmark_env.sh" attention_optuna)}"

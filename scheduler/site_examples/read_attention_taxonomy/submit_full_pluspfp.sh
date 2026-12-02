@@ -7,7 +7,7 @@ export PROJECT_ROOT
 SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 BENCHMARK_REPO=$(cd "${SCRIPT_DIR}/../../.." && pwd)
 export BENCHMARK_REPO
-DATA_ROOT=${DATA_ROOT:-${PROJECT_ROOT}/embedding_results/method_benchmark_data_20260503}
+DATA_ROOT=${DATA_ROOT:-${PROJECT_ROOT}/data/method_benchmark}
 fragment_dir=${ONT_FRAGMENT_DIR:-$PROJECT_ROOT/ont_fragments}
 if [[ -n ${OUT_DIR:-} && $(realpath -m -- "$OUT_DIR") == "$(realpath -m -- "$fragment_dir")" ]]; then
   unset OUT_DIR
